@@ -13,3 +13,5 @@ frontend/tsconfig.tsbuildinfo
 eval/results/diffusion/*/images/
 eval/results/diffusion/speed_*/*.png
 eval/results/diffusion/*/sheet.html
+# PowerPoint가 파일을 열어 둘 때 만드는 잠금 파일
+~$*

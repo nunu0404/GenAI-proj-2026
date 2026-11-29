@@ -150,27 +150,27 @@
 
 ## 19. Q2 result: the trade-off (0:20)
 
-**EN** Over all 12 scenes, the CLIP score goes up and levels off around 5, but the variety keeps falling. So the trade-off from the lecture shows up here too. Note that CLIP measures prompt match, not image quality.
+**EN** Over all 12 scenes, the CLIP score goes up and levels off around 5, while the variety mostly falls, from 0.27 to 0.18. So the trade-off from the lecture shows up here too. Note that CLIP measures prompt match, not image quality.
 
-**KO** 장면 12개 전체로 보면 CLIP 점수는 오르다가 5 근처에서 더 오르지 않고, 다양성은 계속 떨어집니다. 수업에서 배운 트레이드오프가 여기서도 보입니다. 다만 CLIP은 프롬프트와 맞는지만 볼 뿐, 그림의 질은 보지 못합니다.
+**KO** 장면 12개 전체로 보면 CLIP 점수는 오르다가 5 근처에서 더 오르지 않고, 다양성은 0.27에서 0.18로 대체로 떨어집니다. 수업에서 배운 트레이드오프가 여기서도 보입니다. 다만 CLIP은 프롬프트와 맞는지만 볼 뿐, 그림의 질은 보지 못합니다.
 
 ## 20. Q3 test data (0:30)
 
-**EN** Third, the main question: does the lecture context help? I wrote 42 lecture scenarios, 30 based on this course. In this one from the diffusion lecture, the lecturer compares adding noise to ink spreading in water, then asks for the reverse process with the same analogy. I wrote down the intended picture and committed it before generating.
+**EN** Third, the main question: does the lecture context help? With an AI assistant, I wrote 42 lecture scenarios, 30 based on this course. In this one from the diffusion lecture, the lecturer compares adding noise to ink spreading in water, then asks for the reverse process with the same analogy. I wrote down the intended picture and committed it before generating.
 
-**KO** 세 번째가 가장 중요한 질문입니다. 강의 맥락이 도움이 될까요? 강의 시나리오 42개를 만들었고, 그중 30개는 이 수업을 바탕으로 했습니다. 확산 모델 강의에서 가져온 이 예에서 강사는 잡음을 더하는 과정을 물에 퍼지는 잉크에 비유하고, 같은 비유로 역방향 과정을 보여 달라고 합니다. 강사가 뜻한 그림은 생성하기 전에 미리 적어 커밋해 두었습니다.
+**KO** 세 번째가 가장 중요한 질문입니다. 강의 맥락이 도움이 될까요? 개발을 돕는 AI와 함께 강의 시나리오 42개를 만들었고, 그중 30개는 이 수업을 바탕으로 했습니다. 확산 모델 강의에서 가져온 이 예에서 강사는 잡음을 더하는 과정을 물에 퍼지는 잉크에 비유하고, 같은 비유로 역방향 과정을 보여 달라고 합니다. 강사가 뜻한 그림은 생성하기 전에 미리 적어 커밋해 두었습니다.
 
 ## 21. Q3 setup (0:25)
 
-**EN** Each request runs twice. A gets only the request, and B also gets the last 90 seconds and the current slide. Everything else is the same. I scored each picture by CLIP similarity to the intended scene and compared A and B with a paired permutation test.
+**EN** Each request runs twice. A gets only the request, and B also gets the three sentences said before it and the current slide. Everything else is the same. I scored each picture by CLIP similarity to the intended scene and compared A and B with a paired permutation test.
 
-**KO** 요청마다 두 번 돌립니다. A는 요청만 받고, B는 직전 90초 발화와 현재 장까지 받습니다. 나머지는 모두 같습니다. 그림마다 정답 장면과의 CLIP 유사도로 점수를 매기고, A와 B를 짝지은 순열 검정으로 비교했습니다.
+**KO** 요청마다 두 번 돌립니다. A는 요청만 받고, B는 그 앞에 한 말 세 문장과 현재 장까지 받습니다. 나머지는 모두 같습니다. 그림마다 정답 장면과의 CLIP 유사도로 점수를 매기고, A와 B를 짝지은 순열 검정으로 비교했습니다.
 
 ## 22. Q3 result: closer to the intent (0:25)
 
-**EN** Each bar is one of the 28 scenarios where both made a picture, and most are above zero. On average B is 2.1 points closer, with p equal to 0.010. In the text prompt the gain was 6.4, though, so the image model loses about two-thirds of it.
+**EN** Each bar is one of the 28 scenarios where both made a picture, and most are above zero. On average B is 2.1 points closer, with p equal to 0.010. The exam hall and the ink are the two tallest bars, so a typical gain is smaller, about 1.5.
 
-**KO** 막대 하나가 A와 B 모두 그림을 만든 시나리오 28개 중 하나이고, 대부분 0보다 위에 있습니다. 평균으로 B가 2.1점 더 가까웠고 p값은 0.010입니다. 다만 프롬프트 글 단계에서는 6.4점 차이였으니, 이미지 모델을 거치면서 3분의 2쯤이 사라진 셈입니다.
+**KO** 막대 하나가 A와 B 모두 그림을 만든 시나리오 28개 중 하나이고, 대부분 0보다 위에 있습니다. 평균으로 B가 2.1점 더 가까웠고 p값은 0.010입니다. 앞에서 보여 드린 시험장과 잉크가 가장 긴 두 막대라서, 보통의 차이는 이보다 작은 1.5 정도입니다.
 
 ## 23. Q3 result: no more guessing (0:15)
 
@@ -242,12 +242,37 @@
 - EN: Not on its own. X1 showed that CLIP misses broken images, and my CLIP-based text detector failed validation. I used a different CLIP model from the generators to reduce bias, and a blind human evaluation is the next step.
 - KO: 단독으로는 아닙니다. X1에서 CLIP이 깨진 그림을 잡지 못했고, CLIP으로 글자를 판정하는 방법도 검증에서 실패했습니다. 편향을 줄이려고 생성 모델과 다른 CLIP을 썼고, 다음 단계는 블라인드 사람 평가입니다.
 
-**Q7. Why SD-Turbo instead of gpt-image-2?** (왜 gpt-image-2 대신 SD-Turbo인가요?)
+**Q7. Is +2.1 a big difference?** (+2.1은 큰 차이인가요?)
 
-- EN: It is about sixteen to twenty times faster, it runs locally for free, and I can open up the sampling process. The trade-off is fake text in some images. Switching back is a single environment variable.
-- KO: 약 16~20배 빠르고, 로컬에서 무료로 돌며, 샘플링 과정을 직접 다룰 수 있습니다. 대신 일부 그림에 가짜 글자가 생깁니다. 환경변수 하나로 다시 바꿀 수 있습니다.
+- EN: It is real but moderate. On the same CLIP scale, raising guidance from 1 to 5 moved the score by about 4, and switching from SD 1.5 to SD-Turbo by about 3. The two examples I showed are the largest gains; the median is 1.5.
+- KO: 분명하지만 크지는 않습니다. 같은 CLIP 척도에서 가이던스를 1에서 5로 올리면 약 4점, SD 1.5에서 SD-Turbo로 바꾸면 약 3점이 움직였습니다. 보여 드린 두 예가 가장 큰 경우이고, 중앙값은 1.5입니다.
 
-**Q8. Does it work for English lectures?** (영어 강의에서도 되나요?)
+**Q8. Isn't “request only” a straw man?** (‘요청만’ 조건은 너무 약한 비교 대상 아닌가요?)
+
+- EN: Partly. Most requests point back with words like “that analogy”, where A cannot know the answer. For the 9 scenarios without such words, B was still higher by 2.7 on average, but with only 9 that is not significant, p equal to 0.14.
+- KO: 일부는 맞습니다. 대부분의 요청이 ‘그 비유’처럼 앞을 가리켜서 A는 답을 알 수 없습니다. 그런 말이 없는 시나리오 9개에서도 B가 평균 2.7점 높았지만, 9개뿐이라 유의하지 않습니다(p=0.14).
+
+**Q9. The test context was three clean sentences. Does it work on real speech?** (시험한 맥락은 깔끔한 세 문장이었는데, 실제 강의 음성에서도 되나요?)
+
+- EN: I haven't measured that. Real speech-to-text over 90 seconds has filler words and recognition errors. Testing with recorded lectures is the next step after the human evaluation.
+- KO: 아직 측정하지 않았습니다. 실제 90초 전사에는 군말과 인식 오류가 섞입니다. 녹음한 강의로 시험하는 것이 사람 평가 다음 단계입니다.
+
+**Q10. Who sees the x̂₀ preview if SD-Turbo finishes in 0.6 seconds?** (SD-Turbo가 0.6초면 끝나는데 x̂₀ 미리보기는 누가 보나요?)
+
+- EN: With SD-Turbo, almost nobody. The preview is for the SD 1.5 mode, which takes about 11 seconds. I use that mode in the demo so the steps are visible; the default stays SD-Turbo.
+- KO: SD-Turbo에서는 거의 보이지 않습니다. 미리보기는 약 11초 걸리는 SD 1.5 모드를 위한 것이고, 시연에서는 과정이 보이도록 그 모드를 씁니다. 기본값은 SD-Turbo입니다.
+
+**Q11. Why sweep guidance if the default model uses none?** (기본 모델이 가이던스를 쓰지 않는데 왜 가이던스 실험을 했나요?)
+
+- EN: The SD 1.5 mode uses guidance 7.5, which sits on the flat part of the curve. I also tried weak guidance on SD-Turbo to suppress fake text. It was 30 to 40 percent slower, the fake text stayed, and at 3 the colors oversaturated, so SD-Turbo stays without guidance.
+- KO: SD 1.5 모드는 가이던스 7.5를 쓰는데, 곡선이 평평해진 구간입니다. SD-Turbo에도 가짜 글자를 줄이려고 약한 가이던스를 켜 봤습니다. 30~40% 느려졌고 가짜 글자는 그대로였으며, 3에서는 색이 과해져서 SD-Turbo는 가이던스 없이 둡니다.
+
+**Q12. Why SD-Turbo instead of gpt-image-2?** (왜 gpt-image-2 대신 SD-Turbo인가요?)
+
+- EN: The picture takes under a second instead of 14 to 19, so the whole slide is ready in about 6 seconds instead of 20. It runs locally for free, and I can open up the sampling process. The trade-off is fake text in some images. Switching back is a single environment variable.
+- KO: 그림이 14~19초 대신 1초 안에 나와서, 장 전체가 20초 대신 약 6초에 준비됩니다. 로컬에서 무료로 돌며, 샘플링 과정을 직접 다룰 수 있습니다. 대신 일부 그림에 가짜 글자가 생깁니다. 환경변수 하나로 다시 바꿀 수 있습니다.
+
+**Q13. Does it work for English lectures?** (영어 강의에서도 되나요?)
 
 - EN: Not yet. Speech recognition is set to Korean and the detector rules are Korean phrases. The planner LLM itself can write English slides, so adding English trigger phrases and switching the STT language is the main work.
 - KO: 아직은 아닙니다. 음성 인식 언어가 한국어이고 감지 규칙도 한국어 표현입니다. 기획 LLM은 영어 슬라이드도 쓸 수 있으므로, 영어 요청 표현을 추가하고 STT 언어를 바꾸는 것이 주된 작업입니다.
