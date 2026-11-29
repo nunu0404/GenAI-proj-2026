@@ -47,128 +47,128 @@ const H = THEME.colors; // hex-only 옵션(차트, 그림자)용
 const SCRIPT = [
   {
     title: "Title",
-    en: "Hi, I'm [name], and my project is NextSlide. While I lecture, I say what the next slide should show, and it gets made while I keep talking.",
-    ko: "안녕하세요, [이름]입니다. 제 프로젝트는 NextSlide입니다. 강의하다가 다음 장에 무엇을 보여 줄지 말하면, 제가 계속 말하는 동안 그 장이 만들어집니다.",
+    en: "Hello, I'm [name]. Today I'll show you NextSlide. You just say what the next slide should show, and it gets made while you keep talking.",
+    ko: "안녕하세요, [이름]입니다. 오늘 소개할 프로젝트는 NextSlide입니다. 다음 장에 무엇을 보여 줄지 말만 하면, 말을 이어 가는 동안 그 장이 만들어집니다.",
   },
   {
     title: "An idea, but no slide",
-    en: "When I teach, analogies often come up on the spot, like telling lost students that overfitting is a student who memorized the answers to old exams. But there is no slide for it, and making one would mean stopping the lecture.",
-    ko: "수업을 하다 보면 비유가 그 자리에서 떠오릅니다. 예를 들어 학생들이 잘 못 따라오면, 과적합은 기출문제 답을 외운 학생과 같다고 설명합니다. 그런데 이 비유를 보여 줄 슬라이드가 없고, 지금 만들려면 강의를 멈춰야 합니다.",
+    en: "Imagine a professor in class. The students look lost, so the professor comes up with an analogy. Overfitting is like a student who memorized old exam answers. Good analogy, but there's no slide for it. Making one now means stopping the lecture.",
+    ko: "강의 중인 교수님을 떠올려 보겠습니다. 학생들이 잘 못 따라오자 교수님이 비유를 하나 꺼냅니다. 과적합은 기출문제 답만 외운 학생과 같다고요. 좋은 비유인데 보여 줄 슬라이드가 없습니다. 지금 만들려면 강의를 멈춰야 합니다.",
   },
   {
     title: "Just say it",
-    en: "With NextSlide, I just say it. Here I said in Korean: 'In the next slide, I'll explain overfitting with a student who memorized the exam questions.'",
-    ko: "NextSlide를 쓰면 그냥 말하면 됩니다. 이번에는 한국어로 이렇게 말했습니다. '다음 슬라이드에서는 과적합을 시험 문제를 외운 학생에 비유해서 설명하겠습니다.'",
+    en: "With NextSlide, the professor just says it out loud, like this sentence in Korean. 'In the next slide, I'll explain overfitting with a student who memorized the exam questions.'",
+    ko: "NextSlide를 쓰면 그냥 말로 하면 됩니다. 예를 들면 이렇게요. '다음 슬라이드에서는 과적합을 시험 문제를 외운 학생에 비유해서 설명하겠습니다.'",
   },
   {
     title: "The slide it made",
-    en: "This is the slide it made, with a title, three short points and a picture. This run used the image API and took about 20 seconds.",
-    ko: "그렇게 해서 나온 장이 이것입니다. 제목과 짧은 설명 세 줄, 그림이 들어 있습니다. 이번에는 이미지 API를 써서 20초쯤 걸렸습니다.",
+    en: "And this is the slide that came out. A title, three short points, and a picture. This one used an image API, and it took about twenty seconds.",
+    ko: "그러면 이런 장이 나옵니다. 제목, 짧은 설명 세 줄, 그리고 그림입니다. 이 장은 이미지 API로 만들었고 20초 정도 걸렸습니다.",
   },
   {
     title: "How it works",
-    en: "It listens, decides whether I asked for a slide, and makes it. Slide generators need a typed prompt before class, and live tools like ZeroPrep change the screen on every sentence. NextSlide waits for a spoken request, uses what I just said, and shows me first.",
-    ko: "말을 듣고, 슬라이드 요청인지 판단하고, 장을 만듭니다. 슬라이드 생성 도구는 수업 전에 프롬프트를 입력해야 하고, ZeroPrep 같은 실시간 도구는 말할 때마다 화면을 바꿉니다. NextSlide는 말로 한 요청을 기다렸다가, 방금 한 말을 함께 쓰고, 저에게 먼저 보여 줍니다.",
+    en: "It works in three steps. It listens, it decides if this is a request, and it makes the slide. Other tools work differently. Slide generators need a typed prompt before class, and ZeroPrep changes the screen on every sentence. NextSlide waits for a spoken request, uses what was just said, and shows the presenter first.",
+    ko: "동작은 세 단계입니다. 듣고, 요청인지 판단하고, 장을 만듭니다. 다른 도구와는 다릅니다. 슬라이드 생성 도구는 수업 전에 프롬프트를 입력해야 하고, ZeroPrep은 문장마다 화면을 바꿉니다. NextSlide는 말로 한 요청을 기다리고, 방금 한 말을 함께 쓰고, 발표자에게 먼저 보여 줍니다.",
   },
   {
     title: "Only clear requests",
-    en: "The second step matters most, because a wrong slide interrupts the lecture. It reacts only to clear requests, not to negations or quotes, and on 60 test sentences it was right 56 times.",
-    ko: "두 번째 단계가 가장 중요합니다. 엉뚱한 장이 나오면 강의가 끊기기 때문입니다. 분명한 요청에만 반응하고 부정하는 말이나 인용한 말에는 반응하지 않으며, 평가 문장 60개 중 56개를 맞혔습니다.",
+    en: "The second step is the most important. A wrong slide would interrupt the lecture. So it reacts only to clear requests. It ignores 'don't make a slide', and it ignores quotes. In my test, it got 56 out of 60 sentences right.",
+    ko: "두 번째 단계가 가장 중요합니다. 엉뚱한 장이 나오면 강의가 끊기니까요. 그래서 분명한 요청에만 반응합니다. '만들지 마세요' 같은 말이나 인용한 말은 무시합니다. 평가 문장 60개 중 56개를 맞혔습니다.",
   },
   {
     title: "You see it first",
-    en: "The new slide comes to me first. The text appears right away, the picture follows, and the audience sees it only when I advance.",
-    ko: "새 장은 저한테 먼저 옵니다. 글이 바로 뜨고 그림이 뒤따라오며, 청중은 제가 넘길 때 비로소 봅니다.",
+    en: "The new slide goes to the presenter first. The text comes right away, and the picture a bit later. The audience sees it only when the presenter moves on.",
+    ko: "새 장은 발표자에게 먼저 갑니다. 글이 바로 오고 그림은 조금 뒤에 옵니다. 청중은 발표자가 넘길 때 비로소 봅니다.",
   },
   {
     title: "What was said before",
-    en: "This is the part I care about most. In this test scenario, a history teacher talks about the Joseon civil service exam, then says 'show the exam hall'. That alone is vague, so NextSlide also sends the last 90 seconds of speech and the current slide.",
-    ko: "제가 가장 공들인 부분입니다. 이 평가 시나리오에서 역사 선생님은 조선의 과거 시험 이야기를 하다가 '시험장 풍경을 보여 주세요'라고 합니다. 이것만으로는 모호해서, NextSlide는 직전 90초 동안 한 말과 현재 장도 같이 보냅니다.",
+    en: "This is the part I worked on most. In this history class, the teacher talks about the Joseon civil service exam, then says, 'show the exam hall.' That alone is not clear. So NextSlide also sends the last ninety seconds of speech and the current slide.",
+    ko: "제가 가장 공들인 부분입니다. 이 역사 수업에서 선생님은 조선의 과거 시험 이야기를 하다가 '시험장 풍경을 보여 주세요'라고 합니다. 이 말만으로는 분명하지 않습니다. 그래서 NextSlide는 직전 90초 동안 한 말과 지금 장도 같이 보냅니다.",
   },
   {
     title: "Same request, different picture",
-    en: "The request, the model and the seed are the same. The request alone gives a modern classroom. With the lecture before it, we get the Joseon exam ground the teacher meant, and nobody wrote a prompt.",
-    ko: "요청도, 모델도, 시드도 같습니다. 요청만 주면 현대식 교실이 나오고, 앞의 강의까지 주면 선생님이 말한 조선의 과거 시험장이 나옵니다. 프롬프트는 아무도 쓰지 않았습니다.",
+    en: "Same request, same model, same seed. With the request only, we get a modern classroom. With what the teacher said before, we get the Joseon exam hall. And nobody wrote a prompt.",
+    ko: "요청도, 모델도, 시드도 같습니다. 요청만 주면 요즘 교실이 나옵니다. 앞에서 한 말까지 주면 조선의 과거 시험장이 나옵니다. 프롬프트는 아무도 쓰지 않았습니다.",
   },
   {
     title: "A picture only when it helps",
-    en: "Lecture 17 showed that image models still get text and numbers wrong. So only illustrations go to the image model. Equations are typeset, and comparisons use a fixed layout.",
-    ko: "17강에서 봤듯이 이미지 모델은 아직 글자와 숫자를 자주 틀립니다. 그래서 설명 그림만 이미지 모델에 보내고, 수식은 조판하고, 비교는 정해진 레이아웃을 씁니다.",
+    en: "We learned in Lecture 17 that image models still get text and numbers wrong. So only pictures go to the image model. Equations and comparisons are drawn by the app itself.",
+    ko: "17강에서 배웠듯이 이미지 모델은 아직 글자와 숫자를 자주 틀립니다. 그래서 그림만 이미지 모델에 맡기고, 수식과 비교표는 앱이 직접 그립니다.",
   },
   {
     title: "Watching diffusion",
-    en: "Here is the link to the course. At every step, the diffusion model predicts the final image, x-hat-zero from Lecture 17. I show that prediction, so you can watch the picture form. You'll see it live in a moment.",
-    ko: "여기가 수업 내용과 이어지는 부분입니다. 확산 모델은 매 단계 최종 그림, 즉 17강에서 배운 x̂₀를 예측합니다. 이 예측을 화면에 띄워서 그림이 만들어지는 과정을 볼 수 있게 했습니다. 곧 시연에서 직접 보시게 됩니다.",
+    en: "Now, a link to our class. At every step, the diffusion model guesses the final image, x-hat-zero from Lecture 17. I show this guess on screen, so you can watch the picture take shape. You'll see it in the demo.",
+    ko: "이제 수업 내용과 연결해 보겠습니다. 확산 모델은 단계마다 최종 그림, 즉 17강에서 배운 x̂₀를 추측합니다. 이 추측을 화면에 보여 줘서 그림이 만들어지는 과정을 볼 수 있게 했습니다. 시연에서 직접 보시게 됩니다.",
   },
   {
     t: "2:00", title: "Live demo",
-    en: "Now let me show it live. The system is built for Korean lectures, so I'll speak the lecture lines in Korean and translate as I go. Please watch for the four things on this slide. (Run the demo. See the demo script below.)",
-    ko: "이제 직접 보여 드리겠습니다. 한국어 강의용 시스템이라 강의 문장은 한국어로 말하고 바로 영어로 옮기겠습니다. 이 화면에 적은 네 가지를 봐 주세요. (시연 진행. 아래 시연 대본 참고)",
+    en: "Now let me show you the real thing. I'll play the professor. The system is built for Korean lectures, so I'll speak in Korean and then translate. Please watch for these four things. (Run the demo. See the demo script below.)",
+    ko: "이제 실제로 보여 드리겠습니다. 제가 교수 역할을 하겠습니다. 한국어 강의용 시스템이라 한국어로 말하고 바로 영어로 옮기겠습니다. 이 네 가지를 봐 주세요. (시연 진행. 아래 시연 대본 참고)",
   },
   {
     title: "Q1 setup",
-    en: "I ran three experiments, each with its setup first. First, is it fast enough for a live lecture? I drew 12 lecture scenes, two seeds each, with Stable Diffusion 1.5 at 25 steps and SD-Turbo, a distilled model that needs two. I measured seconds per image and the CLIP score, which says how well the picture matches the scene sentence.",
-    ko: "실험은 세 가지이고, 질문마다 설정을 먼저 보여 드리겠습니다. 첫 번째는 강의 중에 쓸 만큼 빠른가입니다. 강의 장면 12개를 시드 두 개씩, 25단계짜리 Stable Diffusion 1.5와 2단계면 되는 증류 모델 SD-Turbo로 그렸습니다. 그림 한 장에 걸린 시간과, 그림이 장면 문장과 얼마나 맞는지 보는 CLIP 점수를 쟀습니다.",
+    en: "Now, the experiments. Each time, I'll show the setup first. Question one. Is it fast enough for a live lecture? I compared Stable Diffusion 1.5 with 25 steps, and SD-Turbo, a distilled model that needs only two. Both drew the same 12 lecture scenes. I measured the time per image and the CLIP score, which shows how well the picture matches the sentence.",
+    ko: "이제 실험입니다. 질문마다 실험 설정부터 보여 드리겠습니다. 첫 번째 질문입니다. 강의 중에 쓸 만큼 빠를까요? 25단계짜리 Stable Diffusion 1.5와, 2단계면 되는 증류 모델 SD-Turbo를 비교했습니다. 두 모델 모두 같은 강의 장면 12개를 그렸습니다. 그림 한 장에 걸린 시간과, 그림이 문장과 얼마나 맞는지 보여 주는 CLIP 점수를 쟀습니다.",
   },
   {
     title: "Q1 result",
-    en: "Stable Diffusion 1.5 takes 11 seconds per image, because with guidance it runs the U-Net 50 times. SD-Turbo runs it twice and takes 0.7 seconds. The whole slide went from 20 seconds to about 6, and 5 of those 6 are now the language model. So SD-Turbo is the default.",
-    ko: "Stable Diffusion 1.5는 가이던스 때문에 U-Net을 50번 돌려서 그림 한 장에 11초가 걸립니다. SD-Turbo는 두 번만 돌려서 0.7초입니다. 장 전체로는 20초에서 약 6초로 줄었고, 이제 그 6초 중 5초는 언어 모델입니다. 그래서 SD-Turbo를 기본값으로 정했습니다.",
+    en: "Stable Diffusion 1.5 takes eleven seconds per image. With guidance, it runs the U-Net fifty times. SD-Turbo runs it only twice, so it takes under a second. The whole slide went from twenty seconds to about six. So SD-Turbo is the default.",
+    ko: "Stable Diffusion 1.5는 그림 한 장에 11초가 걸립니다. 가이던스 때문에 U-Net을 50번 돌리기 때문입니다. SD-Turbo는 두 번만 돌려서 1초도 안 걸립니다. 장 전체로는 20초에서 6초 정도로 줄었습니다. 그래서 SD-Turbo를 기본값으로 씁니다.",
   },
   {
     title: "Q2 setup",
-    en: "Second, guidance. Lecture 17 says stronger guidance follows the condition more closely but gives less variety. So I changed only the guidance scale, and I also measured variety, meaning how different the two seeds' pictures are.",
-    ko: "두 번째는 가이던스입니다. 17강에서 가이던스를 세게 주면 조건은 더 잘 따르지만 다양성은 줄어든다고 배웠습니다. 그래서 가이던스 스케일만 바꾸고, 두 시드로 그린 그림이 서로 얼마나 다른지를 다양성으로 함께 쟀습니다.",
+    en: "Question two. What does guidance change? Lecture 17 says stronger guidance follows the prompt better, but gives less variety. So I changed only the guidance scale, and also measured variety, how different the two seeds' pictures are.",
+    ko: "두 번째 질문입니다. 가이던스는 무엇을 바꿀까요? 17강에서 가이던스를 세게 하면 프롬프트를 더 잘 따르지만 다양성은 줄어든다고 배웠습니다. 그래서 가이던스 값만 바꾸고, 두 시드로 그린 그림이 서로 얼마나 다른지를 다양성으로 함께 쟀습니다.",
   },
   {
     title: "Q2 result: pictures",
-    en: "Here is one scene with the same seed. At 1 the picture barely forms, and by 7.5 you can clearly see the hiker in the valley.",
-    ko: "같은 시드로 그린 장면 하나입니다. 1에서는 그림이 거의 형태를 갖추지 못하고, 7.5쯤 되면 골짜기를 걷는 등산객이 또렷하게 보입니다.",
+    en: "This is one scene with the same seed. At one, you can barely see anything. At seven point five, you can clearly see a hiker in the valley.",
+    ko: "같은 시드로 그린 장면 하나입니다. 1에서는 거의 아무것도 보이지 않고, 7.5에서는 골짜기를 걷는 등산객이 또렷하게 보입니다.",
   },
   {
     title: "Q2 result: the trade-off",
-    en: "Over all 12 scenes, the CLIP score rises and levels off around 5, while variety mostly falls, as the lecture predicted. The SD 1.5 mode uses 7.5. Weak guidance on SD-Turbo didn't stop the fake text and only made it slower, so it stays off.",
-    ko: "장면 12개 전체로 보면 CLIP 점수는 오르다가 5 근처에서 멈추고, 다양성은 대체로 떨어집니다. 수업에서 배운 대로입니다. SD 1.5 모드는 7.5를 씁니다. SD-Turbo에 약한 가이던스를 켜 봤지만 가짜 글자는 줄지 않고 느려지기만 해서 끄고 씁니다.",
+    en: "Across all 12 scenes, the CLIP score goes up, then stays flat after five. Variety mostly goes down, just like the lecture said. In the system, the SD 1.5 mode uses seven point five. Weak guidance on SD-Turbo didn't remove the fake text, so it stays off.",
+    ko: "장면 12개 전체로 보면 CLIP 점수는 오르다가 5부터는 거의 그대로입니다. 다양성은 대체로 줄어듭니다. 수업에서 배운 그대로입니다. 시스템에서는 SD 1.5 모드에 7.5를 씁니다. SD-Turbo에 약한 가이던스를 켜 봤지만 가짜 글자가 없어지지 않아서 꺼 두었습니다.",
   },
   {
     title: "Q3 test data",
-    en: "Third, the main question: does the lecture context help? With an AI assistant, I wrote 42 lecture scenarios, 30 based on this course. Here, the lecturer compares noise to ink spreading in water, then asks for the reverse with the same analogy. The intended picture was committed before generating.",
-    ko: "세 번째가 가장 중요한 질문입니다. 강의 맥락이 도움이 될까요? 개발을 돕는 AI와 함께 강의 시나리오 42개를 만들었고, 그중 30개는 이 수업을 바탕으로 했습니다. 이 예에서 강사는 잡음을 물에 퍼지는 잉크에 비유하고, 같은 비유로 역방향을 보여 달라고 합니다. 강사가 뜻한 그림은 생성 전에 커밋해 두었습니다.",
+    en: "Question three is the main one. Does the lecture context help? With an AI assistant, I wrote 42 lecture scenarios, 30 from this course. In this one, the lecturer compares noise to ink spreading in water, then asks for the reverse with the same analogy. I wrote down the intended picture and saved it in git before generating.",
+    ko: "세 번째 질문이 가장 중요합니다. 강의 맥락이 도움이 될까요? AI 보조 도구와 함께 강의 시나리오 42개를 만들었고, 30개는 이 수업에서 가져왔습니다. 이 예에서 강사는 잡음을 물에 퍼지는 잉크에 비유하고, 같은 비유로 역방향을 보여 달라고 합니다. 강사가 뜻한 그림은 생성하기 전에 적어서 git에 저장해 두었습니다.",
   },
   {
     title: "Q3 setup",
-    en: "Each request runs twice. A gets only the request, and B also gets the three sentences before it and the current slide. I scored each picture by CLIP similarity to the intended scene, with a paired permutation test.",
-    ko: "요청마다 두 번 돌립니다. A는 요청만 받고, B는 그 앞의 세 문장과 현재 장까지 받습니다. 그림마다 정답 장면과의 CLIP 유사도로 점수를 매기고, 짝지은 순열 검정으로 비교했습니다.",
+    en: "Each request runs twice. A gets only the request. B also gets the three sentences before it and the current slide. Then CLIP measures how close each picture is to the intended scene, and a paired permutation test compares A and B.",
+    ko: "요청마다 두 번 돌립니다. A는 요청만 받고, B는 앞의 세 문장과 지금 장까지 받습니다. 그다음 그림이 정답 장면과 얼마나 가까운지 CLIP으로 재고, 짝지은 순열 검정으로 A와 B를 비교합니다.",
   },
   {
     title: "Q3 result",
-    en: "Most bars are above zero. On average B is 2.1 points closer, with p equal to 0.010. The exam hall and the ink are the two tallest bars, so a typical gain is about 1.5. And without the context, it had to ask what I meant 7 times out of 42. With it, never.",
-    ko: "대부분의 막대가 0보다 위에 있습니다. 평균으로 B가 2.1점 더 가까웠고 p값은 0.010입니다. 시험장과 잉크가 가장 긴 두 막대라서, 보통의 차이는 1.5 정도입니다. 또 맥락이 없을 때는 42번 중 7번 무슨 뜻인지 되물었고, 맥락이 있을 때는 한 번도 묻지 않았습니다.",
+    en: "Most bars are above zero. On average, B was 2.1 points closer, with a p-value of 0.01. The exam hall and the ink are the tallest bars, so a typical gain is about 1.5. And without the context, the system asked 'which one?' seven times out of 42. With it, never.",
+    ko: "대부분의 막대가 0보다 위에 있습니다. 평균으로 B가 2.1점 더 가까웠고 p값은 0.01입니다. 시험장과 잉크가 가장 긴 막대라서, 보통은 1.5점 정도 차이입니다. 또 맥락이 없을 때는 42번 중 7번 '어떤 거요?'라고 되물었고, 맥락이 있을 때는 한 번도 묻지 않았습니다.",
   },
   {
     title: "Still hard",
-    en: "Some problems remain. The fast model draws fake text in about 9 of 34 images, and prompt rules didn't fix it. CLIP is my only judge, and I wrote the scenarios with an AI assistant, so a blind human evaluation comes next.",
-    ko: "아직 남은 문제도 있습니다. 빠른 모델이 34장 중 9장 정도에 가짜 글자를 그렸고, 프롬프트 규칙으로도 나아지지 않았습니다. 평가는 CLIP 하나뿐이고 시나리오는 AI 보조 도구와 함께 썼기 때문에, 다음에는 사람이 보는 블라인드 평가를 하려고 합니다.",
+    en: "Some problems remain. The fast model draws fake text in about 9 of 34 images, and prompt rules didn't fix it. CLIP is my only judge so far, and I wrote the scenarios with an AI assistant. So next, I'll run a blind test with real people.",
+    ko: "아직 남은 문제도 있습니다. 빠른 모델이 34장 중 9장 정도에 가짜 글자를 그렸고, 프롬프트 규칙으로도 고쳐지지 않았습니다. 지금까지 평가는 CLIP 하나뿐이고 시나리오도 AI 보조 도구와 함께 썼습니다. 그래서 다음에는 사람이 직접 보는 블라인드 평가를 하려고 합니다.",
   },
   {
     title: "To sum up",
-    en: "So, you say what the next slide should show, and it's ready in seconds. The lecture context brings the picture closer to what you meant, and the weak spot is still the image model. Thank you. I'm happy to take questions.",
-    ko: "정리하면, 다음 장에 보여 줄 것을 말하면 몇 초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 장면에 더 가까워지고, 아직 약한 부분은 이미지 모델입니다. 감사합니다. 질문 받겠습니다.",
+    en: "So, just say what the next slide should show, and it's ready in a few seconds. The lecture context brings the picture closer to what you meant. The weak point is still the image model. Thank you. I'm happy to take questions.",
+    ko: "정리하면, 다음 장에 보여 줄 것을 말하기만 하면 몇 초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 것에 더 가까워집니다. 아직 약한 부분은 이미지 모델입니다. 감사합니다. 질문 받겠습니다.",
   },
   {
     t: "-", title: "Backup: prior work", backup: true,
-    en: "(Use if asked about prior work.) Live-staging tools such as ZeroPrep interpret every utterance and show the result to the audience right away. NextSlide reacts only to explicit requests, shows the presenter first, and picks the slide form instead of always making cards.",
-    ko: "(이전 연구를 물으면 사용) ZeroPrep 같은 실시간 발표 도구는 모든 발화를 해석해 바로 청중에게 보여 줍니다. NextSlide는 명시적인 요청에만 반응하고, 발표자에게 먼저 보여 주며, 항상 카드를 만드는 대신 슬라이드 형태를 고릅니다.",
+    en: "(If asked about prior work.) Tools like ZeroPrep react to every sentence and show the result to the audience right away. NextSlide is different in three ways. It reacts only to clear requests, it shows the presenter first, and it picks the kind of slide instead of always making cards.",
+    ko: "(이전 연구를 물으면 사용) ZeroPrep 같은 도구는 모든 문장에 반응해서 결과를 바로 청중에게 보여 줍니다. NextSlide는 세 가지가 다릅니다. 분명한 요청에만 반응하고, 발표자에게 먼저 보여 주고, 늘 카드를 만드는 대신 장의 종류를 고릅니다.",
   },
   {
     t: "-", title: "Backup: system numbers", backup: true,
-    en: "(Use if asked about the detector, tests or speed.) The detector got 56 of 60 test sentences right. It missed no requests, made one slide it shouldn't have, and asked 'which topic?' three times when it didn't need to. There are 112 automated backend tests with mock providers. End to end, one run took 6.2 seconds with local SD-Turbo and 20 seconds with the gpt-image-2 API.",
-    ko: "(감지기, 테스트, 속도를 물으면 사용) 감지기는 평가 문장 60개 중 56개를 맞혔습니다. 요청을 놓친 경우는 없었고, 만들면 안 되는데 만든 경우가 1건, 주제를 괜히 되물은 경우가 3건입니다. 모의 제공자를 쓰는 자동 백엔드 테스트가 112개 있습니다. 전체 흐름은 로컬 SD-Turbo로 한 번 6.2초, gpt-image-2 API로 20초였습니다.",
+    en: "(If asked about the detector, tests or speed.) The detector got 56 out of 60 test sentences right. It never missed a request. It made one slide it shouldn't have, and three times it asked 'which topic?' when it didn't need to. There are 112 automated backend tests. One full run took 6.2 seconds with local SD-Turbo, and 20 seconds with the image API.",
+    ko: "(감지기, 테스트, 속도를 물으면 사용) 감지기는 평가 문장 60개 중 56개를 맞혔습니다. 요청을 놓친 적은 없습니다. 만들면 안 되는데 만든 경우가 한 번, 괜히 주제를 되물은 경우가 세 번입니다. 자동 백엔드 테스트는 112개입니다. 전체 흐름은 로컬 SD-Turbo로 한 번 6.2초, 이미지 API로 20초였습니다.",
   },
   {
     t: "-", title: "Backup: how it was measured", backup: true,
-    en: "(Use if asked about the method.) Scores are cosine similarity from CLIP ViT-B/32 times 100. It is a different model from the generators' text encoders. Times are medians on an Apple M5 laptop with 16 GB, with the first call excluded as warm-up. Confidence intervals come from resampling the scenes. The X4 test flips the sign of each paired difference 20,000 times. SD-Turbo is based on SD 2.1, so its gain is not from distillation alone. The experiments also found a real bug. Prompts longer than CLIP's 77 tokens lost their style words, and that is fixed now.",
-    ko: "(실험 방법을 물으면 사용) 점수는 CLIP ViT-B/32로 잰 코사인 유사도에 100을 곱한 값이고, 생성 모델의 텍스트 인코더와는 다른 모델입니다. 시간은 Apple M5, 메모리 16GB 노트북에서 잰 중앙값이고, 첫 호출은 워밍업이라 뺐습니다. 신뢰구간은 장면을 다시 뽑는 부트스트랩으로 구했습니다. X4 검정은 짝 차이의 부호를 20,000번 무작위로 뒤집었습니다. SD-Turbo는 SD 2.1 기반이라 빨라진 것이 증류만의 효과는 아닙니다. 실험하다가 실제 버그도 찾았습니다. CLIP의 77토큰을 넘는 프롬프트에서 화풍 문구가 잘리던 문제였고, 지금은 고쳤습니다.",
+    en: "(If asked about the method.) The score is CLIP ViT-B/32 cosine similarity times 100. It's a different model from the text encoders inside the generators. Times are medians on my laptop, an Apple M5 with 16 GB, and I skipped the first warm-up run. The confidence intervals come from resampling the scenes. The Q3 test flips the sign of each pair's difference 20,000 times. Also, SD-Turbo is based on SD 2.1, so its gain is not only from distillation. And the experiments found a real bug. Prompts longer than 77 tokens lost their style words. That's fixed now.",
+    ko: "(실험 방법을 물으면 사용) 점수는 CLIP ViT-B/32로 잰 코사인 유사도에 100을 곱한 값이고, 생성 모델 안의 텍스트 인코더와는 다른 모델입니다. 시간은 제 노트북(Apple M5, 16GB)에서 잰 중앙값이고, 첫 번째 워밍업 실행은 뺐습니다. 신뢰구간은 장면을 다시 뽑는 방식으로 구했습니다. 질문 3의 검정은 짝 차이의 부호를 20,000번 뒤집었습니다. 또 SD-Turbo는 SD 2.1 기반이라 좋아진 것이 증류만의 효과는 아닙니다. 그리고 실험하다가 실제 버그를 찾았습니다. 77토큰을 넘는 프롬프트에서 화풍 문구가 잘렸는데, 지금은 고쳤습니다.",
   },
 ];
 
@@ -188,29 +188,29 @@ const DEMO = [
     step: "1. Normal speech: nothing happens", time: "0:20",
     speak: "과적합은 모델이 학습 데이터에 지나치게 맞춰져서 새로운 데이터에는 잘 대응하지 못하는 현상입니다.",
     meaning: "Overfitting is when a model fits the training data too closely and fails on new data.",
-    point_en: "Point at the live caption. \"I just explained overfitting in Korean. It's an explanation, not a request, so nothing is generated.\"",
-    point_ko: "자막을 가리키며: \"방금 한국어로 과적합을 설명했습니다. 요청이 아니라 설명이라서 아무것도 생성되지 않습니다.\"",
+    point_en: "Point at the live caption. \"I just explained overfitting in Korean. That's an explanation, not a request. So nothing happens.\"",
+    point_ko: "자막을 가리키며: \"방금 한국어로 과적합을 설명했습니다. 요청이 아니라 설명이라서 아무 일도 일어나지 않습니다.\"",
   },
   {
     step: "2. Request: the text comes first", time: "0:40",
     speak: "다음 슬라이드에서는 과적합을 시험 문제를 외운 학생에 비유해서 설명하겠습니다.",
     meaning: "In the next slide, I'll explain overfitting with a student who memorized the exam answers.",
-    point_en: "\"I said: in the next slide, I'll explain overfitting with a student who memorized the exam answers. The detector confirmed the request. The title and bullets appear first in my preview. The audience screen hasn't changed yet.\"",
-    point_ko: "\"방금 '다음 슬라이드에서는 과적합을 시험 문제를 외운 학생에 비유해서 설명하겠습니다'라고 했습니다. 감지기가 요청을 확정했고, 제목과 본문이 먼저 제 미리보기에 뜹니다. 청중 화면은 아직 그대로입니다.\"",
+    point_en: "\"Now I asked for a slide. In the next slide, explain overfitting with a student who memorized the exam answers. The request is detected. In my preview, the title and the points come first. The audience screen hasn't changed yet.\"",
+    point_ko: "\"이번에는 슬라이드를 요청했습니다. '다음 슬라이드에서는 과적합을 시험 문제를 외운 학생에 비유해서 설명하겠습니다.' 요청으로 인식됐고, 제 미리보기에 제목과 본문이 먼저 뜹니다. 청중 화면은 아직 그대로입니다.\"",
   },
   {
     step: "3. Denoising preview, then advance", time: "0:30",
     speak: "(없음. 그림이 만들어지는 동안 영어로 계속 설명합니다.)",
     meaning: "",
-    point_en: "\"For the demo I run Stable Diffusion 1.5 so the steps are visible. SD-Turbo would finish too fast to see. This blurry picture is x-hat-zero, the model's guess at each step. Now it's ready, so I advance, and the audience sees it.\" Press the right arrow key.",
-    point_ko: "\"시연에서는 단계가 보이도록 Stable Diffusion 1.5를 씁니다. SD-Turbo는 너무 빨라 보이지 않습니다. 이 흐린 그림이 매 단계 모델이 추측한 x̂₀입니다. 준비됐으니 넘기면 청중 화면에도 나타납니다.\" 오른쪽 방향키.",
+    point_en: "\"For the demo, I'm using Stable Diffusion 1.5, so you can see the steps. SD-Turbo is too fast to see. This blurry picture is x-hat-zero, the model's guess at each step. Okay, it's ready. When I move to it, the audience sees it too.\" Press the right arrow key.",
+    point_ko: "\"시연에서는 단계가 보이도록 Stable Diffusion 1.5를 씁니다. SD-Turbo는 너무 빨라서 보이지 않습니다. 이 흐린 그림이 단계마다 모델이 추측한 x̂₀입니다. 이제 준비됐습니다. 넘기면 청중 화면에도 나타납니다.\" 오른쪽 방향키.",
   },
   {
     step: "4. Negation: ignored", time: "0:20",
     speak: "다음 슬라이드는 만들지 마세요.",
     meaning: "Don't make a next slide.",
-    point_en: "\"I said: don't make a next slide. It is detected as a negation, so nothing is generated.\"",
-    point_ko: "\"'다음 슬라이드는 만들지 마세요'라고 했습니다. 부정 지시로 판단해 생성하지 않습니다.\"",
+    point_en: "\"Now I said, don't make a next slide. That's a negation, so nothing is made.\"",
+    point_ko: "\"이번에는 '다음 슬라이드는 만들지 마세요'라고 했습니다. 하지 말라는 말이라서 아무것도 만들지 않습니다.\"",
   },
 ];
 
@@ -406,7 +406,7 @@ async function build() {
     const s = S("CONTENT", "Problem");
     s.addText("A good analogy, but no slide for it", { placeholder: "title" });
     T(s, "“Overfitting is like a student who memorized old exam answers.”", { x: M, y: 1.95, w: CW, h: 0.55, fontFace: F.EB, fontSize: 22, color: C.text1, valign: "middle" });
-    T(s, "An analogy I might come up with in the middle of a lecture", { x: M, y: 2.55, w: CW, h: 0.35, fontFace: F.L, fontSize: 15, color: C.text2 });
+    T(s, "An analogy that comes up in the middle of a lecture", { x: M, y: 2.55, w: CW, h: 0.35, fontFace: F.L, fontSize: 15, color: C.text2 });
     const bw = 2.7, bh = bw * 9 / 16, gap = 0.55, x0 = (W - 3 * bw - 2 * gap) / 2, y = 3.2;
     [["Slide 4", false], ["?", true], ["Slide 5", false]].forEach(([l, missing], i) => {
       const x = x0 + i * (bw + gap);
@@ -429,7 +429,7 @@ async function build() {
   {
     const s = S("CONTENT", "Idea");
     s.addText("With NextSlide, you just say it", { placeholder: "title" });
-    T(s, "What I said, in Korean", { x: M, y: 2.0, w: CW, h: 0.35, fontSize: 15, color: C.text2 });
+    T(s, "Said in Korean", { x: M, y: 2.0, w: CW, h: 0.35, fontSize: 15, color: C.text2 });
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 2.45, w: CW, h: 2.1, rectRadius: 0.2, fill: { color: H.accent5 }, line: { type: "none" }, objectName: "What I said" });
     T(s, [{ text: "다음 슬라이드에서는 과적합을 시험 문제를", options: { breakLine: true } }, { text: "외운 학생에 비유해서 설명하겠습니다." }],
       { x: M + 0.45, y: 2.45, w: CW - 0.9, h: 2.1, fontFace: F.EB, fontSize: 30, valign: "middle", lineSpacingMultiple: 1.25 });
@@ -481,7 +481,7 @@ async function build() {
       [false, "“If you say ‘next slide…’, it makes one.”", "ignored (a quote)"],
     ];
     const rx = 9.6;
-    T(s, "What I say (translated from Korean)", { x: M, y: 2.05, w: 7, h: 0.35, fontSize: 14, color: C.text2 });
+    T(s, "What is said (translated from Korean)", { x: M, y: 2.05, w: 7, h: 0.35, fontSize: 14, color: C.text2 });
     T(s, "What happens", { x: rx, y: 2.05, w: W - M - rx, h: 0.35, fontSize: 14, color: C.text2 });
     rows.forEach(([ok, said, res], i) => {
       const y = 2.5 + i * 0.95;
