@@ -9,7 +9,8 @@
 > | 백엔드 자동 테스트 | 112개 통과 |
 > | 요청 감지 평가 | 라벨 60개 중 56개 정답(93.3%). 놓친 요청 0건, 잘못 만든 장 1건 |
 > | 실제 API 전체 흐름 | 동작 확인(2026-11-05, 실제 마이크 포함, 단계별 n=1). 아래 1-1절 |
-> | 맥락 효과 | CLIP 기준으로 확인(시나리오 42개, p=0.010). [diffusion-experiments.md](diffusion-experiments.md)의 X4 확장 |
+> | 장 전체 시간 반복 측정 | 그림이 있는 장 중앙값: 로컬 SD-Turbo 3.6초(8회), 이미지 API 16.3초(4회), 실패 0. 2026-11-29, [diffusion-experiments.md](diffusion-experiments.md) |
+> | 맥락 효과 | CLIP 기준으로 확인(시나리오 42개, 그림 시드 6개, p=0.005). [diffusion-experiments.md](diffusion-experiments.md)의 X4 확장 |
 > | 슬라이드 형태 | 그림, 수식, 텍스트, 좌우 비교, 표, 그래프 6가지 |
 >
 > 이 문서는 처음에 실제 API 자격증명 없이 쓴 기록에서 시작했습니다. 1-1절은 2026-11-05의 실제 API 점검이고, 2절 이후의 “측정하지 않음”, “평가하지 않음” 서술은 그 이전 상태입니다. mock 실행 결과는 성능 수치로 보고하지 않습니다.
@@ -183,7 +184,7 @@ backend/.venv/bin/python eval/latency_probe.py -n 5
 
 ### 맥락 효과 A/B: 사람 평가 도구 (실행하지 않음)
 
-맥락 효과 자체는 이후 CLIP 점수로 확인했습니다(시나리오 42개, B−A +2.10, p=0.010). [diffusion-experiments.md](diffusion-experiments.md)의 X4 확장을 보세요. 아래의 사람 블라인드 평가 도구는 여전히 실행하지 않았습니다.
+맥락 효과 자체는 이후 CLIP 점수로 확인했습니다(시나리오 42개, B−A +2.12, p=0.005, 그림 시드 6개). [diffusion-experiments.md](diffusion-experiments.md)의 X4 확장을 보세요. 아래의 사람 블라인드 평가 도구는 여전히 실행하지 않았습니다.
 
 `eval/context_scenarios.json`(시나리오 12개)과 `eval/run_context_ab.py`(A: 요청만 / B: 요청 + 최근 발화 + 현재 장, 나머지 조건 고정)를 준비했습니다. 이 스크립트는 순서를 섞은 `review.html`, `rating_sheet.csv`, 별도의 `key.json`을 만들고, 집계는 `eval/score_ratings.py`로 합니다. mock으로 하네스가 동작함을 확인했을 뿐, **실제 생성과 사람 평가는 하지 않았으므로 점수가 없습니다.**
 
@@ -194,12 +195,12 @@ backend/.venv/bin/python eval/latency_probe.py -n 5
 | OpenAI Realtime 전사 실제 연결 (`gpt-live-transcribe`, `languages`, `delay`, `turn_detection: null`) | 문서 기준 구현, 가짜 서버 계약 테스트만 수행 | `STT_PROVIDER=openai`로 마이크 시작 |
 | Claude 실제 호출 (임시 기본 `claude-haiku-5-5`, effort low, `output_config.format`) | 문서와 SDK 시그니처 기준 구현, 가짜 서버 계약 테스트 | `eval/check_providers.py --text` |
 | `gpt-image-2`의 사용자 지정 크기 1536x864, quality low | 실제 계정에서 받아들여짐 (2026-11-05, 1-1절 D) | 거부되면 `IMAGE_SIZE=1536x1024`. 비율 검증 기준도 자동으로 그 크기를 따름 |
-| 실제 생성 지연, 실패 형태, 비용 | 단계별 n=1만 측정(1-1절). 반복 측정과 실패율은 미측정 | `eval/latency_probe.py` |
+| 실제 생성 지연, 실패 형태, 비용 | 2026-11-29 반복 측정(로컬 10회, API 5회, 실패 0). 표본이 작아 실패율은 아직 말하기 어려움 | `eval/latency_probe.py` |
 | 한국어 STT 정확도, VAD 임계값(450)의 적절성 | 미측정 | 실제 마이크와 강의실에서 `VAD_RMS_THRESHOLD` 조정 |
 | 실제 마이크 캡처 (브라우저) | 일반 Chrome에서 사람 목소리로 확인(2026-11-05, 1-1절 F). 자동화 테스트는 없음 | 일반 Chrome에서 직접 확인 |
 | Firefox / Safari 오디오 | 미확인 | |
 | 생성 이미지에 글자가 섞이지 않는지 | 프롬프트로만 금지. 검사 단계 없음 | 실제 생성물을 눈으로 확인 |
-| 맥락 A/B 효과 | CLIP 기준 확인(X4 확장, p=0.010). 사람 블라인드 평가는 미실시 | `eval/run_context_ab.py` 실행 후 블라인드 평가 |
+| 맥락 A/B 효과 | CLIP 기준 확인(X4 확장, p=0.005). 사람 블라인드 평가는 미실시 | `eval/run_context_ab.py` 실행 후 블라인드 평가 |
 
 ## 4. 알려진 한계
 

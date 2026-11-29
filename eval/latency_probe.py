@@ -60,6 +60,10 @@ async def main() -> None:
     sess = db.create_session("지연 측정", "대학 신입생")
     rt = SessionRuntime(sess["id"], s, db, Hub(), text, image)
     rt.ensure_started()
+    # 실제 서버처럼 로컬 모델은 미리 불러온 뒤 잰다(서버는 시작 직후 백그라운드에서 warmup 한다). API 제공자는 해당 없음.
+    warm = getattr(image, "warmup", None)
+    if warm is not None:
+        await warm()
     for i in range(args.n):
         ctx_line, req = SAMPLES[i % len(SAMPLES)]
         await rt.handle_final(f"ctx{i}", ctx_line, "simulated")
@@ -78,9 +82,10 @@ async def main() -> None:
     summary["meta"] = {"created": datetime.now().isoformat(timespec="seconds"), "mock": mock, "text_model": text.model,
                        "image_model": image.model, "image_size": s.image_size, "image_quality": s.image_quality,
                        "image_format": s.image_format, "text_effort": s.text_effort, "text_thinking": s.text_thinking or "(생략)",
-                       "cost_note": "비용은 응답 토큰 × 환경변수 단가로 계산한 추정치이며 실제 청구액이 아님", "path": "text input (force) — 발화 종료 기준 지연 계산 불가"}
+                       "cost_note": "비용은 응답 토큰 × 환경변수 단가로 계산한 추정치이며 실제 청구액이 아님", "path": "text input (force), 발화 종료 기준 지연 계산 불가",
+                       "image_warmup_before_timing": warm is not None}
     summary["jobs"] = [{k: j[k] for k in ("status", "error_code", "error_message", "metrics")} for j in db.list_jobs(sess["id"])]
-    tag = "mock" if mock else f"{text.model}-{image.model}-{s.image_quality}"
+    tag = "mock" if mock else f"{text.model}-{image.model}-{s.image_quality}".replace("/", "-")  # 모델 이름의 / 는 폴더로 읽힌다
     out = ROOT / "eval" / "results" / f"latency_{tag}_{datetime.now():%Y%m%d_%H%M%S}.json"
     if mock:
         out = Path(s.data_dir) / out.name  # mock 결과는 결과 폴더에 남기지 않는다

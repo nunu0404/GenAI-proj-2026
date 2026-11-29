@@ -84,21 +84,31 @@ def main(run_dir: Path) -> None:
     for r in runs:
         groups[key(r)].append(r)
     rows = []
+    per_scene: dict = {}  # 조건별 장면 평균(CLIP)과 장면별 다양성. 조건 간 짝 비교(같은 장면끼리)에 쓴다.
     for k, rs in sorted(groups.items(), key=lambda kv: (kv[0][0], -kv[0][1], kv[0][2])):
         by_scene: dict = defaultdict(list)
         for r in rs:
             by_scene[r["scene"]].append(r)
         scene_clip = [statistics.fmean(x["clip"] for x in v) for v in by_scene.values()]
-        div = []
-        for v in by_scene.values():
+        div, div_by_scene = [], {}
+        for sc_id, v in by_scene.items():
             pairs = list(combinations(v, 2))
             if pairs:
-                div.append(statistics.fmean(1 - float(img_emb[a["file"]] @ img_emb[b["file"]]) for a, b in pairs))
+                d = statistics.fmean(1 - float(img_emb[a["file"]] @ img_emb[b["file"]]) for a, b in pairs)
+                div.append(d)
+                div_by_scene[sc_id] = round(d, 5)
+        per_scene[f"{k[0]}|{k[1]}|{k[2]:g}"] = {
+            "clip": {sc_id: round(statistics.fmean(x["clip"] for x in v), 4) for sc_id, v in by_scene.items()},
+            "diversity": div_by_scene,
+            "seeds": sorted({r["seed"] for r in rs})}
         lo, hi = boot_ci(scene_clip)
+        dlo, dhi = boot_ci(div)  # 다양성도 장면 부트스트랩 95% 구간 (시드가 2개면 장면당 1쌍이라 넓다)
         secs = [r["seconds"] for r in rs]
         rows.append({"scheduler": k[0], "steps": k[1], "cfg": k[2], "n_images": len(rs), "n_scenes": len(by_scene),
                      "clip_mean": round(statistics.fmean(scene_clip), 2), "clip_ci_lo": round(lo, 2),
                      "clip_ci_hi": round(hi, 2), "diversity": round(statistics.fmean(div), 4) if div else None,
+                     "div_ci_lo": round(dlo, 4) if div else None, "div_ci_hi": round(dhi, 4) if div else None,
+                     "seeds_per_scene": len(rs) // max(len(by_scene), 1),
                      "sec_median": round(statistics.median(secs), 2), "sec_max": round(max(secs), 2)})
 
     with (run_dir / "summary.csv").open("w", newline="") as f:
@@ -108,11 +118,13 @@ def main(run_dir: Path) -> None:
     meta = json.loads((run_dir / "meta.json").read_text()) if (run_dir / "meta.json").exists() else {}
     md = [f"# {run_dir.name}", "", f"- 모델: {meta.get('model')} / 장치: {meta.get('device', {}).get('device')}",
           f"- 평가: {CLIP}, CLIP 유사도 = 코사인×100 (장면 문장 기준), 95% CI = 장면 부트스트랩", "",
-          "| 샘플러 | 스텝 | CFG | 이미지 | CLIP 유사도 (95% CI) | 다양성 | 시간 중앙값(s) |", "|---|---|---|---|---|---|---|"]
+          "- 다양성 = 같은 장면, 같은 조건의 그림 쌍마다 (1 − 코사인)을 평균한 값. 95% CI = 장면 부트스트랩", "",
+          "| 샘플러 | 스텝 | CFG | 이미지 | CLIP 유사도 (95% CI) | 다양성 (95% CI) | 시간 중앙값(s) |", "|---|---|---|---|---|---|---|"]
     for r in rows:
         md.append(f"| {r['scheduler']} | {r['steps']} | {r['cfg']:g} | {r['n_images']} | {r['clip_mean']} "
-                  f"({r['clip_ci_lo']}–{r['clip_ci_hi']}) | {r['diversity']} | {r['sec_median']} |")
+                  f"({r['clip_ci_lo']}–{r['clip_ci_hi']}) | {r['diversity']} ({r['div_ci_lo']}–{r['div_ci_hi']}) | {r['sec_median']} |")
     (run_dir / "summary.md").write_text("\n".join(md) + "\n")
+    (run_dir / "per_scene.json").write_text(json.dumps(per_scene, ensure_ascii=False, indent=1))
     print("\n".join(md))
 
     # 눈으로 비교할 표: 행 = 장면(시드 0), 열 = 조건

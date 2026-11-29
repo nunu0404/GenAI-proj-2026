@@ -6,7 +6,7 @@
     "machine": "arm64",
     "platform": "macOS-26.6.2-arm64-arm-64bit"
   },
-  "load_s": 3.0,
+  "load_s": 3.9,
   "args": {
     "name": "x2_cfg",
     "model": "sd15",
@@ -25,7 +25,11 @@
     ],
     "seeds": [
       0,
-      1
+      1,
+      2,
+      3,
+      4,
+      5
     ],
     "width": 768,
     "height": 432,

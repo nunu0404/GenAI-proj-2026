@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "created": "2026-11-29T17:56:57",
+    "text_model": "gpt-6-luna",
+    "image_model": "stabilityai/sd-turbo (local, 2 steps, 768x432)",
+    "path": "text input (force), 발화 종료 기준 지연 계산 불가",
+    "image_warmup_before_timing": true,
+    "note": "요약 저장 단계가 모델 이름의 '/' 때문에 실패해(이후 수정) 실행 중 출력한 작업별 줄에서 다시 만든 파일. 값은 출력 그대로."
+  },
+  "n_jobs": 10,
+  "failed": 0,
+  "picture_slides": {
+    "n": 8,
+    "total_ms_median": 3563.65,
+    "total_ms_min": 3135.9,
+    "total_ms_max": 5802.3,
+    "image_ms_median": 689.6
+  },
+  "text_ready_ms_median_all": 2835.8,
+  "cost_usd_total": 0.0039,
+  "jobs": [
+    {
+      "status": "ready",
+      "text_ready_ms": 4991.8,
+      "image_ms": 810.1,
+      "total_ms": 5802.3,
+      "text_tokens_in": 2081,
+      "text_tokens_out": 357,
+      "cost_usd": 0.0004,
+      "raw": "[1/10] ready  text=4991.8ms image=810.1ms total=5802.3ms | text tok in/out=2081/357 img tok in/out=None/None cost≈$0.0004"
+    },
+    {
+      "status": "ready",
+      "text_ready_ms": 2897.2,
+      "image_ms": 684.7,
+      "total_ms": 3582.4,
+      "text_tokens_in": 2126,
+      "text_tokens_out": 278,
+      "cost_usd": 0.0004,
+      "raw": "[2/10] ready  text=2897.2ms image=684.7ms total=3582.4ms | text tok in/out=2126/278 img tok in/out=None/None cost≈$0.0004"
+    },
+    {
+      "status": "ready",
+      "text_ready_ms": 2854.2,
+      "image_ms": 690.2,
+      "total_ms": 3544.9,
+      "text_tokens_in": 2139,
+      "text_tokens_out": 307,
+      "cost_usd": 0.0004,
+      "raw": "[3/10] ready  text=2854.2ms image=690.2ms total=3544.9ms | text tok in/out=2139/307 img tok in/out=None/None cost≈$0.0004"
+    },
+    {
+      "status": "ready",
+      "text_ready_ms": 2449.4,
+      "image_ms": 686.0,
+      "total_ms": 3135.9,
+      "text_tokens_in": 2163,
+      "text_tokens_out": 321,
+      "cost_usd": 0.0004,
+      "raw": "[4/10] ready  text=2449.4ms image=686.0ms total=3135.9ms | text tok in/out=2163/321 img tok in/out=None/None cost≈$0.0004"
+    },
+    {
+      "status": "ready",
+      "text_ready_ms": 2187.8,
+      "image_ms": null,
+      "total_ms": 2187.8,
+      "text_tokens_in": 2177,
+      "text_tokens_out": 253,
+      "cost_usd": 0.0003,
+      "raw": "[5/10] ready  text=2187.8ms image=Nonems total=2187.8ms | text tok in/out=2177/253 img tok in/out=None/None cost≈$0.0003"
+    },
+    {
+      "status": "ready",
+      "text_ready_ms": 3012.6,
+      "image_ms": 685.5,
+      "total_ms": 3698.5,
+      "text_tokens_in": 2207,
+      "text_tokens_out": 292,
+      "cost_usd": 0.0004,
+      "raw": "[6/10] ready  text=3012.6ms image=685.5ms total=3698.5ms | text tok in/out=2207/292 img tok in/out=None/None cost≈$0.0004"
+    },
+    {
+      "status": "ready",
+      "text_ready_ms": 2817.4,
+      "image_ms": 693.3,
+      "total_ms": 3511.1,
+      "text_tokens_in": 2229,
+      "text_tokens_out": 320,
+      "cost_usd": 0.0004,
+      "raw": "[7/10] ready  text=2817.4ms image=693.3ms total=3511.1ms | text tok in/out=2229/320 img tok in/out=None/None cost≈$0.0004"
+    },
+    {
+      "status": "ready",
+      "text_ready_ms": 3073.9,
+      "image_ms": 689.0,
+      "total_ms": 3763.4,
+      "text_tokens_in": 2232,
+      "text_tokens_out": 326,
+      "cost_usd": 0.0004,
+      "raw": "[8/10] ready  text=3073.9ms image=689.0ms total=3763.4ms | text tok in/out=2232/326 img tok in/out=None/None cost≈$0.0004"
+    },
+    {
+      "status": "ready",
+      "text_ready_ms": 2534.1,
+      "image_ms": 692.7,
+      "total_ms": 3227.4,
+      "text_tokens_in": 2244,
+      "text_tokens_out": 275,
+      "cost_usd": 0.0004,
+      "raw": "[9/10] ready  text=2534.1ms image=692.7ms total=3227.4ms | text tok in/out=2244/275 img tok in/out=None/None cost≈$0.0004"
+    },
+    {
+      "status": "ready",
+      "text_ready_ms": 2415.8,
+      "image_ms": null,
+      "total_ms": 2415.8,
+      "text_tokens_in": 2258,
+      "text_tokens_out": 344,
+      "cost_usd": 0.0004,
+      "raw": "[10/10] ready  text=2415.8ms image=Nonems total=2415.8ms | text tok in/out=2258/344 img tok in/out=None/None cost≈$0.0004"
+    }
+  ]
+}

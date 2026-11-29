@@ -1,0 +1,278 @@
+{
+  "jobs_total": 5,
+  "status_counts": {
+    "ready": 5
+  },
+  "failure_rate": {
+    "failed": 0,
+    "finished": 5,
+    "rate": 0.0,
+    "note": "실패율 = failed / (ready + failed). cancelled·needs_input 은 분모에서 제외하고 따로 집계"
+  },
+  "failure_codes": {},
+  "durations_ms": {
+    "vad_speech_end_to_stt_final_ms": {
+      "label": "VAD 추정 발화 종료 → 확정 STT 수신",
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "stt_final_to_confirm_ms": {
+      "label": "확정 STT 수신 → 생성 요청 확정",
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "confirm_to_text_ready_ms": {
+      "label": "요청 확정 → 슬라이드 기획 완료(텍스트)",
+      "n": 5,
+      "mean": 3259.0,
+      "median": 2956.3,
+      "p95": 4538.7,
+      "min": 2552.5,
+      "max": 4904.4
+    },
+    "image_ms": {
+      "label": "이미지 생성 소요",
+      "n": 4,
+      "mean": 13175.8,
+      "median": 13469.8,
+      "p95": 14750.3,
+      "min": 10907.8,
+      "max": 14855.9
+    },
+    "confirm_to_ready_ms": {
+      "label": "요청 확정 → 이미지 포함 준비 완료",
+      "n": 5,
+      "mean": 13800.3,
+      "median": 15340.8,
+      "p95": 19254.1,
+      "min": 2806.0,
+      "max": 19760.7
+    },
+    "vad_speech_end_to_ready_ms": {
+      "label": "VAD 추정 발화 종료 → 준비 완료",
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "client_render_ms": {
+      "label": "준비 이벤트 수신 → 브라우저 렌더링 완료",
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    }
+  },
+  "speech_end_not_computable_jobs": 5,
+  "usage": {
+    "calls_by_model": {
+      "text:openai:gpt-6-luna": 5,
+      "image:openai:gpt-image-2": 4
+    },
+    "text_input_tokens": 10712,
+    "text_output_tokens": 1414,
+    "images": 4,
+    "stt_audio_seconds": 0,
+    "ignored_after_cancel": 0,
+    "cost_estimate_usd": 0.0194,
+    "cost_note": "확인된 단가 환경변수 기반 추정치이며 실제 청구액이 아닙니다. 단가 미설정 항목은 합산하지 않습니다.",
+    "rows_without_cost": 0
+  },
+  "meta": {
+    "created": "2026-11-29T17:24:38",
+    "mock": false,
+    "text_model": "gpt-6-luna",
+    "image_model": "gpt-image-2",
+    "image_size": "1536x864",
+    "image_quality": "low",
+    "image_format": "jpeg",
+    "text_effort": "low",
+    "text_thinking": "(생략)",
+    "cost_note": "비용은 응답 토큰 × 환경변수 단가로 계산한 추정치이며 실제 청구액이 아님",
+    "path": "text input (force), 발화 종료 기준 지연 계산 불가",
+    "image_warmup_before_timing": false
+  },
+  "jobs": [
+    {
+      "status": "ready",
+      "error_code": null,
+      "error_message": null,
+      "metrics": {
+        "source": "manual",
+        "trigger": "force",
+        "planning_repairs": 0,
+        "local_fixes": [],
+        "text_model": "gpt-6-luna",
+        "diversity_retry": false,
+        "text_settings": {
+          "reasoning_effort": "none",
+          "max_output_tokens": 4000,
+          "store": false
+        },
+        "text_input_tokens": 2184,
+        "text_output_tokens": 271,
+        "text_cost_estimate_usd": 0.000354,
+        "confirm_to_text_ready_ms": 2806.0,
+        "visual_type": "comparison",
+        "confirm_to_ready_ms": 2806.0,
+        "image_skipped": true
+      }
+    },
+    {
+      "status": "ready",
+      "error_code": null,
+      "error_message": null,
+      "metrics": {
+        "source": "manual",
+        "trigger": "force",
+        "planning_repairs": 0,
+        "local_fixes": [],
+        "text_model": "gpt-6-luna",
+        "diversity_retry": false,
+        "text_settings": {
+          "reasoning_effort": "none",
+          "max_output_tokens": 4000,
+          "store": false
+        },
+        "text_input_tokens": 2172,
+        "text_output_tokens": 257,
+        "text_cost_estimate_usd": 0.000346,
+        "confirm_to_text_ready_ms": 2552.5,
+        "visual_type": "illustration",
+        "image_ms": 12788.0,
+        "confirm_to_ready_ms": 15340.8,
+        "image_model": "gpt-image-2",
+        "image_size": "1536x864",
+        "image_settings": {
+          "size": "1536x864",
+          "quality": "low",
+          "output_format": "jpeg"
+        },
+        "image_bytes": 129874,
+        "image_input_tokens": 155,
+        "image_output_tokens": 120,
+        "image_cost_estimate_usd": 0.004375
+      }
+    },
+    {
+      "status": "ready",
+      "error_code": null,
+      "error_message": null,
+      "metrics": {
+        "source": "manual",
+        "trigger": "force",
+        "planning_repairs": 0,
+        "local_fixes": [],
+        "text_model": "gpt-6-luna",
+        "diversity_retry": false,
+        "text_settings": {
+          "reasoning_effort": "none",
+          "max_output_tokens": 4000,
+          "store": false
+        },
+        "text_input_tokens": 2147,
+        "text_output_tokens": 292,
+        "text_cost_estimate_usd": 0.000361,
+        "confirm_to_text_ready_ms": 2956.3,
+        "visual_type": "illustration",
+        "image_ms": 10907.8,
+        "confirm_to_ready_ms": 13866.0,
+        "image_model": "gpt-image-2",
+        "image_size": "1536x864",
+        "image_settings": {
+          "size": "1536x864",
+          "quality": "low",
+          "output_format": "jpeg"
+        },
+        "image_bytes": 126427,
+        "image_input_tokens": 162,
+        "image_output_tokens": 120,
+        "image_cost_estimate_usd": 0.00441
+      }
+    },
+    {
+      "status": "ready",
+      "error_code": null,
+      "error_message": null,
+      "metrics": {
+        "source": "manual",
+        "trigger": "force",
+        "planning_repairs": 0,
+        "local_fixes": [],
+        "text_model": "gpt-6-luna",
+        "diversity_retry": false,
+        "text_settings": {
+          "reasoning_effort": "none",
+          "max_output_tokens": 4000,
+          "store": false
+        },
+        "text_input_tokens": 2128,
+        "text_output_tokens": 300,
+        "text_cost_estimate_usd": 0.000363,
+        "confirm_to_text_ready_ms": 3076.0,
+        "visual_type": "illustration",
+        "image_ms": 14151.6,
+        "confirm_to_ready_ms": 17227.9,
+        "image_model": "gpt-image-2",
+        "image_size": "1536x864",
+        "image_settings": {
+          "size": "1536x864",
+          "quality": "low",
+          "output_format": "jpeg"
+        },
+        "image_bytes": 86694,
+        "image_input_tokens": 160,
+        "image_output_tokens": 120,
+        "image_cost_estimate_usd": 0.0044
+      }
+    },
+    {
+      "status": "ready",
+      "error_code": null,
+      "error_message": null,
+      "metrics": {
+        "source": "manual",
+        "trigger": "force",
+        "planning_repairs": 0,
+        "local_fixes": [],
+        "text_model": "gpt-6-luna",
+        "diversity_retry": false,
+        "text_settings": {
+          "reasoning_effort": "none",
+          "max_output_tokens": 4000,
+          "store": false
+        },
+        "text_input_tokens": 2081,
+        "text_output_tokens": 294,
+        "text_cost_estimate_usd": 0.000355,
+        "confirm_to_text_ready_ms": 4904.4,
+        "visual_type": "illustration",
+        "image_ms": 14855.9,
+        "confirm_to_ready_ms": 19760.7,
+        "image_model": "gpt-image-2",
+        "image_size": "1536x864",
+        "image_settings": {
+          "size": "1536x864",
+          "quality": "low",
+          "output_format": "jpeg"
+        },
+        "image_bytes": 125560,
+        "image_input_tokens": 162,
+        "image_output_tokens": 120,
+        "image_cost_estimate_usd": 0.00441
+      }
+    }
+  ]
+}
