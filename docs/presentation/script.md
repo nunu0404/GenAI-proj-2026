@@ -5,14 +5,14 @@
 - 예상 시간: 약 9분(본문 20장, 시연 2분 포함, 영어 대본을 분당 약 140단어로 읽고 장마다 전환 4초를 더한 값). 부록 3장은 질문이 나올 때만 씁니다.
 - 분당 120단어로 천천히 말하면 약 10분입니다. 연습할 때 시간을 재 보세요.
 - 시연을 발표 끝에 하려면 PowerPoint에서 9번(확산 과정)과 10번(Live demo) 슬라이드를 20번(To sum up) 앞으로 함께 옮기면 됩니다. 대본 순서도 같이 옮깁니다.
-- 첫 대사의 [names] 자리는 발표자 이름입니다. 이름은 공개 저장소에 올리지 않습니다. 같은 폴더에 `team.local.json`(`{"names": ["이름1", "이름2"]}`)을 만들고 `--team`을 붙여 빌드하면, 표지와 첫 대사에 이름이 들어간 덱과 대본이 `named/` 폴더에 만들어집니다.
+- 첫 대사의 [team and names] 자리는 팀과 발표자 이름입니다. 이름과 학번은 공개 저장소에 올리지 않습니다. 같은 폴더에 `team.local.json`(`title_lines`: 표지 줄 목록, `intro_en`, `intro_ko`: 첫 대사에 넣을 말)을 만들고 `--team`을 붙여 빌드하면, 표지와 첫 대사에 이름이 들어간 덱과 대본이 `named/` 폴더에 만들어집니다.
 - 글꼴: 덱은 나눔스퀘어 네오(NanumSquare Neo, NAVER 무료 글꼴)를 씁니다. 발표할 컴퓨터에 먼저 설치하세요(`fonts/README.md`). 없으면 PowerPoint가 다른 글꼴로 바꿔 보여 줍니다.
 
 ## 1. Title (0:15)
 
-**EN** Hello, everyone. We're [names], and today we'll show you NextSlide. You just say what the next slide should show, and it's made while you keep talking.
+**EN** Hello, everyone. We're [team and names], and today we'll show you NextSlide. You just say what the next slide should show, and it's made while you keep talking.
 
-**KO** 안녕하세요, 저희는 [이름]입니다. 오늘은 NextSlide를 소개하겠습니다. 다음 장에 무엇을 보여 줄지 말하기만 하면, 말을 이어 가는 동안 그 장이 만들어집니다.
+**KO** 안녕하세요, 저희는 [팀과 이름]입니다. 오늘은 NextSlide를 소개하겠습니다. 다음 장에 무엇을 보여 줄지 말하기만 하면, 말을 이어 가는 동안 그 장이 만들어집니다.
 
 ## 2. An idea, but no slide (0:25)
 
@@ -64,9 +64,9 @@
 
 ## 10. Live demo (2:00)
 
-**EN** So let me show you how it really works. I'll play the professor, and since the system is built for Korean lectures, I'll speak in Korean and then translate. Please watch for these four things. (Run the demo. See the demo script below.)
+**EN** So let me show you how it really works. I'll play the professor, and since the system is built for Korean lectures, I'll speak in Korean and then translate. Please watch for these four things.
 
-**KO** 그럼 실제로 어떻게 동작하는지 보여 드리겠습니다. 제가 교수 역할을 하는데, 한국어 강의용 시스템이라 한국어로 말하고 바로 영어로 옮기겠습니다. 이 네 가지를 봐 주세요. (시연 진행. 아래 시연 대본 참고)
+**KO** 그럼 실제로 어떻게 동작하는지 보여 드리겠습니다. 제가 교수 역할을 하는데, 한국어 강의용 시스템이라 한국어로 말하고 바로 영어로 옮기겠습니다. 이 네 가지를 봐 주세요.
 
 ### 시연 대본 (Demo script)
 
@@ -155,11 +155,11 @@
 
 **KO** 그래도 아직 두 가지 문제가 남았습니다. 첫째, 빠른 모델이 34장 중 9장 정도에 가짜 글자를 그렸고, 프롬프트 규칙으로도 고쳐지지 않았습니다. 둘째, 아직 평가는 CLIP 하나뿐이라서, 다음에는 사람이 직접 보는 블라인드 평가를 하려고 합니다.
 
-## 20. To sum up (0:25)
+## 20. To sum up (0:20)
 
-**EN** To sum up, you just say what the next slide should show, and it's ready in a few seconds. The lecture context brings the picture closer to what you meant, but the image model is still the weak point. Thank you. We're happy to take questions.
+**EN** To sum up, you just say what the next slide should show, and it's ready in a few seconds. The lecture context brings the picture closer to what you meant, but the image model is still the weak point. Thank you for listening.
 
-**KO** 정리하면, 다음 장에 보여 줄 것을 말하기만 하면 몇 초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 것에 더 가까워지지만, 아직 약한 부분은 이미지 모델입니다. 감사합니다. 질문 받겠습니다.
+**KO** 정리하면, 다음 장에 보여 줄 것을 말하기만 하면 몇 초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 것에 더 가까워지지만, 아직 약한 부분은 이미지 모델입니다. 감사합니다.
 
 ## 부록 (질문 대비)
 

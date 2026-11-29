@@ -1,7 +1,7 @@
 // NextSlide 기말 발표 PPT 생성 스크립트 (pptxgenjs).
 // 실행: NODE_PATH=<pptxgenjs 가 설치된 node_modules> node docs/presentation/build_deck.js
 // 결과: docs/presentation/NextSlide_final.pptx, docs/presentation/script.md (영어와 한국어 대본)
-// 이름 넣기: --team 을 붙이면 team.local.json 의 {"names": [...]} 를 표지와 첫 대사에 넣고 결과를 named/ 에 쓴다.
+// 이름 넣기: --team 을 붙이면 team.local.json 의 {title_lines, intro_en, intro_ko} 를 표지와 첫 대사에 넣고 결과를 named/ 에 쓴다.
 //           team.local.json 과 named/ 는 커밋하지 않는다(공개 저장소에 이름을 올리지 않기 위해).
 // 대본은 아래 SCRIPT 한 곳에서 관리하고, 슬라이드 노트와 script.md 를 함께 만든다.
 
@@ -12,7 +12,7 @@ const pptxgen = require("pptxgenjs");
 const HERE = __dirname;
 const A = (f) => path.join(HERE, "assets", f);
 const WITH_TEAM = process.argv.includes("--team");
-const TEAM = WITH_TEAM ? JSON.parse(fs.readFileSync(path.join(HERE, "team.local.json"), "utf8")).names : null;
+const TEAM = WITH_TEAM ? JSON.parse(fs.readFileSync(path.join(HERE, "team.local.json"), "utf8")) : null;
 const OUT_DIR = WITH_TEAM ? path.join(HERE, "named") : HERE;
 if (WITH_TEAM) fs.mkdirSync(OUT_DIR, { recursive: true });
 const OUT = path.join(OUT_DIR, "NextSlide_final.pptx");
@@ -53,8 +53,8 @@ const H = THEME.colors; // hex-only 옵션(차트, 그림자)용
 const SCRIPT = [
   {
     title: "Title",
-    en: `Hello, everyone. We're ${TEAM ? TEAM.join(" and ") : "[names]"}, and today we'll show you NextSlide. You just say what the next slide should show, and it's made while you keep talking.`,
-    ko: `안녕하세요, 저희는 ${TEAM ? TEAM.join(", ") : "[이름]"}입니다. 오늘은 NextSlide를 소개하겠습니다. 다음 장에 무엇을 보여 줄지 말하기만 하면, 말을 이어 가는 동안 그 장이 만들어집니다.`,
+    en: `Hello, everyone. We're ${TEAM ? TEAM.intro_en : "[team and names]"}, and today we'll show you NextSlide. You just say what the next slide should show, and it's made while you keep talking.`,
+    ko: `안녕하세요, 저희는 ${TEAM ? TEAM.intro_ko : "[팀과 이름]"}입니다. 오늘은 NextSlide를 소개하겠습니다. 다음 장에 무엇을 보여 줄지 말하기만 하면, 말을 이어 가는 동안 그 장이 만들어집니다.`,
   },
   {
     title: "An idea, but no slide",
@@ -98,8 +98,8 @@ const SCRIPT = [
   },
   {
     t: "2:00", title: "Live demo",
-    en: "So let me show you how it really works. I'll play the professor, and since the system is built for Korean lectures, I'll speak in Korean and then translate. Please watch for these four things. (Run the demo. See the demo script below.)",
-    ko: "그럼 실제로 어떻게 동작하는지 보여 드리겠습니다. 제가 교수 역할을 하는데, 한국어 강의용 시스템이라 한국어로 말하고 바로 영어로 옮기겠습니다. 이 네 가지를 봐 주세요. (시연 진행. 아래 시연 대본 참고)",
+    en: "So let me show you how it really works. I'll play the professor, and since the system is built for Korean lectures, I'll speak in Korean and then translate. Please watch for these four things.",
+    ko: "그럼 실제로 어떻게 동작하는지 보여 드리겠습니다. 제가 교수 역할을 하는데, 한국어 강의용 시스템이라 한국어로 말하고 바로 영어로 옮기겠습니다. 이 네 가지를 봐 주세요.",
   },
   {
     title: "Q1 setup",
@@ -148,8 +148,8 @@ const SCRIPT = [
   },
   {
     title: "To sum up",
-    en: "To sum up, you just say what the next slide should show, and it's ready in a few seconds. The lecture context brings the picture closer to what you meant, but the image model is still the weak point. Thank you. We're happy to take questions.",
-    ko: "정리하면, 다음 장에 보여 줄 것을 말하기만 하면 몇 초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 것에 더 가까워지지만, 아직 약한 부분은 이미지 모델입니다. 감사합니다. 질문 받겠습니다.",
+    en: "To sum up, you just say what the next slide should show, and it's ready in a few seconds. The lecture context brings the picture closer to what you meant, but the image model is still the weak point. Thank you for listening.",
+    ko: "정리하면, 다음 장에 보여 줄 것을 말하기만 하면 몇 초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 것에 더 가까워지지만, 아직 약한 부분은 이미지 모델입니다. 감사합니다.",
   },
   {
     t: "-", title: "Backup: prior work", backup: true,
@@ -279,13 +279,10 @@ const QA = [
   },
 ];
 
+// 노트에는 대사만 넣는다. 시연 단계별 대본은 script.md 와 해설서에만 둔다(발표자가 노트에서 뺀 것을 반영).
 function notesFor(i) {
   const s = SCRIPT[i];
-  let n = `${s.en}\n\n${s.ko}`;
-  if (s.title === "Live demo") {
-    n += "\n\n" + DEMO.map((d) => `${d.step}\nSPEAK: ${d.speak}${d.meaning ? `\n(= ${d.meaning})` : ""}\n${d.point_en}\n${d.point_ko}`).join("\n\n");
-  }
-  return n;
+  return `${s.en}\n\n${s.ko}`;
 }
 
 // ───────────────────────── 덱 ─────────────────────────
@@ -391,7 +388,8 @@ async function build() {
     s.addText("NextSlide", { x: M, y: 2.1, w: 6.4, h: 1.25, fontFace: F.H, fontSize: 66, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "Title" });
     T(s, [{ text: "Say what the next slide should show.", options: { breakLine: true } }, { text: "It appears while you keep talking." }],
       { x: M, y: 3.5, w: 6.3, h: 1.2, fontFace: F.L, fontSize: 22, color: C.text2, lineSpacingMultiple: 1.2 });
-    if (TEAM) T(s, TEAM.join(", "), { x: M, y: 5.85, w: 6, h: 0.45, fontFace: F.EB, fontSize: 20, color: C.text1, objectName: "Team" });
+    if (TEAM) T(s, TEAM.title_lines.map((t, i, a) => ({ text: t, options: i < a.length - 1 ? { breakLine: true } : {} })),
+      { x: M, y: 5.29, w: 6, h: 0.82, fontFace: F.EB, fontSize: 20, color: C.text1, valign: "top", objectName: "Team" });
     T(s, "Generative AI final project, Fall 2026", { x: M, y: 6.4, w: 6, h: 0.35, fontFace: F.B, fontSize: 14, color: C.text2 });
     const iw = 5.7, ih = iw * 9 / 16;
     img(s, "real_v2_illustration.jpg", 6.85, 2.05, iw, ih, "A slide made by NextSlide: a learning rate that is too large, shown as a hiker overshooting the valley", "Generated slide example", { shadow: true });
@@ -863,7 +861,7 @@ function writeScript() {
   const slow = Math.round(main.reduce((a, s) => a + rawOf(s, 120), 0) / 5) * 5;
   L.push(`- 분당 120단어로 천천히 말하면 약 ${koTime(slow)}입니다. 연습할 때 시간을 재 보세요.`);
   L.push(`- 시연을 발표 끝에 하려면 PowerPoint에서 ${demoNo - 1}번(확산 과정)과 ${demoNo}번(Live demo) 슬라이드를 ${main.length}번(To sum up) 앞으로 함께 옮기면 됩니다. 대본 순서도 같이 옮깁니다.`);
-  if (!TEAM) L.push("- 첫 대사의 [names] 자리는 발표자 이름입니다. 이름은 공개 저장소에 올리지 않습니다. 같은 폴더에 `team.local.json`(`{\"names\": [\"이름1\", \"이름2\"]}`)을 만들고 `--team`을 붙여 빌드하면, 표지와 첫 대사에 이름이 들어간 덱과 대본이 `named/` 폴더에 만들어집니다.");
+  if (!TEAM) L.push("- 첫 대사의 [team and names] 자리는 팀과 발표자 이름입니다. 이름과 학번은 공개 저장소에 올리지 않습니다. 같은 폴더에 `team.local.json`(`title_lines`: 표지 줄 목록, `intro_en`, `intro_ko`: 첫 대사에 넣을 말)을 만들고 `--team`을 붙여 빌드하면, 표지와 첫 대사에 이름이 들어간 덱과 대본이 `named/` 폴더에 만들어집니다.");
   L.push("- 글꼴: 덱은 나눔스퀘어 네오(NanumSquare Neo, NAVER 무료 글꼴)를 씁니다. 발표할 컴퓨터에 먼저 설치하세요(`fonts/README.md`). 없으면 PowerPoint가 다른 글꼴로 바꿔 보여 줍니다.", "");
   SCRIPT.forEach((s, i) => {
     if (s.backup && !SCRIPT[i - 1].backup) L.push("## 부록 (질문 대비)", "");
