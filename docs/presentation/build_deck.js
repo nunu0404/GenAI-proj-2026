@@ -63,7 +63,7 @@ const SCRIPT = [
   },
   {
     title: "Just say it",
-    en: "With NextSlide, the professor just says it, in Korean, like this: 'In the next slide, I'll explain overfitting with a student who memorized the exam questions.' And this slide comes out, with a title, three short points and a picture.",
+    en: "With NextSlide, the professor just says it in Korean. In English, that's: 'In the next slide, I'll explain overfitting with a student who memorized the exam questions.' And this slide comes out, with a title, three short points and a picture.",
     ko: "NextSlide를 쓰면 교수님은 그냥 한국어로 이렇게 말하면 됩니다. '다음 슬라이드에서는 과적합을 시험 문제를 외운 학생에 비유해서 설명하겠습니다.' 그러면 제목, 짧은 설명 세 줄, 그림이 들어간 이 장이 나옵니다.",
   },
   {
@@ -83,8 +83,8 @@ const SCRIPT = [
   },
   {
     title: "Same request, different picture",
-    en: "Same request, same model, same seed. With the request alone, we get a modern classroom, but with what the teacher said before, we get the Joseon exam hall. And nobody wrote a prompt.",
-    ko: "요청도, 모델도, 시드도 같습니다. 요청만 주면 요즘 교실이 나오지만, 앞에서 한 말까지 주면 조선의 과거 시험장이 나옵니다. 프롬프트는 아무도 쓰지 않았습니다.",
+    en: "Same request, same model, same seed. With the request alone, we get a modern classroom, but with what the teacher said before, we get the Joseon exam hall. And nobody typed a prompt.",
+    ko: "요청도, 모델도, 시드도 같습니다. 요청만 주면 요즘 교실이 나오지만, 앞에서 한 말까지 주면 조선의 과거 시험장이 나옵니다. 프롬프트는 아무도 직접 쓰지 않았습니다.",
   },
   {
     title: "A picture only when it helps",
@@ -118,13 +118,13 @@ const SCRIPT = [
   },
   {
     title: "Q2 result: pictures",
-    en: "One scene, same seed. At a guidance of one, you can barely see anything, but at seven point five, the hiker is clear.",
-    ko: "같은 시드로 그린 장면 하나입니다. 가이던스 1에서는 거의 아무것도 보이지 않지만, 7.5에서는 등산객이 또렷합니다.",
+    en: "Here's one scene, with the same seed. At a guidance of one, you can hardly find the hiker, but at seven point five, the hiker is clear.",
+    ko: "장면 하나를 같은 시드로 그렸습니다. 가이던스 1에서는 등산객을 찾기 어렵지만, 7.5에서는 등산객이 또렷합니다.",
   },
   {
     title: "Q2 result: the trade-off",
-    en: "Across all 12 scenes, the CLIP score rises until three and then stays flat. But variety keeps falling, and at twelve it's lower than at one in every scene, as the lecture said. So the SD 1.5 mode uses seven point five.",
-    ko: "장면 12개 전체로 보면 CLIP 점수는 3까지 오르고 그 뒤로는 그대로입니다. 하지만 다양성은 계속 줄어서, 12에서는 12개 장면 모두 1보다 낮습니다. 수업에서 배운 그대로입니다. 그래서 SD 1.5 모드는 7.5를 씁니다.",
+    en: "As the guidance goes from one to three, the CLIP score rises from 23 to about 26, and then it stays flat. But variety keeps falling, and at a guidance of twelve, it's lower than at one in every scene, as the lecture said. So the SD 1.5 mode uses seven point five.",
+    ko: "가이던스를 1에서 3으로 올릴 때 CLIP 점수가 23점에서 26점 정도로 오르고, 그 뒤로는 거의 그대로입니다. 하지만 다양성은 계속 줄어서, 가이던스 12에서는 12개 장면 모두 1보다 낮습니다. 수업에서 배운 그대로입니다. 그래서 SD 1.5 모드는 7.5를 씁니다.",
   },
   {
     title: "Q3 test data",
@@ -133,8 +133,8 @@ const SCRIPT = [
   },
   {
     title: "Q3 setup",
-    en: "We ran each request twice. A gets only the request, and B also gets the three sentences before it and the current slide. Then CLIP measures how close each picture is to the intended scene, and a paired test compares A and B.",
-    ko: "요청마다 두 번 돌렸습니다. A는 요청만 받고, B는 앞의 세 문장과 지금 장까지 받습니다. 그다음 그림이 정답 장면과 얼마나 가까운지 CLIP으로 재고, 짝지은 검정으로 A와 B를 비교합니다.",
+    en: "Each request runs in two versions. A gets only the request. B also gets the current slide and the three sentences before the request, which stand in for the last ninety seconds. Then CLIP scores each picture against the intended scene, and a paired test compares A and B.",
+    ko: "요청마다 두 가지로 돌렸습니다. A는 요청만 받고, B는 지금 장과 함께, 직전 90초 대신 요청 앞의 세 문장까지 받습니다. 그다음 그림이 정답 장면과 얼마나 가까운지 CLIP으로 재고, 짝지은 검정으로 A와 B를 비교합니다.",
   },
   {
     title: "Q3 result",
@@ -148,8 +148,8 @@ const SCRIPT = [
   },
   {
     title: "To sum up",
-    en: "To sum up, you just say what the next slide should show, and it's ready in a few seconds. The lecture context brings the picture closer to what you meant, but the image model is still the weak point. Thank you for listening.",
-    ko: "정리하면, 다음 장에 보여 줄 것을 말하기만 하면 몇 초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 것에 더 가까워지지만, 아직 약한 부분은 이미지 모델입니다. 감사합니다.",
+    en: "To sum up, you just say what the next slide should show, and with SD-Turbo, it's ready in under four seconds. The lecture context brings the picture closer to what you meant, but the image model is still the weak point. Thank you for listening.",
+    ko: "정리하면, 다음 장에 보여 줄 것을 말하기만 하면 SD-Turbo로는 4초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 것에 더 가까워지지만, 아직 약한 부분은 이미지 모델입니다. 감사합니다.",
   },
   {
     t: "-", title: "Backup: prior work", backup: true,
@@ -645,7 +645,7 @@ async function build() {
     });
     arrow(s, M, y + ih + 0.85, CW);
     T(s, "guidance scale", { x: M, y: y + ih + 0.95, w: CW, h: 0.3, fontFace: F.L, fontSize: 14, color: C.text2, align: "right" });
-    T(s, "Prompt: “a hiker walking down a foggy valley”, with the same seed in all four", { x: M, y: 5.65, w: CW, h: 0.35, fontFace: F.L, fontSize: 15, color: C.text2 });
+    T(s, "One of the 12 scenes: “A hiker walking down a foggy mountain valley step by step…”, seed 0 in all four", { x: M, y: 5.65, w: CW, h: 0.35, fontFace: F.L, fontSize: 15, color: C.text2 });
   }
 
   // 15. Q2 트레이드오프와 시스템 설정(X5)
@@ -684,23 +684,23 @@ async function build() {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y: cy, w: cw, h: 3.9, rectRadius: 0.15, fill: { color: H.lt2 }, line: { type: "none" }, objectName: "Scenario card" });
     const lx = cx + 0.3, vx = cx + 2.05, vw = cw - 2.3;
     const label = (t, y, h) => T(s, t, { x: lx, y, w: 1.7, h, fontFace: F.EB, fontSize: 14, color: C.text2, valign: "middle" });
-    label("Said before", 2.55, 0.85);
-    T(s, [{ text: "“The forward process adds noise bit by bit.”", options: { breakLine: true } }, { text: "“It's like ink spreading in water until it's even.”" }],
-      { x: vx, y: 2.55, w: vw, h: 0.85, fontFace: F.L, fontSize: 15, color: C.text1, valign: "middle", lineSpacingMultiple: 1.25 });
-    label("Current slide", 3.55, 0.5);
-    T(s, "Forward: adding noise", { x: vx, y: 3.55, w: vw, h: 0.5, fontSize: 16, valign: "middle" });
-    label("Request", 4.25, 0.7);
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: vx - 0.15, y: 4.25, w: vw + 0.15, h: 0.7, rectRadius: 0.12, fill: { color: H.accent1 }, line: { type: "none" }, objectName: "The request" });
-    T(s, "“Show the reverse process with the same analogy.”", { x: vx, y: 4.25, w: vw - 0.1, h: 0.7, fontFace: F.EB, fontSize: 14, color: "FFFFFF", valign: "middle" });
-    label("Intended scene", 5.2, 0.85);
+    label("Said before", 2.5, 1.15);
+    T(s, [{ text: "“The forward process adds noise bit by bit.”", options: { breakLine: true } }, { text: "“It's like ink spreading in water until it's even.”", options: { breakLine: true } }, { text: "“By the end, the original shape can't be seen at all.”" }],
+      { x: vx, y: 2.5, w: vw, h: 1.15, fontFace: F.L, fontSize: 15, color: C.text1, valign: "middle", lineSpacingMultiple: 1.2 });
+    label("Current slide", 3.75, 0.5);
+    T(s, "Forward: adding noise", { x: vx, y: 3.75, w: vw, h: 0.5, fontSize: 16, valign: "middle" });
+    label("Request", 4.4, 0.7);
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: vx - 0.15, y: 4.4, w: vw + 0.15, h: 0.7, rectRadius: 0.12, fill: { color: H.accent1 }, line: { type: "none" }, objectName: "The request" });
+    T(s, "“Show the reverse process with the same analogy.”", { x: vx, y: 4.4, w: vw - 0.1, h: 0.7, fontFace: F.EB, fontSize: 14, color: "FFFFFF", valign: "middle" });
+    label("Intended scene", 5.25, 0.85);
     T(s, [{ text: "spread-out ink gathering back into one drop", options: { fontFace: F.EB, color: C.accent1, breakLine: true } }, { text: "written and committed to git before generating", options: { fontFace: F.L, fontSize: 13, color: C.text2 } }],
-      { x: vx, y: 5.2, w: vw, h: 0.85, fontSize: 16, valign: "middle" });
+      { x: vx, y: 5.25, w: vw, h: 0.85, fontSize: 16, valign: "middle" });
     // 오른쪽: 데이터 구성
     const rx = 9.5, rw = W - M - rx;
-    [["30", "based on this course's lectures", C.accent1], ["12", "from other subjects, such as history and biology", C.text2]].forEach(([k, v, col], i) => {
+    [["30", "based on this course's lectures", C.accent1], ["12", "from other classes, such as history, biology and intro ML", C.text2]].forEach(([k, v, col], i) => {
       const y = 2.3 + i * 1.95;
       T(s, k, { x: rx, y, w: rw, h: 0.95, fontFace: F.H, fontSize: 60, color: col, valign: "middle" });
-      T(s, v, { x: rx, y: y + 1.0, w: rw, h: 0.7, fontSize: 16, color: C.text1 });
+      T(s, v, { x: rx, y: y + 1.0, w: rw, h: 0.95, fontSize: 16, color: C.text1, valign: "top" });
     });
   }
 
@@ -721,7 +721,7 @@ async function build() {
     box(9.35, 1.95, W - M - 9.35, 2.25, H.accent5, [{ text: "CLIP similarity to the intended scene", options: { fontFace: F.EB, breakLine: true } }, { text: "for every picture", options: { fontFace: F.L, fontSize: 14, color: C.text2 } }], "Score");
     arrow(s, 8.45, 2.375, 0.8); arrow(s, 8.45, 3.775, 0.8);
     setupRows(s, [
-      ["Planner LLM", [["gpt-6-luna (API)", ", the same prompt for A and B"]]],
+      ["Planner LLM", [["gpt-6-luna (API)", ", the same instructions for A and B"]]],
       ["Image model", [["SD-Turbo, 2 steps", ", seeds 0 to 5 for both"]]],
       ["Test", [["Paired permutation test", " on B − A per scenario, 20,000 sign flips"]]],
     ], 4.6, 0.44, 0.22);
@@ -829,7 +829,7 @@ async function build() {
     const b = (t, last) => ({ text: t, options: { bullet: { indent: 18 }, breakLine: !last } });
     T(s, [
       b("Score: CLIP ViT-B/32 cosine similarity × 100, not the generators' own text encoder"),
-      b("X2, X3 (Questions 1–2): 12 lecture scenes × 6 fixed seeds, one setting at a time, 95% bootstrap CIs"),
+      b("X3, X2 (Questions 1 and 2): 12 lecture scenes × 6 fixed seeds, one setting at a time, 95% bootstrap CIs"),
       b("X4 (Question 3): 42 scenarios, 28 with pictures in both, 6 seeds, 20,000 sign flips"),
       b("Times: medians on an Apple M5 laptop (16 GB, MPS); first call excluded as warm-up"),
       b("X1: DDPM at 10 steps broke shapes and DDIM didn't, yet CLIP gave 25.5 vs 25.1"),

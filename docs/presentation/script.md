@@ -2,8 +2,8 @@
 
 발표 파일: [NextSlide_final.pptx](NextSlide_final.pptx). 슬라이드 노트에도 같은 대본이 들어 있습니다. 이 파일과 노트는 `build_deck.js`가 함께 만듭니다.
 
-- 예상 시간: 약 9분(본문 20장, 시연 2분 포함, 영어 대본을 분당 약 140단어로 읽고 장마다 전환 4초를 더한 값). 부록 3장은 질문이 나올 때만 씁니다.
-- 분당 120단어로 천천히 말하면 약 10분입니다. 연습할 때 시간을 재 보세요.
+- 예상 시간: 약 9분 10초(본문 20장, 시연 2분 포함, 영어 대본을 분당 약 140단어로 읽고 장마다 전환 4초를 더한 값). 부록 3장은 질문이 나올 때만 씁니다.
+- 분당 120단어로 천천히 말하면 약 10분 10초입니다. 연습할 때 시간을 재 보세요.
 - 시연을 발표 끝에 하려면 PowerPoint에서 9번(확산 과정)과 10번(Live demo) 슬라이드를 20번(To sum up) 앞으로 함께 옮기면 됩니다. 대본 순서도 같이 옮깁니다.
 - 첫 대사의 [team and names] 자리는 팀과 발표자 이름입니다. 이름과 학번은 공개 저장소에 올리지 않습니다. 같은 폴더에 `team.local.json`(`title_lines`: 표지 줄 목록, `intro_en`, `intro_ko`: 첫 대사에 넣을 말)을 만들고 `--team`을 붙여 빌드하면, 표지와 첫 대사에 이름이 들어간 덱과 대본이 `named/` 폴더에 만들어집니다.
 - 글꼴: 덱은 나눔스퀘어 네오(NanumSquare Neo, NAVER 무료 글꼴)를 씁니다. 발표할 컴퓨터에 먼저 설치하세요(`fonts/README.md`). 없으면 PowerPoint가 다른 글꼴로 바꿔 보여 줍니다.
@@ -22,7 +22,7 @@
 
 ## 3. Just say it (0:20)
 
-**EN** With NextSlide, the professor just says it, in Korean, like this: 'In the next slide, I'll explain overfitting with a student who memorized the exam questions.' And this slide comes out, with a title, three short points and a picture.
+**EN** With NextSlide, the professor just says it in Korean. In English, that's: 'In the next slide, I'll explain overfitting with a student who memorized the exam questions.' And this slide comes out, with a title, three short points and a picture.
 
 **KO** NextSlide를 쓰면 교수님은 그냥 한국어로 이렇게 말하면 됩니다. '다음 슬라이드에서는 과적합을 시험 문제를 외운 학생에 비유해서 설명하겠습니다.' 그러면 제목, 짧은 설명 세 줄, 그림이 들어간 이 장이 나옵니다.
 
@@ -46,9 +46,9 @@
 
 ## 7. Same request, different picture (0:20)
 
-**EN** Same request, same model, same seed. With the request alone, we get a modern classroom, but with what the teacher said before, we get the Joseon exam hall. And nobody wrote a prompt.
+**EN** Same request, same model, same seed. With the request alone, we get a modern classroom, but with what the teacher said before, we get the Joseon exam hall. And nobody typed a prompt.
 
-**KO** 요청도, 모델도, 시드도 같습니다. 요청만 주면 요즘 교실이 나오지만, 앞에서 한 말까지 주면 조선의 과거 시험장이 나옵니다. 프롬프트는 아무도 쓰지 않았습니다.
+**KO** 요청도, 모델도, 시드도 같습니다. 요청만 주면 요즘 교실이 나오지만, 앞에서 한 말까지 주면 조선의 과거 시험장이 나옵니다. 프롬프트는 아무도 직접 쓰지 않았습니다.
 
 ## 8. A picture only when it helps (0:20)
 
@@ -121,15 +121,15 @@
 
 ## 14. Q2 result: pictures (0:15)
 
-**EN** One scene, same seed. At a guidance of one, you can barely see anything, but at seven point five, the hiker is clear.
+**EN** Here's one scene, with the same seed. At a guidance of one, you can hardly find the hiker, but at seven point five, the hiker is clear.
 
-**KO** 같은 시드로 그린 장면 하나입니다. 가이던스 1에서는 거의 아무것도 보이지 않지만, 7.5에서는 등산객이 또렷합니다.
+**KO** 장면 하나를 같은 시드로 그렸습니다. 가이던스 1에서는 등산객을 찾기 어렵지만, 7.5에서는 등산객이 또렷합니다.
 
-## 15. Q2 result: the trade-off (0:20)
+## 15. Q2 result: the trade-off (0:25)
 
-**EN** Across all 12 scenes, the CLIP score rises until three and then stays flat. But variety keeps falling, and at twelve it's lower than at one in every scene, as the lecture said. So the SD 1.5 mode uses seven point five.
+**EN** As the guidance goes from one to three, the CLIP score rises from 23 to about 26, and then it stays flat. But variety keeps falling, and at a guidance of twelve, it's lower than at one in every scene, as the lecture said. So the SD 1.5 mode uses seven point five.
 
-**KO** 장면 12개 전체로 보면 CLIP 점수는 3까지 오르고 그 뒤로는 그대로입니다. 하지만 다양성은 계속 줄어서, 12에서는 12개 장면 모두 1보다 낮습니다. 수업에서 배운 그대로입니다. 그래서 SD 1.5 모드는 7.5를 씁니다.
+**KO** 가이던스를 1에서 3으로 올릴 때 CLIP 점수가 23점에서 26점 정도로 오르고, 그 뒤로는 거의 그대로입니다. 하지만 다양성은 계속 줄어서, 가이던스 12에서는 12개 장면 모두 1보다 낮습니다. 수업에서 배운 그대로입니다. 그래서 SD 1.5 모드는 7.5를 씁니다.
 
 ## 16. Q3 test data (0:25)
 
@@ -137,11 +137,11 @@
 
 **KO** 세 번째가 가장 중요한 질문입니다. 강의 맥락이 도움이 될까요? AI 보조 도구와 함께 강의 시나리오 42개를 만들었고, 30개는 이 수업에서 가져왔습니다. 여기서 강사는 잡음을 물에 퍼지는 잉크에 비유한 다음, 같은 비유로 거꾸로 가는 과정을 보여 달라고 합니다. 강사가 뜻한 그림은 생성하기 전에 git에 저장해 두었습니다.
 
-## 17. Q3 setup (0:20)
+## 17. Q3 setup (0:25)
 
-**EN** We ran each request twice. A gets only the request, and B also gets the three sentences before it and the current slide. Then CLIP measures how close each picture is to the intended scene, and a paired test compares A and B.
+**EN** Each request runs in two versions. A gets only the request. B also gets the current slide and the three sentences before the request, which stand in for the last ninety seconds. Then CLIP scores each picture against the intended scene, and a paired test compares A and B.
 
-**KO** 요청마다 두 번 돌렸습니다. A는 요청만 받고, B는 앞의 세 문장과 지금 장까지 받습니다. 그다음 그림이 정답 장면과 얼마나 가까운지 CLIP으로 재고, 짝지은 검정으로 A와 B를 비교합니다.
+**KO** 요청마다 두 가지로 돌렸습니다. A는 요청만 받고, B는 지금 장과 함께, 직전 90초 대신 요청 앞의 세 문장까지 받습니다. 그다음 그림이 정답 장면과 얼마나 가까운지 CLIP으로 재고, 짝지은 검정으로 A와 B를 비교합니다.
 
 ## 18. Q3 result (0:30)
 
@@ -155,11 +155,11 @@
 
 **KO** 그래도 아직 두 가지 문제가 남았습니다. 첫째, 빠른 모델이 34장 중 9장 정도에 가짜 글자를 그렸고, 프롬프트 규칙으로도 고쳐지지 않았습니다. 둘째, 아직 평가는 CLIP 하나뿐이라서, 다음에는 사람이 직접 보는 블라인드 평가를 하려고 합니다.
 
-## 20. To sum up (0:20)
+## 20. To sum up (0:25)
 
-**EN** To sum up, you just say what the next slide should show, and it's ready in a few seconds. The lecture context brings the picture closer to what you meant, but the image model is still the weak point. Thank you for listening.
+**EN** To sum up, you just say what the next slide should show, and with SD-Turbo, it's ready in under four seconds. The lecture context brings the picture closer to what you meant, but the image model is still the weak point. Thank you for listening.
 
-**KO** 정리하면, 다음 장에 보여 줄 것을 말하기만 하면 몇 초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 것에 더 가까워지지만, 아직 약한 부분은 이미지 모델입니다. 감사합니다.
+**KO** 정리하면, 다음 장에 보여 줄 것을 말하기만 하면 SD-Turbo로는 4초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 것에 더 가까워지지만, 아직 약한 부분은 이미지 모델입니다. 감사합니다.
 
 ## 부록 (질문 대비)
 
