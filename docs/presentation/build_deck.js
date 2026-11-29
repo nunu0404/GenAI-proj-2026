@@ -1,6 +1,8 @@
 // NextSlide 기말 발표 PPT 생성 스크립트 (pptxgenjs).
 // 실행: NODE_PATH=<pptxgenjs 가 설치된 node_modules> node docs/presentation/build_deck.js
 // 결과: docs/presentation/NextSlide_final.pptx, docs/presentation/script.md (영어와 한국어 대본)
+// 이름 넣기: --team 을 붙이면 team.local.json 의 {"names": [...]} 를 표지와 첫 대사에 넣고 결과를 named/ 에 쓴다.
+//           team.local.json 과 named/ 는 커밋하지 않는다(공개 저장소에 이름을 올리지 않기 위해).
 // 대본은 아래 SCRIPT 한 곳에서 관리하고, 슬라이드 노트와 script.md 를 함께 만든다.
 
 const path = require("path");
@@ -9,7 +11,11 @@ const pptxgen = require("pptxgenjs");
 
 const HERE = __dirname;
 const A = (f) => path.join(HERE, "assets", f);
-const OUT = path.join(HERE, "NextSlide_final.pptx");
+const WITH_TEAM = process.argv.includes("--team");
+const TEAM = WITH_TEAM ? JSON.parse(fs.readFileSync(path.join(HERE, "team.local.json"), "utf8")).names : null;
+const OUT_DIR = WITH_TEAM ? path.join(HERE, "named") : HERE;
+if (WITH_TEAM) fs.mkdirSync(OUT_DIR, { recursive: true });
+const OUT = path.join(OUT_DIR, "NextSlide_final.pptx");
 const APPLY_THEME = process.env.APPLY_THEME_JS; // pptx 스킬의 scripts/apply_theme.js 경로 (선택)
 
 // 디자인 원칙: 한 장에 문장 하나와 그림(또는 숫자) 하나. 흰 바탕, 큰 글씨, 파랑 하나로 강조.
@@ -47,8 +53,8 @@ const H = THEME.colors; // hex-only 옵션(차트, 그림자)용
 const SCRIPT = [
   {
     title: "Title",
-    en: "Hello, I'm [name]. Today I'll show you NextSlide. You just say what the next slide should show, and it gets made while you keep talking.",
-    ko: "안녕하세요, [이름]입니다. 오늘 소개할 프로젝트는 NextSlide입니다. 다음 장에 무엇을 보여 줄지 말만 하면, 말을 이어 가는 동안 그 장이 만들어집니다.",
+    en: `Hello, we're ${TEAM ? TEAM.join(" and ") : "[names]"}. Today we'll show you NextSlide. You just say what the next slide should show, and it gets made while you keep talking.`,
+    ko: `안녕하세요, 저희는 ${TEAM ? TEAM.join(", ") : "[이름]"}입니다. 오늘 소개할 프로젝트는 NextSlide입니다. 다음 장에 무엇을 보여 줄지 말만 하면, 말을 이어 가는 동안 그 장이 만들어집니다.`,
   },
   {
     title: "An idea, but no slide",
@@ -67,13 +73,13 @@ const SCRIPT = [
   },
   {
     title: "Only clear requests",
-    en: "The second step is the most important. A wrong slide would interrupt the lecture. So it reacts only to clear requests. It ignores 'don't make a slide', and it ignores quotes. In my test, it got 56 out of 60 sentences right.",
+    en: "The second step is the most important. A wrong slide would interrupt the lecture. So it reacts only to clear requests. It ignores 'don't make a slide', and it ignores quotes. In our test, it got 56 out of 60 sentences right.",
     ko: "두 번째 단계가 가장 중요합니다. 엉뚱한 장이 나오면 강의가 끊기니까요. 그래서 분명한 요청에만 반응합니다. '만들지 마세요' 같은 말이나 인용한 말은 무시합니다. 평가 문장 60개 중 56개를 맞혔습니다.",
   },
   {
     title: "What was said before",
-    en: "This is the part I worked on most. In this history class, the teacher talks about the Joseon civil service exam, then says, 'show the exam hall.' That alone is not clear. So NextSlide also sends the last ninety seconds of speech and the current slide.",
-    ko: "제가 가장 공들인 부분입니다. 이 역사 수업에서 선생님은 조선의 과거 시험 이야기를 하다가 '시험장 풍경을 보여 주세요'라고 합니다. 이 말만으로는 분명하지 않습니다. 그래서 NextSlide는 직전 90초 동안 한 말과 지금 장도 같이 보냅니다.",
+    en: "This is the part we worked on most. In this history class, the teacher talks about the Joseon civil service exam, then says, 'show the exam hall.' That alone is not clear. So NextSlide also sends the last ninety seconds of speech and the current slide.",
+    ko: "저희가 가장 공들인 부분입니다. 이 역사 수업에서 선생님은 조선의 과거 시험 이야기를 하다가 '시험장 풍경을 보여 주세요'라고 합니다. 이 말만으로는 분명하지 않습니다. 그래서 NextSlide는 직전 90초 동안 한 말과 지금 장도 같이 보냅니다.",
   },
   {
     title: "Same request, different picture",
@@ -87,7 +93,7 @@ const SCRIPT = [
   },
   {
     title: "Watching diffusion",
-    en: "Now, a link to our class. At every step, the diffusion model guesses the final image, x-hat-zero from Lecture 17. I show this guess on screen, so you can watch the picture take shape. You'll see it in the demo.",
+    en: "Now, a link to our class. At every step, the diffusion model guesses the final image, x-hat-zero from Lecture 17. We show this guess on screen, so you can watch the picture take shape. You'll see it in the demo.",
     ko: "이제 수업 내용과 연결해 보겠습니다. 확산 모델은 단계마다 최종 그림, 즉 17강에서 배운 x̂₀를 추측합니다. 이 추측을 화면에 보여 줘서 그림이 만들어지는 과정을 볼 수 있게 했습니다. 시연에서 직접 보시게 됩니다.",
   },
   {
@@ -97,17 +103,17 @@ const SCRIPT = [
   },
   {
     title: "Q1 setup",
-    en: "Now, the experiments, with the setup first each time. Question one. Is it fast enough for a live lecture? I compared Stable Diffusion 1.5 with 25 steps and SD-Turbo, a distilled model with two steps, on the same 12 scenes. I measured time per image and the CLIP score, which shows how well the picture matches the sentence.",
+    en: "Now, the experiments, with the setup first each time. Question one. Is it fast enough for a live lecture? We compared Stable Diffusion 1.5 with 25 steps and SD-Turbo, a distilled model with two steps, on the same 12 scenes. We measured time per image and the CLIP score, which shows how well the picture matches the sentence.",
     ko: "이제 실험입니다. 질문마다 설정부터 보여 드리겠습니다. 첫 번째 질문입니다. 강의 중에 쓸 만큼 빠를까요? 25단계짜리 Stable Diffusion 1.5와 2단계짜리 증류 모델 SD-Turbo를 같은 장면 12개로 비교했습니다. 그림 한 장에 걸린 시간과, 그림이 문장과 얼마나 맞는지 보여 주는 CLIP 점수를 쟀습니다.",
   },
   {
     title: "Q1 result",
-    en: "Stable Diffusion 1.5 takes eleven seconds per image. With guidance, it runs the U-Net fifty times. SD-Turbo runs it only twice, so it takes under a second. The whole slide went from about sixteen seconds to three and a half. So for local pictures, I use SD-Turbo.",
+    en: "Stable Diffusion 1.5 takes eleven seconds per image. With guidance, it runs the U-Net fifty times. SD-Turbo runs it only twice, so it takes under a second. The whole slide went from about sixteen seconds to three and a half. So for local pictures, we use SD-Turbo.",
     ko: "Stable Diffusion 1.5는 그림 한 장에 11초가 걸립니다. 가이던스 때문에 U-Net을 50번 돌리기 때문입니다. SD-Turbo는 두 번만 돌려서 1초도 안 걸립니다. 장 전체로는 16초 정도에서 3.5초로 줄었습니다. 그래서 그림을 로컬에서 만들 때는 SD-Turbo를 씁니다.",
   },
   {
     title: "Q2 setup",
-    en: "Question two. What does guidance change? Lecture 17 says stronger guidance follows the prompt better but gives less variety. So I changed only the guidance scale, and measured variety across six seeds per scene.",
+    en: "Question two. What does guidance change? Lecture 17 says stronger guidance follows the prompt better but gives less variety. So we changed only the guidance scale, and measured variety across six seeds per scene.",
     ko: "두 번째 질문입니다. 가이던스는 무엇을 바꿀까요? 17강에서 가이던스를 세게 하면 프롬프트를 더 잘 따르지만 다양성은 줄어든다고 배웠습니다. 그래서 가이던스 값만 바꾸고, 장면마다 시드 여섯 개로 다양성을 쟀습니다.",
   },
   {
@@ -122,7 +128,7 @@ const SCRIPT = [
   },
   {
     title: "Q3 test data",
-    en: "Question three, the main one. Does the lecture context help? With an AI assistant, I wrote 42 lecture scenarios, 30 from this course. Here, the lecturer compares noise to ink spreading in water, then asks for the reverse with the same analogy. The intended picture was saved in git before generating.",
+    en: "Question three, the main one. Does the lecture context help? With an AI assistant, we wrote 42 lecture scenarios, 30 from this course. Here, the lecturer compares noise to ink spreading in water, then asks for the reverse with the same analogy. The intended picture was saved in git before generating.",
     ko: "세 번째가 가장 중요한 질문입니다. 강의 맥락이 도움이 될까요? AI 보조 도구와 함께 강의 시나리오 42개를 만들었고, 30개는 이 수업에서 가져왔습니다. 이 예에서 강사는 잡음을 물에 퍼지는 잉크에 비유하고, 같은 비유로 역방향을 보여 달라고 합니다. 강사가 뜻한 그림은 생성하기 전에 git에 저장해 두었습니다.",
   },
   {
@@ -137,12 +143,12 @@ const SCRIPT = [
   },
   {
     title: "Still hard",
-    en: "Two problems remain. The fast model draws fake text in about 9 of 34 images, and prompt rules didn't fix it. And CLIP is my only judge, so next I'll run a blind test with real people.",
+    en: "Two problems remain. The fast model draws fake text in about 9 of 34 images, and prompt rules didn't fix it. And CLIP is our only judge, so next we'll run a blind test with real people.",
     ko: "아직 두 가지 문제가 남았습니다. 빠른 모델이 34장 중 9장 정도에 가짜 글자를 그렸고, 프롬프트 규칙으로도 고쳐지지 않았습니다. 그리고 평가는 CLIP 하나뿐이라, 다음에는 사람이 직접 보는 블라인드 평가를 하려고 합니다.",
   },
   {
     title: "To sum up",
-    en: "So, just say what the next slide should show, and it's ready in a few seconds. The lecture context brings the picture closer to what you meant. The weak point is still the image model. Thank you. I'm happy to take questions.",
+    en: "So, just say what the next slide should show, and it's ready in a few seconds. The lecture context brings the picture closer to what you meant. The weak point is still the image model. Thank you. We're happy to take questions.",
     ko: "정리하면, 다음 장에 보여 줄 것을 말하기만 하면 몇 초 안에 준비됩니다. 강의 맥락을 쓰면 그림이 뜻한 것에 더 가까워집니다. 아직 약한 부분은 이미지 모델입니다. 감사합니다. 질문 받겠습니다.",
   },
   {
@@ -157,8 +163,8 @@ const SCRIPT = [
   },
   {
     t: "-", title: "Backup: how it was measured", backup: true,
-    en: "(If asked about the method.) The score is CLIP ViT-B/32 cosine similarity times 100. It's a different model from the text encoders inside the generators. Questions one and two use 12 scenes with six seeds each. Times are medians on my laptop, an Apple M5 with 16 GB, and I skipped the first warm-up run. The confidence intervals come from resampling the scenes. The Q3 test flips the sign of each pair's difference 20,000 times. Also, SD-Turbo is based on SD 2.1, so its gain is not only from distillation. And the experiments found a real bug. Prompts longer than 77 tokens lost their style words. That's fixed now.",
-    ko: "(실험 방법을 물으면 사용) 점수는 CLIP ViT-B/32로 잰 코사인 유사도에 100을 곱한 값이고, 생성 모델 안의 텍스트 인코더와는 다른 모델입니다. 질문 1과 2는 장면 12개를 시드 여섯 개씩 그렸습니다. 시간은 제 노트북(Apple M5, 16GB)에서 잰 중앙값이고, 첫 번째 워밍업 실행은 뺐습니다. 신뢰구간은 장면을 다시 뽑는 방식으로 구했습니다. 질문 3의 검정은 짝 차이의 부호를 20,000번 뒤집었습니다. 또 SD-Turbo는 SD 2.1 기반이라 좋아진 것이 증류만의 효과는 아닙니다. 그리고 실험하다가 실제 버그를 찾았습니다. 77토큰을 넘는 프롬프트에서 화풍 문구가 잘렸는데, 지금은 고쳤습니다.",
+    en: "(If asked about the method.) The score is CLIP ViT-B/32 cosine similarity times 100. It's a different model from the text encoders inside the generators. Questions one and two use 12 scenes with six seeds each. Times are medians on a laptop, an Apple M5 with 16 GB, and we skipped the first warm-up run. The confidence intervals come from resampling the scenes. The Q3 test flips the sign of each pair's difference 20,000 times. Also, SD-Turbo is based on SD 2.1, so its gain is not only from distillation. And the experiments found a real bug. Prompts longer than 77 tokens lost their style words. That's fixed now.",
+    ko: "(실험 방법을 물으면 사용) 점수는 CLIP ViT-B/32로 잰 코사인 유사도에 100을 곱한 값이고, 생성 모델 안의 텍스트 인코더와는 다른 모델입니다. 질문 1과 2는 장면 12개를 시드 여섯 개씩 그렸습니다. 시간은 노트북(Apple M5, 16GB)에서 잰 중앙값이고, 첫 번째 워밍업 실행은 뺐습니다. 신뢰구간은 장면을 다시 뽑는 방식으로 구했습니다. 질문 3의 검정은 짝 차이의 부호를 20,000번 뒤집었습니다. 또 SD-Turbo는 SD 2.1 기반이라 좋아진 것이 증류만의 효과는 아닙니다. 그리고 실험하다가 실제 버그를 찾았습니다. 77토큰을 넘는 프롬프트에서 화풍 문구가 잘렸는데, 지금은 고쳤습니다.",
   },
 ];
 
@@ -207,13 +213,13 @@ const DEMO = [
 const QA = [
   {
     q_en: "Isn't this just chaining APIs?", q_ko: "API를 이어 붙인 것 아닌가요?",
-    a_en: "Two parts are my own work. First, the condition design: the condition is built automatically from the lecture, and I measured its effect (X4, p = 0.005). Second, the image stage now runs on local diffusion models that I benchmarked one setting at a time (X1 to X3), plus the x-hat-zero denoising preview.",
-    a_ko: "제 작업은 두 가지입니다. 첫째, 강의에서 조건을 자동으로 만드는 조건 설계이고, 그 효과를 측정했습니다(X4, p=0.005). 둘째, 이미지 단계를 로컬 확산 모델로 바꾸고 설정을 하나씩 바꿔 비교했으며(X1~X3), x̂₀ 디노이징 미리보기를 구현했습니다.",
+    a_en: "Two parts are our own work. First, the condition design: the condition is built automatically from the lecture, and we measured its effect (X4, p = 0.005). Second, the image stage now runs on local diffusion models that we benchmarked one setting at a time (X1 to X3), plus the x-hat-zero denoising preview.",
+    a_ko: "저희 작업은 두 가지입니다. 첫째, 강의에서 조건을 자동으로 만드는 조건 설계이고, 그 효과를 측정했습니다(X4, p=0.005). 둘째, 이미지 단계를 로컬 확산 모델로 바꾸고 설정을 하나씩 바꿔 비교했으며(X1~X3), x̂₀ 디노이징 미리보기를 구현했습니다.",
   },
   {
     q_en: "Why rules instead of an LLM for detecting requests?", q_ko: "요청 감지를 왜 LLM이 아니라 규칙으로 하나요?",
-    a_en: "Cost, latency, and false triggers. An LLM call for every utterance is slow and expensive, and a false trigger interrupts the lecture. The rules got 56 of 60 right on my test set, with no missed requests and one false generation. The set was written by me, so it is optimistic.",
-    a_ko: "비용, 지연, 오작동 때문입니다. 발화마다 LLM을 부르면 느리고 비싸며, 잘못 생성되면 강의가 끊깁니다. 규칙은 평가 세트 60개 중 56개를 맞혔고, 놓친 요청 0건, 잘못 생성 1건이었습니다. 제가 쓴 평가 세트라 결과가 낙관적일 수 있습니다.",
+    a_en: "Cost, latency, and false triggers. An LLM call for every utterance is slow and expensive, and a false trigger interrupts the lecture. The rules got 56 of 60 right on our test set, with no missed requests and one false generation. We wrote the set ourselves, so it is optimistic.",
+    a_ko: "비용, 지연, 오작동 때문입니다. 발화마다 LLM을 부르면 느리고 비싸며, 잘못 생성되면 강의가 끊깁니다. 규칙은 평가 세트 60개 중 56개를 맞혔고, 놓친 요청 0건, 잘못 생성 1건이었습니다. 저희가 쓴 평가 세트라 결과가 낙관적일 수 있습니다.",
   },
   {
     q_en: "What if the generated content is wrong?", q_ko: "생성된 내용이 틀리면 어떻게 하나요?",
@@ -227,12 +233,12 @@ const QA = [
   },
   {
     q_en: "How does the denoising preview work?", q_ko: "디노이징 미리보기는 어떻게 동작하나요?",
-    a_en: "At each step the scheduler already computes the predicted clean sample, x-hat-zero equals x_t minus the square root of one minus alpha-bar times the predicted noise, divided by the square root of alpha-bar. I capture it, project the 4 latent channels to RGB with a fixed linear matrix, and send a small JPEG over WebSocket. No VAE decoding is needed.",
+    a_en: "At each step the scheduler already computes the predicted clean sample, x-hat-zero equals x_t minus the square root of one minus alpha-bar times the predicted noise, divided by the square root of alpha-bar. We capture it, project the 4 latent channels to RGB with a fixed linear matrix, and send a small JPEG over WebSocket. No VAE decoding is needed.",
     a_ko: "스케줄러가 매 스텝 이미 계산하는 x̂₀ = (x_t − √(1−ᾱ_t) ε̂) / √ᾱ_t 를 가로챕니다. 잠재 4채널을 고정 선형 행렬로 RGB에 투영하고, 작은 JPEG로 WebSocket을 통해 보냅니다. VAE 디코딩이 필요 없습니다.",
   },
   {
     q_en: "Can you trust the CLIP score?", q_ko: "CLIP 점수를 믿을 수 있나요?",
-    a_en: "Not on its own. X1 showed that CLIP misses broken images, and my CLIP-based text detector failed validation. I used a different CLIP model from the generators to reduce bias, and a blind human evaluation is the next step.",
+    a_en: "Not on its own. X1 showed that CLIP misses broken images, and our CLIP-based text detector failed validation. We used a different CLIP model from the generators to reduce bias, and a blind human evaluation is the next step.",
     a_ko: "단독으로는 아닙니다. X1에서 CLIP이 깨진 그림을 잡지 못했고, CLIP으로 글자를 판정하는 방법도 검증에서 실패했습니다. 편향을 줄이려고 생성 모델과 다른 CLIP을 썼고, 다음 단계는 블라인드 사람 평가입니다.",
   },
   {
@@ -247,22 +253,22 @@ const QA = [
   },
   {
     q_en: "The test context was three clean sentences. Does it work on real speech?", q_ko: "시험한 맥락은 깔끔한 세 문장이었는데, 실제 강의 음성에서도 되나요?",
-    a_en: "I haven't measured that. Real speech-to-text over 90 seconds has filler words and recognition errors. Testing with recorded lectures is the next step after the human evaluation.",
+    a_en: "We haven't measured that. Real speech-to-text over 90 seconds has filler words and recognition errors. Testing with recorded lectures is the next step after the human evaluation.",
     a_ko: "아직 측정하지 않았습니다. 실제 90초 전사에는 군말과 인식 오류가 섞입니다. 녹음한 강의로 시험하는 것이 사람 평가 다음 단계입니다.",
   },
   {
     q_en: "Who sees the x̂₀ preview if SD-Turbo finishes in 0.7 seconds?", q_ko: "SD-Turbo가 0.7초면 끝나는데 x̂₀ 미리보기는 누가 보나요?",
-    a_en: "With SD-Turbo, almost nobody. The preview is for the SD 1.5 mode, which takes about 11 seconds. I use that mode in the demo so the steps are visible. Otherwise, the local mode uses SD-Turbo.",
+    a_en: "With SD-Turbo, almost nobody. The preview is for the SD 1.5 mode, which takes about 11 seconds. We use that mode in the demo so the steps are visible. Otherwise, the local mode uses SD-Turbo.",
     a_ko: "SD-Turbo에서는 거의 보이지 않습니다. 미리보기는 약 11초 걸리는 SD 1.5 모드를 위한 것이고, 시연에서는 과정이 보이도록 그 모드를 씁니다. 평소 로컬 모드에서는 SD-Turbo를 씁니다.",
   },
   {
     q_en: "Why sweep guidance if SD-Turbo uses none?", q_ko: "SD-Turbo는 가이던스를 쓰지 않는데 왜 가이던스 실험을 했나요?",
-    a_en: "The SD 1.5 mode uses guidance 7.5, which sits on the flat part of the curve. I also tried weak guidance on SD-Turbo to suppress fake text. It was 30 to 40 percent slower, the fake text stayed, and at 3 the colors oversaturated, so SD-Turbo stays without guidance.",
+    a_en: "The SD 1.5 mode uses guidance 7.5, which sits on the flat part of the curve. We also tried weak guidance on SD-Turbo to suppress fake text. It was 30 to 40 percent slower, the fake text stayed, and at 3 the colors oversaturated, so SD-Turbo stays without guidance.",
     a_ko: "SD 1.5 모드는 가이던스 7.5를 쓰는데, 곡선이 평평해진 구간입니다. SD-Turbo에도 가짜 글자를 줄이려고 약한 가이던스를 켜 봤습니다. 30~40% 느려졌고 가짜 글자는 그대로였으며, 3에서는 색이 과해져서 SD-Turbo는 가이던스 없이 둡니다.",
   },
   {
     q_en: "Why use SD-Turbo instead of gpt-image-2?", q_ko: "왜 gpt-image-2 대신 SD-Turbo를 쓰나요?",
-    a_en: "Both are supported, and one environment variable picks which. SD-Turbo makes a picture in under a second instead of about 13, so the whole slide is ready in about 3.5 seconds instead of 16. It runs locally for free, and I can open up the sampling process. But it draws fake text in some images, so my default setting is still the image API.",
+    a_en: "Both are supported, and one environment variable picks which. SD-Turbo makes a picture in under a second instead of about 13, so the whole slide is ready in about 3.5 seconds instead of 16. It runs locally for free, and we can open up the sampling process. But it draws fake text in some images, so our default setting is still the image API.",
     a_ko: "둘 다 쓸 수 있고 환경변수 하나로 고릅니다. SD-Turbo는 그림이 13초 정도 대신 1초 안에 나와서 장 전체가 16초 대신 약 3.5초에 준비됩니다. 로컬에서 무료로 돌고 샘플링 과정을 직접 다룰 수 있습니다. 다만 일부 그림에 가짜 글자가 생겨서, 지금 기본 설정은 아직 이미지 API입니다.",
   },
   {
@@ -274,9 +280,9 @@ const QA = [
 
 function notesFor(i) {
   const s = SCRIPT[i];
-  let n = `[${timeOf(s)}] ${s.en}\n\n[KO] ${s.ko}`;
+  let n = `${s.en}\n\n${s.ko}`;
   if (s.title === "Live demo") {
-    n += "\n\n" + DEMO.map((d) => `${d.step} (${d.time})\nSPEAK (KO): ${d.speak}${d.meaning ? `\n(= ${d.meaning})` : ""}\nEN: ${d.point_en}\n[KO] ${d.point_ko}`).join("\n\n");
+    n += "\n\n" + DEMO.map((d) => `${d.step}\nSPEAK: ${d.speak}${d.meaning ? `\n(= ${d.meaning})` : ""}\n${d.point_en}\n${d.point_ko}`).join("\n\n");
   }
   return n;
 }
@@ -384,6 +390,7 @@ async function build() {
     s.addText("NextSlide", { x: M, y: 2.1, w: 6.4, h: 1.25, fontFace: F.H, fontSize: 66, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "Title" });
     T(s, [{ text: "Say what the next slide should show.", options: { breakLine: true } }, { text: "It appears while you keep talking." }],
       { x: M, y: 3.5, w: 6.3, h: 1.2, fontFace: F.L, fontSize: 22, color: C.text2, lineSpacingMultiple: 1.2 });
+    if (TEAM) T(s, TEAM.join(", "), { x: M, y: 5.85, w: 6, h: 0.45, fontFace: F.EB, fontSize: 20, color: C.text1, objectName: "Team" });
     T(s, "Generative AI final project, Fall 2026", { x: M, y: 6.4, w: 6, h: 0.35, fontFace: F.B, fontSize: 14, color: C.text2 });
     const iw = 5.7, ih = iw * 9 / 16;
     img(s, "real_v2_illustration.jpg", 6.85, 2.05, iw, ih, "A slide made by NextSlide: a learning rate that is too large, shown as a hiker overshooting the valley", "Generated slide example", { shadow: true });
@@ -486,7 +493,7 @@ async function build() {
   {
     const s = S("CONTENT", "System");
     s.addText("It also listens to what you said before", { placeholder: "title" });
-    T(s, "From one of my test scenarios, a history lesson (translated)", { x: 2.6, y: 1.9, w: 9, h: 0.35, fontSize: 14, color: C.text2 });
+    T(s, "From one of our test scenarios, a history lesson (translated)", { x: 2.6, y: 1.9, w: 9, h: 0.35, fontSize: 14, color: C.text2 });
     const said = [
       "Joseon's civil service exam selected government officials.",
       "Today we're following a scholar on his way to Hanyang to take it.",
@@ -554,7 +561,7 @@ async function build() {
     T(s, [m("x̂₀ = ( x"), m("t", { subscript: true }), m(" − √(1 − ᾱ"), m("t", { subscript: true }), m(") ε̂ ) / √ᾱ"), m("t", { subscript: true }),
       { text: "      from Lecture 17, “Estimate clean image”", options: { fontFace: F.L, fontSize: 14, color: C.text2 } }],
       { x: M, y: 5.45, w: CW, h: 0.45, fontSize: 18, color: C.text1, align: "center", valign: "middle" });
-    T(s, "Stable Diffusion 1.5 with DDIM, 25 steps, about 11 s on my laptop. All four frames come from one real run.", { x: M, y: 6.1, w: CW, h: 0.35, fontFace: F.L, fontSize: 14, color: C.text2, align: "center" });
+    T(s, "Stable Diffusion 1.5 with DDIM, 25 steps, about 11 s on a laptop. All four frames come from one real run.", { x: M, y: 6.1, w: CW, h: 0.35, fontFace: F.L, fontSize: 14, color: C.text2, align: "center" });
   }
 
   // 10. 시연
@@ -575,7 +582,7 @@ async function build() {
       T(s, act, { x: M + 0.6, y, w: 6.2, h: 0.64, fontFace: F.EB, fontSize: 26, color: "FFFFFF", valign: "middle" });
       if (res) T(s, res, { x: 7.45, y, w: W - M - 7.45, h: 0.64, fontFace: F.L, fontSize: 24, color: "D6E2F3", valign: "middle" });
     });
-    T(s, "I'll speak in Korean and translate as I go. A recorded backup video is ready.", { x: M, y: 6.25, w: CW, h: 0.35, fontFace: F.L, fontSize: 14, color: "D6E2F3" });
+    T(s, "I'll speak in Korean and translate as I go.", { x: M, y: 6.25, w: CW, h: 0.35, fontFace: F.L, fontSize: 14, color: "D6E2F3" });
   }
 
   // 11. Q1 실험 설정 (실험 세 개 소개를 겸함)
@@ -586,8 +593,8 @@ async function build() {
     s.addText("Two models draw the same 12 lecture scenes", { placeholder: "title" });
     setupRows(s, [
       ["Models", [["Stable Diffusion 1.5", ", 25 DDIM steps, guidance 7.5"], ["SD-Turbo", ", a distilled model that needs only 2 steps"]]],
-      ["Data", [["12 lecture scenes I wrote", " (overfitting, GAN, attention and so on)"], ["6 seeds per scene", ", so 72 images per model at 768 × 432"]]],
-      ["Measured", [["Seconds per image", ", median of 72 on my laptop (Apple M5, 16 GB)"], ["CLIP score", ", how well the picture matches the scene sentence"]]],
+      ["Data", [["12 lecture scenes we wrote", " (overfitting, GAN, attention and so on)"], ["6 seeds per scene", ", so 72 images per model at 768 × 432"]]],
+      ["Measured", [["Seconds per image", ", median of 72 on a laptop (Apple M5, 16 GB)"], ["CLIP score", ", how well the picture matches the scene sentence"]]],
     ]);
     T(s, "Only the model changes. The scenes, seeds and image size are the same for both.", { x: M, y: 5.95, w: CW, h: 0.4, fontFace: F.L, fontSize: 16, color: C.text2 });
   }
@@ -603,7 +610,7 @@ async function build() {
       valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 14, valGridLine: { style: "none" }, barGapWidthPct: 45, catAxisOrientation: "maxMin", catAxisLabelFontSize: 14,
       objectName: "Seconds per image",
     });
-    T(s, "seconds per image on my laptop", { x: M, y: 5.35, w: 7.4, h: 0.3, fontFace: F.L, fontSize: 13, color: C.text2, align: "center" });
+    T(s, "seconds per image on a laptop", { x: M, y: 5.35, w: 7.4, h: 0.3, fontFace: F.L, fontSize: 13, color: C.text2, align: "center" });
     T(s, "17×", { x: 8.9, y: 2.2, w: 3.6, h: 1.3, fontFace: F.H, fontSize: 80, color: C.accent1, valign: "middle" });
     T(s, [{ text: "faster, with 2 U-Net", options: { breakLine: true } }, { text: "passes instead of 50" }], { x: 8.9, y: 3.55, w: 3.6, h: 0.9, fontSize: 20 });
     T(s, [{ text: "The CLIP score went up too,", options: { fontFace: F.L, color: C.text2, breakLine: true } }, { text: "26.0 vs 28.2", options: { fontFace: F.EB, breakLine: true } }, { text: "higher in 11 of 12 scenes", options: { fontFace: F.L, color: C.text2 } }],
@@ -754,7 +761,7 @@ async function build() {
     T(s, "About 9 of 34", { x: rx, y: 2.05, w: rw, h: 0.9, fontFace: F.H, fontSize: 40, color: C.accent2, valign: "middle" });
     T(s, "images had fake text, and rules in the prompt didn't fix it.", { x: rx, y: 3.0, w: rw, h: 0.75, fontSize: 18 });
     T(s, "Next step", { x: rx, y: 4.2, w: rw, h: 0.35, fontFace: F.EB, fontSize: 16, color: C.accent1 });
-    T(s, "A blind evaluation by people. So far CLIP is my only judge.", { x: rx, y: 4.6, w: rw, h: 0.8, fontSize: 18 });
+    T(s, "A blind evaluation by people. So far CLIP is our only judge.", { x: rx, y: 4.6, w: rw, h: 0.8, fontSize: 18 });
   }
 
   // 20. 정리
@@ -797,7 +804,7 @@ async function build() {
     tag(s, "Backup", H.accent4);
     s.addText("System numbers", { placeholder: "title" });
     T(s, "56 / 60", { x: M, y: 1.95, w: 3, h: 0.9, fontFace: F.H, fontSize: 44, color: C.accent1, valign: "middle" });
-    T(s, [{ text: "detector test sentences right", options: { breakLine: true, fontFace: F.EB } }, { text: "0 missed, 1 false slide, 3 needless “which topic?” questions. I wrote the test set myself.", options: { fontFace: F.L, fontSize: 14, color: C.text2 } }],
+    T(s, [{ text: "detector test sentences right", options: { breakLine: true, fontFace: F.EB } }, { text: "0 missed, 1 false slide, 3 needless “which topic?” questions. Our own test set.", options: { fontFace: F.L, fontSize: 14, color: C.text2 } }],
       { x: M + 3.0, y: 1.95, w: CW - 3.0, h: 0.9, fontSize: 18, valign: "middle" });
     T(s, "112", { x: M, y: 3.0, w: 3, h: 0.9, fontFace: F.H, fontSize: 44, color: C.accent1, valign: "middle" });
     T(s, [{ text: "automated backend tests", options: { breakLine: true, fontFace: F.EB } }, { text: "mock providers, no API calls", options: { fontFace: F.L, fontSize: 14, color: C.text2 } }],
@@ -853,27 +860,27 @@ function writeScript() {
   const slow = main.reduce((acc, s) => acc + (s.t && s.t !== "-" ? secondsOf(s) : Math.round((s.en.split(/\s+/).length / (120 / 60) + 4) / 5) * 5), 0);
   L.push(`- 분당 120단어로 천천히 말하면 약 ${Math.floor(slow / 60)}분 ${slow % 60}초입니다. 연습할 때 시간을 재 보세요.`);
   L.push(`- 시연을 발표 끝에 하려면 PowerPoint에서 ${demoNo - 1}번(확산 과정)과 ${demoNo}번(Live demo) 슬라이드를 ${main.length}번(To sum up) 앞으로 함께 옮기면 됩니다. 대본 순서도 같이 옮깁니다.`);
-  L.push("- [name] 자리에 이름을 넣어 말하세요. 표지에는 이름이 없으니 필요하면 직접 추가하세요.");
+  if (!TEAM) L.push("- 첫 대사의 [names] 자리는 발표자 이름입니다. 이름은 공개 저장소에 올리지 않습니다. 같은 폴더에 `team.local.json`(`{\"names\": [\"이름1\", \"이름2\"]}`)을 만들고 `--team`을 붙여 빌드하면, 표지와 첫 대사에 이름이 들어간 덱과 대본이 `named/` 폴더에 만들어집니다.");
   L.push("- 글꼴: 덱은 나눔스퀘어 네오(NanumSquare Neo, NAVER 무료 글꼴)를 씁니다. 발표할 컴퓨터에 먼저 설치하세요(`fonts/README.md`). 없으면 PowerPoint가 다른 글꼴로 바꿔 보여 줍니다.", "");
   SCRIPT.forEach((s, i) => {
     if (s.backup && !SCRIPT[i - 1].backup) L.push("## 부록 (질문 대비)", "");
     L.push(`${s.backup ? "###" : "##"} ${i + 1}. ${s.title}${s.backup ? "" : ` (${timeOf(s)})`}`, "", `**EN** ${s.en}`, "", `**KO** ${s.ko}`, "");
     if (s.title === "Live demo") {
       L.push("### 시연 대본 (Demo script)", "");
-      L.push("준비: 백엔드를 `IMAGE_PROVIDER=local LOCAL_IMAGE_MODEL=sd15`로 켜면 디노이징 미리보기가 약 12초 동안 보입니다(SD-Turbo는 0.6초라 거의 안 보임). 청중 화면을 두 번째 창이나 프로젝터에 띄우고, 같은 흐름을 녹화한 백업 영상을 준비합니다.", "");
+      L.push("준비: 백엔드를 `IMAGE_PROVIDER=local LOCAL_IMAGE_MODEL=sd15`로 켜면 디노이징 미리보기가 약 12초 동안 보입니다(SD-Turbo는 0.6초라 거의 안 보임). 청중 화면을 두 번째 창이나 프로젝터에 띄웁니다.", "");
       DEMO.forEach((d) => {
         L.push(`**${d.step}** (${d.time})`, "", `- 시스템에 말할 문장(한국어): ${d.speak}`);
         if (d.meaning) L.push(`  - 뜻: ${d.meaning}`);
         L.push(`- 설명 EN: ${d.point_en}`, `- 설명 KO: ${d.point_ko}`, "");
       });
-      L.push("문제가 생기면: \"Let me switch to the recorded video.\" (녹화 영상으로 넘어가겠습니다.) 마이크가 안 되면 텍스트 입력의 \"발화로 입력\"에 같은 문장을 넣습니다.", "");
+      L.push("문제가 생기면: 마이크가 안 될 때는 텍스트 입력의 \"발화로 입력\"에 같은 문장을 넣어 계속합니다. 그림이 늦게 나오면 \"The picture takes a few more seconds.\"라고 말하고 다음 단계로 넘어갑니다.", "");
     }
   });
   L.push("## 예상 질문과 답변 (Q&A)", "");
   QA.forEach((q, i) => {
     L.push(`**Q${i + 1}. ${q.q_en}** (${q.q_ko})`, "", `- EN: ${q.a_en}`, `- KO: ${q.a_ko}`, "");
   });
-  fs.writeFileSync(path.join(HERE, "script.md"), L.join("\n"));
+  fs.writeFileSync(path.join(OUT_DIR, "script.md"), L.join("\n"));
   console.log("wrote script.md, total", total, "s, at 120 wpm", slow, "s");
 }
 

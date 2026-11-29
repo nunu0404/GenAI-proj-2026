@@ -15,3 +15,6 @@ eval/results/diffusion/speed_*/*.png
 eval/results/diffusion/*/sheet.html
 # PowerPoint가 파일을 열어 둘 때 만드는 잠금 파일
 ~$*
+# 발표자 이름은 공개 저장소에 올리지 않는다 (build_deck.js --team 참고)
+docs/presentation/team.local.json
+docs/presentation/named/

@@ -1,6 +1,7 @@
 """NextSlide 해설서(HTML 한 파일) 생성.
 
 실행: python3 docs/presentation/build_guide.py
+      (--team: build_deck.js --team 이 만든 named/script.md 를 읽어 named/ 에 쓴다. 커밋하지 않음)
 결과: docs/presentation/NextSlide_guide.html (그림을 base64로 넣은 단일 파일, 오프라인에서도 열림)
 
 - 수치는 모두 저장소의 실험 기록(docs/diffusion-experiments.md, docs/results.md, eval/results/…)에서 옮겼다.
@@ -11,11 +12,13 @@ from __future__ import annotations
 import base64
 import html
 import re
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-OUT = HERE / "NextSlide_guide.html"
+SRC = HERE / "named" if "--team" in sys.argv else HERE
+OUT = SRC / "NextSlide_guide.html"
 
 
 # ───────────────────────── 도우미 ─────────────────────────
@@ -164,7 +167,7 @@ def x4_chart():
 
 # ───────────────────────── script.md 읽기 ─────────────────────────
 def parse_script():
-    text = (HERE / "script.md").read_text()
+    text = (SRC / "script.md").read_text()
     slides, demo_lines, qa = {}, [], []
     sec = re.split(r"^## ", text, flags=re.M)
     for chunk in sec[1:]:
@@ -453,6 +456,9 @@ JS = r"""
 
 def build():
     script, demo_lines, qa = parse_script()
+    head = (SRC / "script.md").read_text()
+    t140 = re.search(r"예상 시간: 약 (\d+분 \d+초)", head).group(1)
+    t120 = re.search(r"120단어로 천천히 말하면 약 (\d+분 \d+초)", head).group(1)
     x2a = line_chart("장면 일치도 (CLIP, 높을수록 장면 문장과 맞음)", [1, 3, 5, 7.5, 12],
                      [23.05, 25.82, 26.29, 26.00, 26.16], [21.97, 24.32, 24.58, 24.16, 24.24], [24.01, 27.05, 27.87, 27.67, 27.88],
                      ymin=21, ymax=29, ytick=1, fmt="{:.1f}", series_cls="s-teal")
@@ -850,7 +856,7 @@ def build():
 <h2 id="deck">6. 발표 PPT 해설</h2>
 <div class="stats">
   <div class="stat"><b>20장 + 부록 3장</b><span>영어 발표, 16:9 와이드</span></div>
-  <div class="stat"><b>9~10분</b><span>분당 140단어면 8분 35초, 120단어면 9분 50초(시연 2분 포함)</span></div>
+  <div class="stat"><b>9~10분</b><span>분당 140단어면 {t140}, 120단어면 {t120}(시연 2분 포함)</span></div>
   <div class="stat"><b>영어와 한국어 대본</b><span>슬라이드 노트와 <code>script.md</code>에 같은 내용</span></div>
 </div>
 <p><b>구성</b>: 장마다 문장 하나와 그림(또는 숫자) 하나만 둡니다. 본편은 20장입니다. 문제(2장), 해결 장면(3장), 동작과 기존 도구와의 차이(4~5장), 핵심 아이디어(6~7장), 형태 고르기(8장), 확산 과정(9장), 시연(10장), 실험 질문 세 개(11~18장), 한계(19장), 정리(20장) 순서입니다. 확산 과정을 시연 바로 앞에 두어, 시연에서 x̂₀ 미리보기를 보면 무엇인지 알 수 있게 했습니다. 실험은 논문처럼 질문마다 <b>설정(모델, 데이터, 측정)을 먼저</b> 보이고 결과를 보입니다(11, 13, 16~17장이 설정). 신뢰구간과 검정 세부는 부록(21~23장)에 두었습니다.</p>
@@ -887,7 +893,7 @@ def build():
 <li>프런트엔드: <code>cd frontend && npm run dev</code> 후 http://localhost:5173 (또는 빌드 후 8000번에서 바로)</li>
 <li>세션을 미리 만들고, 청중 화면을 두 번째 창이나 프로젝터에 띄웁니다. 화면이 하나면 전체 화면 발표 모드(<kbd>M</kbd> 마이크, <kbd>→</kbd> 다음 장)를 씁니다.</li>
 <li>마이크 권한, 네트워크(기획 LLM과 STT는 인터넷 필요)를 확인합니다.</li>
-<li>같은 흐름을 녹화한 <b>백업 영상</b>을 준비합니다. 마이크가 안 되면 텍스트 입력의 “발화로 입력”에 같은 문장을 넣어 계속합니다.</li>
+<li>마이크가 안 되면 텍스트 입력의 “발화로 입력”에 같은 문장을 넣어 계속합니다. 그림이 늦으면 “The picture takes a few more seconds.”라고 말하고 다음 단계로 넘어갑니다.</li>
 <li>시연을 발표 끝에 하려면 PowerPoint에서 10번 장을 20번 장 앞으로 옮깁니다. 이때 9번 장(확산 과정)도 같이 옮기세요.</li>
 </ul>
 
