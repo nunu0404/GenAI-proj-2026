@@ -561,7 +561,7 @@ def build():
 <tr><td>그래프 좌표는 서버 계산</td><td>LLM이 숫자를 지어내지 않게</td><td>11-05 실제 API 점검 H③</td></tr>
 <tr><td>발표자 확인 후 공개</td><td>틀린 장이 바로 청중에게 보이지 않게</td><td>ZeroPrep(즉시 표시)과의 차이</td></tr>
 <tr><td>텍스트 먼저, 그림 다음</td><td>그림이 가장 느린 단계</td><td>gpt-image-2 경로에서 그림이 시간의 약 70~80% (<a href="#api">5-2</a>)</td></tr>
-<tr><td>그림 기본값: 로컬 SD-Turbo 2스텝</td><td>속도와 비용</td><td>0.68초, 비용 0, CLIP도 SD 1.5보다 높음 (<a href="#x3">5-6</a>)</td></tr>
+<tr><td>로컬 모드의 그림 모델: SD-Turbo 2스텝 (설정 기본값은 아직 gpt-image-2)</td><td>속도와 비용</td><td>0.68초, 비용 0, CLIP도 SD 1.5보다 높음 (<a href="#x3">5-6</a>)</td></tr>
 </tbody></table></div>
 
 <h3 id="stack">2-7. 기술 구성</h3>
@@ -722,7 +722,7 @@ def build():
 <div class="chartbox">{x3}</div>
 <div class="tbl"><table><thead><tr><th>모델과 설정</th><th class="num">CLIP (95% CI)</th><th class="num">다양성</th><th class="num">시간</th></tr></thead><tbody>
 <tr><td>SD-Turbo 1스텝</td><td class="num">29.2 (27.0–31.3)</td><td class="num">0.129</td><td class="num">0.51초</td></tr>
-<tr><td>SD-Turbo 2스텝 (시스템 기본값)</td><td class="num">28.2 (26.3–29.9)</td><td class="num">0.136</td><td class="num">0.68초</td></tr>
+<tr><td>SD-Turbo 2스텝 (로컬 모드 기본값)</td><td class="num">28.2 (26.3–29.9)</td><td class="num">0.136</td><td class="num">0.68초</td></tr>
 <tr><td>SD-Turbo 4스텝</td><td class="num">28.2 (25.9–30.4)</td><td class="num">0.145</td><td class="num">0.99초</td></tr>
 <tr><td>SD 1.5 DDIM 25스텝, CFG 7.5</td><td class="num">25.0 (23.0–26.9)</td><td class="num">0.182</td><td class="num">11.1초</td></tr>
 </tbody></table></div>
@@ -731,7 +731,7 @@ def build():
 <li><b>주의</b>: SD-Turbo는 SD 2.1 기반이고 텍스트 인코더도 더 큽니다(OpenCLIP ViT-H). 그래서 이 차이를 증류 효과만으로 볼 수는 없습니다.</li>
 <li><b>약점</b>: 가짜 글자(P01 4스텝의 종이에 의미 없는 글자). CFG를 쓰지 않아 negative prompt가 들어갈 자리가 없습니다. 그래서 X5를 했습니다.</li>
 <li>다양성은 SD-Turbo가 낮습니다. 시드가 2개뿐이라 경향으로만 봅니다.</li>
-<li><b>결정</b>: 시스템 기본값을 SD-Turbo 2스텝, CFG 0으로 정했습니다.</li></ul>
+<li><b>결정</b>: 로컬 모드의 기본값을 SD-Turbo 2스텝, CFG 0으로 정했습니다. 설정 파일의 그림 기본값은 아직 gpt-image-2입니다.</li></ul>
 </section>
 
 <section class="card" id="x5">

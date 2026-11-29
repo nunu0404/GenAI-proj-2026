@@ -2,7 +2,7 @@
 
 발표 파일: [NextSlide_final.pptx](NextSlide_final.pptx). 슬라이드 노트에도 같은 대본이 들어 있습니다. 이 파일과 노트는 `build_deck.js`가 함께 만듭니다.
 
-- 예상 시간: 약 9분 20초(본문 22장, 시연 2분 포함, 영어 대본을 분당 약 140단어로 읽고 장마다 전환 4초를 더한 값). 부록 3장은 질문이 나올 때만 씁니다.
+- 예상 시간: 약 9분 25초(본문 22장, 시연 2분 포함, 영어 대본을 분당 약 140단어로 읽고 장마다 전환 4초를 더한 값). 부록 3장은 질문이 나올 때만 씁니다.
 - 분당 120단어로 천천히 말하면 약 10분 45초입니다. 연습할 때 시간을 재 보세요.
 - 시연을 발표 끝에 하려면 PowerPoint에서 12번 슬라이드(Live demo)를 22번(To sum up) 앞으로 옮기면 됩니다. 대본 순서도 같이 옮깁니다.
 - [name] 자리에 이름을 넣어 말하세요. 표지에는 이름이 없으니 필요하면 직접 추가하세요.
@@ -119,11 +119,11 @@
 
 **KO** 이제 실험입니다. 질문마다 실험 설정부터 보여 드리겠습니다. 첫 번째 질문입니다. 강의 중에 쓸 만큼 빠를까요? 25단계짜리 Stable Diffusion 1.5와, 2단계면 되는 증류 모델 SD-Turbo를 비교했습니다. 두 모델 모두 같은 강의 장면 12개를 그렸습니다. 그림 한 장에 걸린 시간과, 그림이 문장과 얼마나 맞는지 보여 주는 CLIP 점수를 쟀습니다.
 
-## 14. Q1 result (0:20)
+## 14. Q1 result (0:25)
 
-**EN** Stable Diffusion 1.5 takes eleven seconds per image. With guidance, it runs the U-Net fifty times. SD-Turbo runs it only twice, so it takes under a second. The whole slide went from twenty seconds to about six. So SD-Turbo is the default.
+**EN** Stable Diffusion 1.5 takes eleven seconds per image. With guidance, it runs the U-Net fifty times. SD-Turbo runs it only twice, so it takes under a second. The whole slide went from twenty seconds to about six. So for local pictures, I use SD-Turbo.
 
-**KO** Stable Diffusion 1.5는 그림 한 장에 11초가 걸립니다. 가이던스 때문에 U-Net을 50번 돌리기 때문입니다. SD-Turbo는 두 번만 돌려서 1초도 안 걸립니다. 장 전체로는 20초에서 6초 정도로 줄었습니다. 그래서 SD-Turbo를 기본값으로 씁니다.
+**KO** Stable Diffusion 1.5는 그림 한 장에 11초가 걸립니다. 가이던스 때문에 U-Net을 50번 돌리기 때문입니다. SD-Turbo는 두 번만 돌려서 1초도 안 걸립니다. 장 전체로는 20초에서 6초 정도로 줄었습니다. 그래서 그림을 로컬에서 만들 때는 SD-Turbo를 씁니다.
 
 ## 15. Q2 setup (0:20)
 
@@ -242,18 +242,18 @@
 
 **Q10. Who sees the x̂₀ preview if SD-Turbo finishes in 0.6 seconds?** (SD-Turbo가 0.6초면 끝나는데 x̂₀ 미리보기는 누가 보나요?)
 
-- EN: With SD-Turbo, almost nobody. The preview is for the SD 1.5 mode, which takes about 11 seconds. I use that mode in the demo so the steps are visible; the default stays SD-Turbo.
-- KO: SD-Turbo에서는 거의 보이지 않습니다. 미리보기는 약 11초 걸리는 SD 1.5 모드를 위한 것이고, 시연에서는 과정이 보이도록 그 모드를 씁니다. 기본값은 SD-Turbo입니다.
+- EN: With SD-Turbo, almost nobody. The preview is for the SD 1.5 mode, which takes about 11 seconds. I use that mode in the demo so the steps are visible. Otherwise, the local mode uses SD-Turbo.
+- KO: SD-Turbo에서는 거의 보이지 않습니다. 미리보기는 약 11초 걸리는 SD 1.5 모드를 위한 것이고, 시연에서는 과정이 보이도록 그 모드를 씁니다. 평소 로컬 모드에서는 SD-Turbo를 씁니다.
 
-**Q11. Why sweep guidance if the default model uses none?** (기본 모델이 가이던스를 쓰지 않는데 왜 가이던스 실험을 했나요?)
+**Q11. Why sweep guidance if SD-Turbo uses none?** (SD-Turbo는 가이던스를 쓰지 않는데 왜 가이던스 실험을 했나요?)
 
 - EN: The SD 1.5 mode uses guidance 7.5, which sits on the flat part of the curve. I also tried weak guidance on SD-Turbo to suppress fake text. It was 30 to 40 percent slower, the fake text stayed, and at 3 the colors oversaturated, so SD-Turbo stays without guidance.
 - KO: SD 1.5 모드는 가이던스 7.5를 쓰는데, 곡선이 평평해진 구간입니다. SD-Turbo에도 가짜 글자를 줄이려고 약한 가이던스를 켜 봤습니다. 30~40% 느려졌고 가짜 글자는 그대로였으며, 3에서는 색이 과해져서 SD-Turbo는 가이던스 없이 둡니다.
 
-**Q12. Why SD-Turbo instead of gpt-image-2?** (왜 gpt-image-2 대신 SD-Turbo인가요?)
+**Q12. Why use SD-Turbo instead of gpt-image-2?** (왜 gpt-image-2 대신 SD-Turbo를 쓰나요?)
 
-- EN: The picture takes under a second instead of 14 to 19, so the whole slide is ready in about 6 seconds instead of 20. It runs locally for free, and I can open up the sampling process. The trade-off is fake text in some images. Switching back is a single environment variable.
-- KO: 그림이 14~19초 대신 1초 안에 나와서, 장 전체가 20초 대신 약 6초에 준비됩니다. 로컬에서 무료로 돌며, 샘플링 과정을 직접 다룰 수 있습니다. 대신 일부 그림에 가짜 글자가 생깁니다. 환경변수 하나로 다시 바꿀 수 있습니다.
+- EN: Both are supported, and one environment variable picks which. SD-Turbo makes a picture in under a second instead of 14 to 19, so the whole slide is ready in about 6 seconds instead of 20. It runs locally for free, and I can open up the sampling process. But it draws fake text in some images, so my default setting is still the image API.
+- KO: 둘 다 쓸 수 있고 환경변수 하나로 고릅니다. SD-Turbo는 그림이 14~19초 대신 1초 안에 나와서 장 전체가 20초 대신 약 6초에 준비됩니다. 로컬에서 무료로 돌고 샘플링 과정을 직접 다룰 수 있습니다. 다만 일부 그림에 가짜 글자가 생겨서, 지금 기본 설정은 아직 이미지 API입니다.
 
 **Q13. Does it work for English lectures?** (영어 강의에서도 되나요?)
 

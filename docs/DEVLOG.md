@@ -819,3 +819,14 @@ Cloud Billing이 꺼진 Gemini 키는 무료 등급이라 입력 음성이 Googl
 - **화면 글자**: 2장 “An analogy I might come up with…”를 “An analogy that comes up in the middle of a lecture”로, 3장 “What I said, in Korean”을 “Said in Korean”으로, 6장 “What I say”를 “What is said”로 바꿨습니다(시연 장의 “I”는 발표자가 직접 하는 일이라 그대로).
 - **시간**: 말하는 투로 바꾸며 늘어난 만큼 다시 줄여, 분당 140단어 기준 9분 20초, 120단어 기준 10분 45초입니다.
 - **확인**: `validate.py` 통과, PowerPoint 렌더링으로 2, 3, 6장 확인, 해설서 다시 생성.
+
+---
+
+## 2026-11-29 (36) 대본: “SD-Turbo is the default” 정정
+
+- **문제**: 14장 대본이 “So SD-Turbo is the default.”라고 했지만, 실제 설정(`backend/.env`)의 그림 기본값은 gpt-image-2입니다. SD-Turbo는 로컬 모드를 켰을 때의 기본 모델입니다.
+- **수정**
+  - 14장 대본을 “So for local pictures, I use SD-Turbo.”로 바꿨습니다(한국어도 같이).
+  - 예상 질문 세 개: x̂₀ 미리보기 답변(“평소 로컬 모드에서는 SD-Turbo”), 가이던스 실험 질문(“SD-Turbo는 가이던스를 쓰지 않는데”), gpt-image-2와의 비교 답변(둘 다 지원하고 환경변수 하나로 고름, 가짜 글자 때문에 기본 설정은 아직 이미지 API).
+  - 설명서, 해설서, `docs/diffusion-experiments.md`의 “시스템 기본값” 표현을 “로컬 모드의 기본값”으로 바꿨습니다.
+- 화면 글자는 바뀌지 않았습니다(노트와 대본만 변경). 시간은 분당 140단어 9분 25초, 120단어 10분 45초입니다.
