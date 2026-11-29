@@ -457,8 +457,8 @@ JS = r"""
 def build():
     script, demo_lines, qa = parse_script()
     head = (SRC / "script.md").read_text()
-    t140 = re.search(r"예상 시간: 약 (\d+분 \d+초)", head).group(1)
-    t120 = re.search(r"120단어로 천천히 말하면 약 (\d+분 \d+초)", head).group(1)
+    t140 = re.search(r"예상 시간: 약 (\d+분(?: \d+초)?)", head).group(1)
+    t120 = re.search(r"120단어로 천천히 말하면 약 (\d+분(?: \d+초)?)", head).group(1)
     x2a = line_chart("장면 일치도 (CLIP, 높을수록 장면 문장과 맞음)", [1, 3, 5, 7.5, 12],
                      [23.05, 25.82, 26.29, 26.00, 26.16], [21.97, 24.32, 24.58, 24.16, 24.24], [24.01, 27.05, 27.87, 27.67, 27.88],
                      ymin=21, ymax=29, ytick=1, fmt="{:.1f}", series_cls="s-teal")
