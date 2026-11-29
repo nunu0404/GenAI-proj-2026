@@ -47,6 +47,7 @@ def main(run_dir: Path) -> None:
     from transformers import CLIPModel, CLIPProcessor
 
     runs = [json.loads(x) for x in (run_dir / "runs.jsonl").read_text().splitlines() if x.strip()]
+    runs = list({r["file"]: r for r in runs}.values())  # 같은 그림을 다시 그렸으면 마지막 기록만 쓴다
     model = CLIPModel.from_pretrained(CLIP).eval()
     proc = CLIPProcessor.from_pretrained(CLIP)
 

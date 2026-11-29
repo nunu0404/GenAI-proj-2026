@@ -1,8 +1,9 @@
 """확산 모델 설정 비교 실험 (로컬, API 비용 0). 한 번에 한 설정만 바꾼다.
 
 X1 샘플러·스텝:   --model sd15 --schedulers ddpm ddim --steps 50 25 10 --cfg 7.5
-X2 CFG 스케일:     --model sd15 --schedulers ddim --steps 25 --cfg 1 3 5 7.5 12
-X3 모델(증류):     --model sd-turbo --steps 1 2 4 --cfg 0
+X2 CFG 스케일:     --model sd15 --schedulers ddim --steps 25 --cfg 1 3 5 7.5 12 --seeds 0 1 2 3 4 5
+X3 모델(증류):     --model sd-turbo --steps 1 2 4 --cfg 0 --seeds 0 1 2 3 4 5
+(X1 은 시드 0, 1. 최종 X2, X3 은 시드 6개. README 의 재현 명령 참고)
 
 - 프롬프트는 시스템과 같은 방식(장면 + 짧은 화풍, CFG>1 이면 글자 금지 negative prompt)으로 만든다.
 - 시드는 장면·조건마다 같은 값을 써서 조건만 다르게 한다(초기 잡음 고정).
@@ -48,9 +49,13 @@ def main() -> None:
     runs_path = out / "runs.jsonl"
     done = set()
     if runs_path.exists():  # 중단 후 이어서 실행
-        for line in runs_path.read_text().splitlines():
-            r = json.loads(line)
-            done.add(r["file"])
+        recorded = [json.loads(x)["file"] for x in runs_path.read_text().splitlines() if x.strip()]
+        # 기록이 있어도 그림 파일이 없으면 다시 그린다. 저장소에는 기록만 있고 그림은 없으므로,
+        # 받은 그대로 같은 --name 으로 돌리면 모두 다시 그린다(새 기록이 덧붙고 score_clip.py 는 마지막 기록을 쓴다).
+        done = {f for f in recorded if (out / "images" / f).is_file()}
+        if len(done) < len(set(recorded)):
+            print(f"기록 {len(set(recorded))}개 중 그림이 없는 {len(set(recorded)) - len(done)}개를 다시 그립니다. "
+                  "커밋된 결과를 건드리지 않으려면 --name 을 새로 주세요.", flush=True)
 
     t = time.perf_counter()
     pipe, device = load_pipeline(args.model)

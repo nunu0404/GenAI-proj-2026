@@ -19,7 +19,7 @@ NextSlide의 이미지 생성 단계를 공개 확산 모델로 바꾸고, 강�
   - **CLIP 유사도**: `openai/clip-vit-base-patch32`로 계산한 이미지와 장면 문장의 코사인 × 100. 생성 모델의 텍스트 인코더(SD 1.5: ViT-L/14, SD-Turbo: OpenCLIP ViT-H)와 다른 모델을 씁니다. 95% 구간은 장면 12개를 부트스트랩해서 구했습니다.
   - **다양성**: 같은 장면, 조건의 그림 쌍마다 이미지 임베딩 거리(1 − 코사인)를 구해 평균한 값입니다(시드 6개면 장면당 15쌍). 95% 구간은 장면 부트스트랩입니다.
   - **짝 비교**: 같은 장면끼리 두 조건의 차이를 구해 평균, 부트스트랩 95% 구간, 순열 검정 p를 냅니다(`paired_compare.py`).
-- **도구**: `eval/diffusion/run_sweep.py`, `score_clip.py`, `paired_compare.py`. 원자료는 `eval/results/diffusion/x*/`(`runs.jsonl`, `scores.jsonl`, `summary.md`)에 있고, 개별 이미지는 저장소에 넣지 않았습니다.
+- **도구**: `eval/diffusion/run_sweep.py`, `score_clip.py`, `paired_compare.py`. 원자료는 `eval/results/diffusion/x*/`(`runs.jsonl`, `scores.jsonl`, `summary.md`)에 있고, 개별 이미지는 저장소에 넣지 않았습니다. 그림부터 다시 그리는 재현 명령은 README의 “테스트와 평가” 절에 있습니다.
 
 ## 속도 기준선
 
@@ -106,7 +106,7 @@ NextSlide의 이미지 생성 단계를 공개 확산 모델로 바꾸고, 강�
 
 ![X3](images/diffusion_x3_turbo.jpg)
 
-- **SD-Turbo 2스텝은 약 17배 빠르면서 장면 일치도도 높았습니다.** 같은 장면끼리 짝지으면 +2.16(95% CI +1.20~+3.15), 12개 장면 중 11개에서 높았습니다(p=0.002).
+- **SD-Turbo 2스텝은 약 17배 빠르면서 장면 일치도도 높았습니다.** 같은 장면끼리 짝지으면 +2.16(95% CI +1.20~+3.15), 12개 장면 중 11개에서 높았습니다(p=0.002) ([paired_vs_x2_cfg.md](../eval/results/diffusion/x3_turbo/paired_vs_x2_cfg.md), `paired_compare.py --across`).
   - 다만 SD-Turbo는 더 큰 텍스트 인코더(OpenCLIP ViT-H)와 SD 2.1 기반이라, 증류 효과만으로 볼 수는 없습니다.
   - 눈으로 봐도 SD-Turbo가 장면 요소를 더 많이 담습니다. P01은 종이 더미와 머리를 감싼 학생, P07은 작업하는 두 사람이 나왔습니다.
 - **SD-Turbo에는 가짜 글자가 섞입니다.** P01 4스텝 그림의 종이에 의미 없는 글자가 보입니다.

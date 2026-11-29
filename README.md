@@ -46,12 +46,13 @@ DGIST 생성형 AI 수업(2026년 가을) 기말 프로젝트입니다. 처음 �
 # 1) 백엔드
 cd backend
 uv venv --python 3.11 .venv && uv pip install -r requirements.txt --python .venv/bin/python
+# 검증한 버전 그대로 설치하려면 requirements.txt 대신 requirements-lock.txt (로컬 그림 패키지 포함)
 cp .env.example .env            # 기본값은 모두 mock
 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 # 2) 프런트엔드 (다른 터미널)
 cd frontend
-npm install
+npm ci                           # package-lock.json 의 버전 그대로 설치
 npm run dev                      # http://localhost:5173 (API와 WebSocket은 8000으로 프록시)
 ```
 
@@ -140,18 +141,49 @@ backend/.venv/bin/python eval/latency_probe.py -n 5   # 전체 흐름 지연, �
 
 확산 모델 실험(로컬, 비용 0, 결과는 `eval/results/diffusion/<이름>/`):
 
+- 저장소에는 기록과 점수(`runs.jsonl`, `scores.jsonl`, `per_scene.json`, `summary.md`)만 있고 그림 파일은 없습니다. 아래 명령은 그림부터 다시 그립니다.
+- 새 폴더 이름(`x2_repro` 등)으로 돌리면 커밋된 결과를 덮어쓰지 않아서 나란히 비교할 수 있습니다.
+- 시드와 설정은 최종 실험과 같습니다. X1은 시드 2개이고, X2, X3, X4는 시드 6개입니다. 다만 같은 시드라도 하드웨어(MPS, CUDA, CPU)와 라이브러리 버전에 따라 그림이 조금 달라질 수 있어서, 점수는 소수점 아래에서 다를 수 있습니다. 원래 결과는 Apple M5(MPS)에서 `requirements-lock.txt`의 버전으로 냈습니다.
+
 ```bash
 cd backend && uv pip install -r requirements-local-image.txt --python .venv/bin/python && cd ..
-# X1 샘플러와 스텝, X2 CFG, X3 SD-Turbo
-backend/.venv/bin/python eval/diffusion/run_sweep.py --name x1_sampler --model sd15 --schedulers ddpm ddim --steps 50 25 10 --cfg 7.5
-backend/.venv/bin/python eval/diffusion/run_sweep.py --name x2_cfg --model sd15 --schedulers ddim --steps 25 --cfg 1 3 5 7.5 12
-backend/.venv/bin/python eval/diffusion/run_sweep.py --name x3_turbo --model sd-turbo --steps 1 2 4 --cfg 0
-backend/.venv/bin/python eval/diffusion/score_clip.py eval/results/diffusion/x2_cfg
-# X4 강의 맥락 A/B (plan 단계만 실제 기획 LLM 호출, 약 $0.03)
-backend/.venv/bin/python eval/diffusion/run_x4_context.py plan --out x4_context_n42
-backend/.venv/bin/python eval/diffusion/run_x4_context.py render --out x4_context_n42 --model sd-turbo --steps 2 --cfg 0
-backend/.venv/bin/python eval/diffusion/run_x4_context.py score --out x4_context_n42
+E=eval/results/diffusion
+# X1 샘플러와 스텝 (시드 2개)
+backend/.venv/bin/python eval/diffusion/run_sweep.py --name x1_repro --model sd15 --schedulers ddpm ddim --steps 50 25 10 --cfg 7.5 --seeds 0 1
+# X2 가이던스 (발표의 질문 2, 시드 6개)
+backend/.venv/bin/python eval/diffusion/run_sweep.py --name x2_repro --model sd15 --schedulers ddim --steps 25 --cfg 1 3 5 7.5 12 --seeds 0 1 2 3 4 5
+# X3 SD-Turbo (발표의 질문 1, 시드 6개)
+backend/.venv/bin/python eval/diffusion/run_sweep.py --name x3_repro --model sd-turbo --steps 1 2 4 --cfg 0 --seeds 0 1 2 3 4 5
+for d in x1_repro x2_repro x3_repro; do backend/.venv/bin/python eval/diffusion/score_clip.py $E/$d; done
+# 같은 장면끼리 짝지은 비교: X2 이웃 조건끼리, 그리고 질문 1의 SD 1.5(가이던스 7.5) 대 SD-Turbo 2스텝
+backend/.venv/bin/python eval/diffusion/paired_compare.py $E/x2_repro --chain
+backend/.venv/bin/python eval/diffusion/paired_compare.py --across $E/x2_repro 'ddim|25|7.5' $E/x3_repro 'default|2|0'
+
+# X4 강의 맥락 A/B (발표의 질문 3): 커밋된 기획 결과를 복사해 그림부터 다시 그립니다 (LLM 호출 없음, 비용 0)
+mkdir -p $E/x4_repro && cp $E/x4_context_n42/plans.jsonl $E/x4_repro/
+backend/.venv/bin/python eval/diffusion/run_x4_context.py render --out x4_repro --model sd-turbo --steps 2 --cfg 0 --seeds 0 1 2 3 4 5
+backend/.venv/bin/python eval/diffusion/run_x4_context.py score --out x4_repro
+# 기획부터 새로 하려면 plan 단계가 실제 기획 LLM을 부릅니다 (약 $0.03). 기존 plans.jsonl을 덮어쓰지 않게 새 폴더를 쓰세요.
+# backend/.venv/bin/python eval/diffusion/run_x4_context.py plan --out x4_new
 ```
+
+## 사용한 외부 모델과 라이브러리
+
+모델을 새로 학습하거나 파인튜닝하지 않았습니다. 공개 모델과 API를 그대로 쓰고, 조건 설계, 감지 규칙, 프롬프트 조립, 미리보기, 실험 코드를 직접 만들었습니다.
+
+| 쓰임 | 모델 / 라이브러리 | 방식 |
+|---|---|---|
+| 음성 인식 | Google Gemini `gemini-3.5-transcribe-live` (OpenAI STT도 지원) | API |
+| 슬라이드 기획 LLM | OpenAI `gpt-6-luna` (Anthropic Claude도 지원) | API |
+| 그림 (기본 설정) | OpenAI `gpt-image-2` (low) | API |
+| 그림 (로컬 모드) | `stabilityai/sd-turbo`, `stable-diffusion-v1-5/stable-diffusion-v1-5` | Hugging Face diffusers, PyTorch |
+| 실험 채점 | CLIP `openai/clip-vit-base-patch32` | Hugging Face transformers |
+| 백엔드 | FastAPI, Uvicorn, Pydantic, websockets, OpenAI와 Anthropic SDK, NumPy, Pillow | Python |
+| 프런트엔드 | React 18, Vite 5, TypeScript, KaTeX(수식) | Node |
+
+- 정확한 버전은 `backend/requirements-lock.txt`와 `frontend/package-lock.json`에 있습니다.
+- 모델 가중치는 각 모델 카드의 라이선스를 따릅니다(로컬 모드 절 참고).
+- 맥락 실험(X4)의 강의 시나리오 42개는 AI 보조 도구와 함께 작성했고, 정답 장면은 생성 전에 git에 저장했습니다.
 
 ## 저장소 구조
 
@@ -167,6 +199,7 @@ backend/app/
   db.py            SQLite (세션, 확정 발화, 슬라이드, 작업, 사용량). 원시 음성은 저장하지 않음
   metrics.py       구간별 지연 통계, 실패율, 비용 추정
 backend/tests/     자동 테스트 112개
+backend/requirements*.txt  의존성 (lock 은 검증한 환경의 정확한 버전)
 frontend/src/
   pages/           Presenter.tsx(발표자 화면), Audience.tsx(청중 화면), Home.tsx(세션 목록)
   components/      SlideView.tsx, Visuals.tsx: 구조화 데이터를 고정 React 템플릿으로 그림 (AI가 만든 HTML이나 JS는 실행하지 않음)
