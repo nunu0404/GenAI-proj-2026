@@ -99,7 +99,7 @@ def stacked_latency():
     pw = W - L - R
     H = T + rh * len(rows) + 40
     o = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="요청 확정부터 완성까지 걸린 시간">',
-         '<text class="c-title" x="0" y="18">요청 확정 → 슬라이드 완성 (각 1회 측정, 텍스트 입력 경로)</text>']
+         '<text class="c-title" x="0" y="18">요청 확정부터 슬라이드 완성까지 (각 1회 측정, 텍스트 입력 경로)</text>']
     for i, (lab, segs, tot) in enumerate(rows):
         y0 = T + i * rh
         x = L
@@ -149,7 +149,7 @@ def x4_chart():
         y0 = T + i * rh
         cls = "s-teal" if d >= 0 else "s-coral"
         x1, x2 = sorted([x(0), x(d)])
-        o.append(f'<g class="c-row"><title>{sid}: A {a:.2f} → B {b:.2f} (B−A {d:+.2f}), 그림 프롬프트 글 B−A {pd:+.2f}</title>'
+        o.append(f'<g class="c-row"><title>{sid}: A {a:.2f}, B {b:.2f} (B−A {d:+.2f}), 그림 프롬프트 글 B−A {pd:+.2f}</title>'
                  f'<rect class="c-hitrow" x="0" y="{y0}" width="{W}" height="{rh}"/>'
                  f'<text class="c-tick" x="{L-8}" y="{y0+rh/2+4:.1f}" text-anchor="end">{sid}</text>'
                  f'<rect class="c-bar {cls}" x="{x1:.1f}" y="{y0+3}" width="{max(x2-x1,1.5):.1f}" height="{rh-6}" rx="3"/>'
@@ -223,33 +223,30 @@ def demo_html(lines):
 
 SLIDE_INFO = {  # 번호: (역할, 화면 구성, 뒷받침 근거)
     1: ('무엇을 만들었는지 한 문장으로 알립니다.', '제목, 한 줄 설명, 시스템이 실제로 만든 장 한 장, 아래에 과목과 학기.', '11-05 실제 API 점검 결과.'),
-    2: ('문제 상황: 강의 중 즉석 비유가 나온다.', '따옴표로 묶은 비유 문장 하나만 크게.', '사용 시나리오.'),
-    3: ('그 비유를 보여 줄 장이 없다.', 'Slide 4, 빈 칸(?), Slide 5를 나란히 두고 아래에 ‘지금 만들려면 강의를 멈춰야 한다’.', '사용 시나리오.'),
-    4: ('해결: 그냥 말하면 된다.', '한국어로 한 말을 연한 파랑 상자에 크게, 아래에 영어 번역.', '11-05 실제 API 점검(텍스트 입력 경로)에 넣은 문장.'),
-    5: ('그 결과로 만들어진 장.', '실제로 생성된 슬라이드 한 장을 크게.', '11-05 실제 API 점검(gpt-image-2 경로, 약 20초).'),
-    6: ('동작은 세 단계.', '듣기, 판단, 만들기 상자 세 개를 화살표로 잇고(판단만 파랑), 아래에 쓰인 부품.', '시스템 구조.'),
-    7: ('판단 단계: 분명한 요청에만 반응한다.', '표처럼 왼쪽에 한 말(번역), 오른쪽에 결과(만듦, 무시, 무시) 세 줄, 아래에 56/60.', 'eval/detection_cases.jsonl의 clear-02, negated-01, quoted-01; 감지 평가.'),
-    8: ('새 장은 발표자에게 먼저 간다.', '다음 장 미리보기(글 먼저, 그림 생성 중) 캡처와 세 줄.', '실제 발표자 화면 캡처.'),
-    9: ('핵심 아이디어: 직전에 한 말도 함께 쓴다.', '역사 수업 발화 세 줄(직전 90초)과 요청 한 줄.', 'X4 시나리오 S09(평가용 시나리오, 번역).'),
-    10: ('같은 요청이라도 맥락이 있으면 그림이 달라진다.', '요청만(현대 교실) 대 맥락 포함(조선 과거 시험장) 그림 두 장.', 'X4 S09 실제 생성 그림(시드 0).'),
-    11: ('17강: 그림이 필요할 때만 그림을 만든다.', '그림형, 수식형, 비교형 실제 결과 세 장.', '11-05 실제 API 점검.'),
+    2: ('문제 상황: 강의 중 즉석 비유가 떠오르지만 보여 줄 장이 없다.', '위에 비유 문장, 가운데 Slide 4, 빈 칸(?), Slide 5, 아래에 ‘지금 만들려면 강의를 멈춰야 한다’.', '사용 시나리오.'),
+    3: ('해결: 그냥 말하면 된다.', '한국어로 한 말을 연한 파랑 상자에 크게, 아래에 영어 번역.', '11-05 실제 API 점검(텍스트 입력 경로)에 넣은 문장.'),
+    4: ('그 결과로 만들어진 장.', '실제로 생성된 슬라이드 한 장을 크게.', '11-05 실제 API 점검(gpt-image-2 경로, 약 20초).'),
+    5: ('동작은 세 단계이고, 기존 도구와 무엇이 다른지 말한다.', '듣기, 판단, 만들기 상자 세 개를 화살표로 잇고(판단만 파랑), 아래에 쓰인 부품. 대본에서 슬라이드 생성 도구(수업 전 프롬프트 입력), ZeroPrep 같은 실시간 도구(말할 때마다 화면 변경)와 다른 점(말로 한 요청, 방금 한 말 사용, 발표자에게 먼저)을 말합니다.', '시스템 구조, docs/qa-supplement-plan.md 2절.'),
+    6: ('판단 단계: 분명한 요청에만 반응한다.', '표처럼 왼쪽에 한 말(번역), 오른쪽에 결과(만듦, 무시, 무시) 세 줄, 아래에 56/60.', 'eval/detection_cases.jsonl의 clear-02, negated-01, quoted-01, 감지 평가.'),
+    7: ('새 장은 발표자에게 먼저 간다.', '다음 장 미리보기(글 먼저, 그림 생성 중) 캡처와 세 줄.', '실제 발표자 화면 캡처.'),
+    8: ('핵심 아이디어: 직전에 한 말도 함께 쓴다.', '역사 수업 발화 세 줄(직전 90초)과 요청 한 줄.', 'X4 시나리오 S09(평가용 시나리오, 번역).'),
+    9: ('같은 요청이라도 맥락이 있으면 그림이 달라진다.', '요청만(현대 교실) 대 맥락 포함(조선 과거 시험장) 그림 두 장.', 'X4 S09 실제 생성 그림(시드 0).'),
+    10: ('17강: 그림이 필요할 때만 그림을 만든다.', '그림형, 수식형, 비교형 실제 결과 세 장.', '11-05 실제 API 점검.'),
+    11: ('수업 개념: 확산 모델이 그리는 과정(x̂₀). 시연에서 볼 미리보기를 시연 앞에서 먼저 설명합니다.', '시연과 같은 과적합 비유 장면을 SD 1.5로 그릴 때 가로챈 1, 3, 6/25단계 x̂₀ 미리보기와 완성 그림, 17강의 x̂₀ 식.', '디노이징 미리보기(5-12). 장면은 eval/diffusion/prompts.json P01, 시드 3(시드 0~3 중 장면이 가장 잘 보이는 것).'),
     12: ('시연.', '파란 장에 볼거리 네 가지(내가 하는 것과 기대하는 결과).', '시연 대본(아래 6-3).'),
-    13: ('수업 개념: 확산 모델이 그리는 과정(x̂₀).', '시연과 같은 과적합 비유 장면을 SD 1.5로 그릴 때 가로챈 1, 3, 6/25단계 x̂₀ 미리보기와 완성 그림, 17강의 x̂₀ 식.', '디노이징 미리보기(5-12). 장면은 eval/diffusion/prompts.json P01, 시드 3(시드 0~3 중 장면이 가장 잘 보이는 것).'),
-    14: ('실험 소개: 세 가지 질문. 질문마다 설정을 먼저, 결과를 나중에 말합니다.', '질문 세 줄.', '없음.'),
-    15: ('질문 1 실험 설정.', '논문의 설정 표처럼 모델(SD 1.5 25스텝, SD-Turbo 2스텝), 데이터(강의 장면 12개, 시드 2개), 측정(시간 중앙값, CLIP 점수)을 줄로 적음.', 'X3, 3장 공통 조건.'),
-    16: ('질문 1 결과: 충분히 빠르다.', '11.1초 대 0.68초 막대, 16×, CLIP 25.0에서 28.2로.', 'X3, 로컬 E2E(n=1).'),
-    17: ('질문 2 실험 설정.', '같은 표 형식으로 모델(SD 1.5 DDIM 25스텝), 데이터(질문 1과 같음), 바꾼 것(가이던스 1, 3, 5, 7.5, 12), 측정(CLIP 점수, 다양성), 아래에 17강에서 예상한 결과.', 'X2, 17강 7쪽.'),
-    18: ('질문 2 결과: 가이던스를 올리면 장면을 더 따른다.', '같은 프롬프트와 시드로 그린 가이던스 1, 3, 7.5, 12 그림.', 'X2.'),
-    19: ('질문 2 결과: 대신 다양성이 줄어든다.', 'CLIP 점수와 시드 간 다양성 선 그래프 두 개.', 'X2.'),
-    20: ('질문 3 실험 설정(데이터): 강의 시나리오 42개.', '이 수업 「확산 모델 I」 강의를 바탕으로 한 시나리오 L06의 구성(직전 발화, 현재 장, 요청, 정답 장면, 번역)과 30개/12개 구성.', 'eval/context_scenarios_lecture.json L06, eval/diffusion/x4_gold.json(생성 전 커밋 d1a4ce0).'),
-    21: ('질문 3 실험 설정(설계): A와 B는 강의 맥락만 다르다.', '같은 요청에서 A(요청만)와 B(앞에 한 말 세 문장과 현재 장 추가)로 갈라져 정답 장면과의 CLIP 유사도로 가는 도식, 아래 표에 기획 LLM, 이미지 모델, 검정.', 'X4 확장 42개(5-8).'),
-    22: ('질문 3 결과: 그림이 의도에 더 가까워졌다.', '+2.1(p=0.010)과 A와 B 모두 그림이 있는 시나리오 28개의 B−A 막대.', 'X4 확장 42개(5-8).'),
-    23: ('질문 3 결과: 되묻기가 사라졌다.', '맥락 없음 7번과 맥락 있음 0번을 나란히 크게.', 'X4 기획 형태 분포(needs_clarification 7에서 0으로).'),
-    24: ('아직 어려운 것.', '가짜 글자가 생긴 실제 그림, 약 9/34, 다음 단계.', 'X5, 글자 규칙(5-7, 5-9).'),
-    25: ('정리와 질문.', '파란 장에 결론 한 문장과 두 줄, 아래에 Thank you. Any questions?', '앞의 실험 전체.'),
-    26: ('부록: 기존 도구와의 차이.', 'ZeroPrep 비교표.', 'docs/qa-supplement-plan.md 2절.'),
-    27: ('부록: 시스템 수치.', '감지 56/60 내역, 테스트 112개, 전체 흐름 시간표, 비용.', '감지 평가, pytest, 실제 API 점검, 로컬 E2E.'),
-    28: ('부록: 실험 측정 방법.', 'CLIP 점수, X1~X3과 X4의 질문 번호 대응, 시간 측정 조건, X1, SD-Turbo 해석 주의, 77토큰 버그, 버린 지표.', '3장 실험 공통 원칙, 5장 실험별 상세.'),
+    13: ('실험 세 개 소개와 질문 1(강의 중에 쓸 만큼 빠른가)의 실험 설정.', '위 작은 표시에 질문을 적고, 논문의 설정 표처럼 모델(SD 1.5 25스텝, SD-Turbo 2스텝), 데이터(강의 장면 12개, 시드 2개), 측정(시간 중앙값, CLIP 점수)을 줄로 적음.', 'X3, 3장 공통 조건.'),
+    14: ('질문 1 결과: 충분히 빠르다.', '11.1초 대 0.68초 막대, 16×와 그 이유(U-Net 2번 대 50번), CLIP 25.0 대 28.2, 아래에 장 전체 20초 대 약 6초.', 'X3, 로컬 E2E(n=1).'),
+    15: ('질문 2(가이던스가 무엇을 바꾸나)의 실험 설정.', '같은 표 형식으로 모델(SD 1.5 DDIM 25스텝), 데이터(질문 1과 같음), 바꾼 것(가이던스 1, 3, 5, 7.5, 12), 측정(CLIP 점수, 다양성), 아래에 17강에서 예상한 결과.', 'X2, 17강 7쪽.'),
+    16: ('질문 2 결과: 가이던스를 올리면 장면을 더 따른다.', '같은 프롬프트와 시드로 그린 가이던스 1, 3, 7.5, 12 그림.', 'X2.'),
+    17: ('질문 2 결과: 대신 다양성이 줄고, 시스템 설정으로 이어진다.', 'CLIP 점수와 시드 간 다양성 선 그래프 두 개, 아래에 시스템 설정(SD 1.5 모드는 7.5, SD-Turbo에 약한 가이던스는 느려지기만 하고 가짜 글자는 그대로).', 'X2, X5.'),
+    18: ('질문 3(강의 맥락이 도움이 되나)의 실험 설정(데이터): 강의 시나리오 42개.', '이 수업 「확산 모델 I」 강의를 바탕으로 한 시나리오 L06의 구성(직전 발화, 현재 장, 요청, 정답 장면, 번역)과 30개/12개 구성.', 'eval/context_scenarios_lecture.json L06, eval/diffusion/x4_gold.json(생성 전 커밋 d1a4ce0).'),
+    19: ('질문 3 실험 설정(설계): A와 B는 강의 맥락만 다르다.', '같은 요청에서 A(요청만)와 B(앞에 한 말 세 문장과 현재 장 추가)로 갈라져 정답 장면과의 CLIP 유사도로 가는 도식, 아래 표에 기획 LLM, 이미지 모델, 검정.', 'X4 확장 42개(5-8).'),
+    20: ('질문 3 결과: 그림이 의도에 더 가까워졌고, 되묻기가 사라졌다.', '+2.1(p=0.010), A와 B 모두 그림이 있는 시나리오 28개의 B−A 막대, 왼쪽 아래에 되묻기 7번 대 0번.', 'X4 확장 42개(5-8), 기획 형태 분포(needs_clarification 7에서 0으로).'),
+    21: ('아직 어려운 것.', '가짜 글자가 생긴 실제 그림, 약 9/34, 다음 단계.', 'X5, 글자 규칙(5-7, 5-9).'),
+    22: ('정리와 질문.', '파란 장에 결론 한 문장과 두 줄, 아래에 Thank you. Any questions?', '앞의 실험 전체.'),
+    23: ('부록: 기존 도구와의 차이.', 'ZeroPrep 비교표.', 'docs/qa-supplement-plan.md 2절.'),
+    24: ('부록: 시스템 수치.', '감지 56/60 내역, 테스트 112개, 전체 흐름 시간표, 비용.', '감지 평가, pytest, 실제 API 점검, 로컬 E2E.'),
+    25: ('부록: 실험 측정 방법.', 'CLIP 점수, X1~X3과 X4의 질문 번호 대응, 시간 측정 조건, X1, SD-Turbo 해석 주의, 77토큰 버그, 버린 지표.', '3장 실험 공통 원칙, 5장 실험별 상세.'),
 }
 
 
@@ -479,13 +476,13 @@ def build():
 <h2 id="summary">1. 한눈에 보기</h2>
 <div class="stats">
   <div class="stat hl"><b>+2.10</b><span>강의 맥락을 조건에 넣었을 때 그림이 강사가 의도한 장면에 가까워진 정도 (CLIP 점수, 시나리오 42개, p=0.010)</span></div>
-  <div class="stat"><b>7 → 0</b><span>맥락이 없을 때와 있을 때, 무엇을 그릴지 몰라 되물은 횟수 (42개 중)</span></div>
+  <div class="stat"><b>7번 대 0번</b><span>맥락이 없을 때와 있을 때, 무엇을 그릴지 몰라 되물은 횟수 (42개 중)</span></div>
   <div class="stat"><b>0.68초</b><span>SD-Turbo 2스텝으로 그림 1장 생성 (SD 1.5 25스텝은 11.1초)</span></div>
-  <div class="stat"><b>6.2초</b><span>요청 확정 → 그림까지 완성, 로컬 SD-Turbo 경로 (n=1). gpt-image-2 경로는 20.0초 (n=1)</span></div>
+  <div class="stat"><b>6.2초</b><span>요청 확정부터 그림 완성까지, 로컬 SD-Turbo 경로 (n=1). gpt-image-2 경로는 20.0초 (n=1)</span></div>
   <div class="stat"><b>56 / 60</b><span>규칙 기반 요청 감지 정답 (놓친 요청 0, 잘못 생성 1)</span></div>
 </div>
 <ul class="list">
-  <li><b>만든 것</b>: 마이크 → 실시간 음성 인식 → 규칙 기반 요청 감지 → 맥락 고정 → 기획 LLM(엄격한 JSON) → 텍스트 먼저, 그림 다음 → 발표자가 확인하고 넘기면 청중 화면에 표시하는 웹 발표 시스템.</li>
+  <li><b>만든 것</b>: 마이크 음성을 실시간으로 받아 적고, 규칙으로 요청을 감지하고, 맥락을 고정한 뒤 기획 LLM(엄격한 JSON)이 장을 씁니다. 텍스트가 먼저, 그림이 나중에 오고, 발표자가 확인하고 넘기면 청중 화면에 나타나는 웹 발표 시스템입니다.</li>
   <li><b>새로운 점</b>: 사용자가 프롬프트를 쓰지 않습니다. <b>강의 자체(요청 + 직전 90초 발화 + 현재 장)</b>가 생성의 조건이 됩니다.</li>
   <li><b>수업 개념 적용</b>: 이미지 단계를 공개 확산 모델(SD 1.5, SD-Turbo)로 바꾸고, 샘플러, 스텝, CFG, 증류를 하나씩 바꿔 비교했습니다. 확산 중간의 x̂₀를 화면에 보여 주는 기능도 만들었습니다.</li>
   <li><b>확인한 것</b>: 맥락 조건은 효과가 있었고(p=0.010), 증류 모델은 실시간에 쓸 만큼 빨랐습니다. 다만 보여 준 두 예(시험장, 잉크)는 가장 큰 경우이고 차이의 중앙값은 1.5입니다. 맥락은 깔끔한 세 문장이었으므로 실제 강의 전사에서는 따로 확인해야 합니다.</li>
@@ -528,7 +525,7 @@ def build():
   <div class="box"><b>요청 감지</b>규칙 기반, 부정, 인용 제외</div><span class="arrow">→</span>
   <div class="box"><b>맥락 고정</b>요청 + 90초 + 현재 장</div><span class="arrow">→</span>
   <div class="box"><b>기획 LLM</b>엄격한 JSON, 형태 선택</div><span class="arrow">→</span>
-  <div class="box dark"><b>텍스트 → 그림</b>발표자 확인 후 청중에게</div>
+  <div class="box dark"><b>텍스트 먼저, 그림 나중</b>발표자 확인 후 청중에게</div>
 </div>
 <div class="tbl"><table>
 <thead><tr><th>단계</th><th>하는 일</th><th>왜 이렇게 했나</th></tr></thead><tbody>
@@ -612,15 +609,15 @@ def build():
   <dt>CFG</dt><dd>Classifier-free guidance. 조건이 있는 예측과 없는 예측의 차이를 키워 프롬프트를 더 강하게 따르게 합니다. 스케일이 클수록 프롬프트를 잘 따르지만 다양성이 줄고, 지나치면 색이 과해집니다. 스텝마다 예측을 두 번 하므로 느려집니다.</dd>
   <dt>negative prompt</dt><dd>CFG의 ‘조건 없는’ 쪽을 “피하고 싶은 것”으로 바꾸는 방법. 그래서 CFG가 1보다 클 때만 효과가 있습니다.</dd>
   <dt>증류(SD-Turbo)</dt><dd>큰 모델의 여러 스텝 결과를 1~4스텝에 내도록 다시 학습시킨 모델. SD-Turbo는 적대적 확산 증류(ADD)를 썼고 CFG 없이 씁니다.</dd>
-  <dt>잠재 공간 / VAE</dt><dd>Stable Diffusion은 그림을 VAE로 압축한 4채널 잠재(768×432 → 96×54)에서 확산하고, 마지막에 VAE 디코더로 그림을 복원합니다.</dd>
+  <dt>잠재 공간 / VAE</dt><dd>Stable Diffusion은 그림을 VAE로 압축한 4채널 잠재(768×432를 96×54로 줄인 것)에서 확산하고, 마지막에 VAE 디코더로 그림을 복원합니다.</dd>
   <dt>x̂₀</dt><dd>스텝마다 모델이 “지금 잡음을 다 걷어 내면 이런 그림일 것”이라고 예측한 깨끗한 잠재. 디노이징 미리보기에 씁니다.</dd>
   <dt>77토큰</dt><dd>CLIP 텍스트 인코더가 한 번에 읽는 최대 길이. 넘으면 뒷부분이 잘립니다.</dd>
 </dl>
 
 <h2 id="overview">4. 실험 한눈에</h2>
 <div class="tbl"><table><thead><tr><th>실험</th><th>질문</th><th>바꾼 것</th><th>표본</th><th>결론</th><th>비용</th></tr></thead><tbody>
-<tr><td><a href="#detect">감지 평가</a></td><td>규칙 감지기가 요청만 골라내는가</td><td>—</td><td>발화 60개</td><td><span class="tag ok">성공</span>56/60, 놓친 요청 0, 잘못 생성 1</td><td>0</td></tr>
-<tr><td><a href="#api">실제 API 점검</a></td><td>실제 서비스로 끝까지 도는가</td><td>—</td><td>단계별 1회</td><td><span class="tag ok">동작</span>그림이 지연의 대부분</td><td>약 2센트</td></tr>
+<tr><td><a href="#detect">감지 평가</a></td><td>규칙 감지기가 요청만 골라내는가</td><td>없음</td><td>발화 60개</td><td><span class="tag ok">성공</span>56/60, 놓친 요청 0, 잘못 생성 1</td><td>0</td></tr>
+<tr><td><a href="#api">실제 API 점검</a></td><td>실제 서비스로 끝까지 도는가</td><td>없음</td><td>단계별 1회</td><td><span class="tag ok">동작</span>그림이 지연의 대부분</td><td>약 2센트</td></tr>
 <tr><td><a href="#speed">속도 기준선</a></td><td>로컬 모델은 얼마나 빠른가</td><td>모델, 스텝, slicing</td><td>설정별 2~3회</td><td>Turbo 0.5~1초, SD 1.5 5~26초</td><td>0</td></tr>
 <tr><td><a href="#x1">X1</a></td><td>샘플러, 스텝이 품질을 바꾸나</td><td>DDPM/DDIM × 50/25/10</td><td>12장면 × 2시드</td><td><span class="tag no">CLIP 차이 없음</span>눈으로는 DDPM 10스텝이 깨짐</td><td>0</td></tr>
 <tr><td><a href="#x2">X2</a></td><td>CFG를 키우면?</td><td>CFG 1/3/5/7.5/12</td><td>12 × 2</td><td>일치도 오르다 5 근처에서 정체, 다양성 하락</td><td>0</td></tr>
@@ -628,9 +625,9 @@ def build():
 <tr><td><a href="#x5">X5</a></td><td>약한 CFG로 가짜 글자가 줄까</td><td>Turbo CFG 0/1.5/2/3</td><td>12 × 2</td><td><span class="tag no">효과 없음</span></td><td>0</td></tr>
 <tr><td><a href="#x4">X4</a></td><td>강의 맥락이 그림을 의도에 가깝게 하나</td><td>요청만 대 요청 + 맥락</td><td>시나리오 42개(그림 짝 28)</td><td><span class="tag ok">효과 있음</span>+2.10, p=0.010</td><td>기획 LLM 약 4센트</td></tr>
 <tr><td><a href="#glyph">글자 규칙</a></td><td>기획 프롬프트로 가짜 글자를 줄일까</td><td>규칙 전/후</td><td>34장씩</td><td><span class="tag no">효과 없음</span>77토큰 초과는 감소</td><td>X4에 포함</td></tr>
-<tr><td><a href="#tok77">77토큰</a></td><td>(X4 중 발견한 버그)</td><td>—</td><td>18개 프롬프트</td><td><span class="tag ok">수정</span>토큰 단위 맞춤</td><td>0</td></tr>
-<tr><td><a href="#e2e">실제 서버 E2E</a></td><td>로컬 경로가 실제로 빠른가</td><td>—</td><td>1회</td><td>요청 → 완성 6.2초</td><td>1센트 미만</td></tr>
-<tr><td><a href="#preview">미리보기 확인</a></td><td>디노이징 과정이 화면에 잘 보이나</td><td>—</td><td>1회</td><td>미리보기 23장, 화면 오류 0</td><td>0</td></tr>
+<tr><td><a href="#tok77">77토큰</a></td><td>(X4 중 발견한 버그)</td><td>없음</td><td>18개 프롬프트</td><td><span class="tag ok">수정</span>토큰 단위 맞춤</td><td>0</td></tr>
+<tr><td><a href="#e2e">실제 서버 E2E</a></td><td>로컬 경로가 실제로 빠른가</td><td>없음</td><td>1회</td><td>요청부터 완성까지 6.2초</td><td>1센트 미만</td></tr>
+<tr><td><a href="#preview">미리보기 확인</a></td><td>디노이징 과정이 화면에 잘 보이나</td><td>없음</td><td>1회</td><td>미리보기 23장, 화면 오류 0</td><td>0</td></tr>
 </tbody></table></div>
 
 <h2 id="details">5. 실험별 상세</h2>
@@ -650,7 +647,7 @@ def build():
 <tr><td>added / added_negative</td><td>나중에 추가한 구어 표현(생성 / 비생성)</td><td class="num">7/7, 9/9</td></tr>
 <tr><td>real_user</td><td>실제 사용 중 나온 전사</td><td class="num">4/4</td></tr>
 </tbody></table></div>
-<p><b>결과</b>: 56/60(93.3%). 요청을 놓친 경우 0건, 생성하면 안 되는데 생성한 경우 1건(“그거, 아까 그 예시 설명할게요.” → ‘예시’를 주제로 인정). 나머지 3건은 생성하지 않을 발화를 ‘입력 보완’으로 잘못 띄운 경우라 슬라이드는 생기지 않지만 불필요한 카드가 뜹니다.</p>
+<p><b>결과</b>: 56/60(93.3%). 요청을 놓친 경우 0건, 생성하면 안 되는데 생성한 경우 1건(“그거, 아까 그 예시 설명할게요.”에서 ‘예시’를 주제로 인정). 나머지 3건은 생성하지 않을 발화를 ‘입력 보완’으로 잘못 띄운 경우라 슬라이드는 생기지 않지만 불필요한 카드가 뜹니다.</p>
 <p><b>한계</b>: 실제 전사 4건 외에는 규칙을 만든 개발자가 쓴 사례라 결과가 낙관적입니다. 오답에 맞춰 규칙을 다시 고치지는 않았습니다.</p>
 </section>
 
@@ -660,12 +657,12 @@ def build():
 <dt>방법</dt><dd><code>eval/check_providers.py</code>로 단계별 1회 호출, 앱에서 텍스트 입력과 실제 마이크로 전체 흐름 1회씩(2026-11-05).</dd></dl>
 <div class="tbl"><table><thead><tr><th>단계</th><th>결과 (각 1회)</th></tr></thead><tbody>
 <tr><td>Gemini 연결</td><td>1차는 “선불 크레딧 소진” 오류. 결제가 연결되지 않은 프로젝트의 키로 바꿔 성공, 준비까지 812ms</td></tr>
-<tr><td>한국어 전사 (TTS 음성 5.8초)</td><td>1글자 차이(“학생에” → “학생의”), 구간 종료 → 확정 409ms. 이 문장으로 감지기가 정상적으로 요청 판단</td></tr>
+<tr><td>한국어 전사 (TTS 음성 5.8초)</td><td>1글자 차이(“학생에”가 “학생의”로), 구간 종료부터 확정까지 409ms. 이 문장으로 감지기가 정상적으로 요청 판단</td></tr>
 <tr><td>기획 <code>gpt-6-luna</code></td><td>6.96초, 토큰 765/291, 약 $0.00022</td></tr>
 <tr><td>그림 <code>gpt-image-2</code> low 1536×864</td><td>13.9초, 약 $0.0043, 글자 없음(눈으로 확인)</td></tr>
-<tr><td>전체 흐름 (텍스트 입력)</td><td>요청 확정 → 텍스트 5.7초 → 그림 14.3초 → <b>완성 20.0초</b></td></tr>
-<tr><td>전체 흐름 (실제 마이크)</td><td>발화 종료(VAD 추정) → 확정 자막 0.42초, 기획 4.3초, 그림 18.6초, <b>완성 23.4초</b></td></tr>
-<tr><td>형태 선택 (G, H)</td><td>“수식으로” → 수식형, 형태 지정 없음 → 모델이 수식형 선택, “비유해서” → 그림형, “비교해서” → 비교형, “표로” → 표, “그래프로” → 함수 그래프. 재요청 0회</td></tr>
+<tr><td>전체 흐름 (텍스트 입력)</td><td>요청 확정 후 텍스트 5.7초, 그림 14.3초, <b>완성 20.0초</b></td></tr>
+<tr><td>전체 흐름 (실제 마이크)</td><td>발화 종료(VAD 추정)부터 확정 자막까지 0.42초, 기획 4.3초, 그림 18.6초, <b>완성 23.4초</b></td></tr>
+<tr><td>형태 선택 (G, H)</td><td>“수식으로”는 수식형, 형태를 말하지 않으면 모델이 수식형을 고름, “비유해서”는 그림형, “비교해서”는 비교형, “표로”는 표, “그래프로”는 함수 그래프. 재요청 0회</td></tr>
 </tbody></table></div>
 <p><b>해석</b>: 그림이 전체 시간의 70~80%를 차지했습니다. 이 결과가 ① 텍스트를 먼저 보여 주는 구조와 ② 이미지 단계를 로컬 확산 모델로 바꾸는 실험(X1~X5)의 출발점입니다.</p>
 <p><b>한계</b>: 모두 1회 측정이라 네트워크, 서버 상태에 따른 변동을 모릅니다. 반복 측정 도구(<code>eval/latency_probe.py -n</code>)는 있지만 실행하지 않았습니다.</p>
@@ -682,7 +679,7 @@ def build():
 <tr><td>(참고) gpt-image-2 API</td><td>low, 1536×864</td><td class="num">14~19초 (n=1)</td></tr>
 </tbody></table></div>
 <ul class="list"><li>SD 1.5는 메모리 압박(스왑 약 10GB) 때문에 느렸고, attention slicing을 켜면 2.5배 빨라졌습니다. SD-Turbo는 slicing을 켜면 오히려 느려져 끕니다.</li>
-<li>CFG를 켜면 스텝마다 예측을 두 번 하므로 10스텝 기준 3.4초 → 5.4초(약 1.6배)였습니다.</li></ul>
+<li>CFG를 켜면 스텝마다 예측을 두 번 하므로 10스텝 기준 3.4초에서 5.4초로(약 1.6배) 늘었습니다.</li></ul>
 </section>
 
 <section class="card" id="x1">
@@ -732,7 +729,7 @@ def build():
 {figure("docs/images/diffusion_x3_turbo.jpg", "X3 SD-Turbo와 SD 1.5 비교 그림", "P01, P06, P07: SD-Turbo 1스텝, 4스텝, SD 1.5 DDIM 25스텝")}
 <ul class="list"><li><b>SD-Turbo는 약 16~20배 빠르면서 장면 일치도도 높았습니다.</b> SD-Turbo 1스텝과 SD 1.5의 구간은 거의 겹치지 않습니다. 눈으로 봐도 장면 요소를 더 많이 담습니다.</li>
 <li><b>주의</b>: SD-Turbo는 SD 2.1 기반이고 텍스트 인코더도 더 큽니다(OpenCLIP ViT-H). 그래서 이 차이를 증류 효과만으로 볼 수는 없습니다.</li>
-<li><b>약점</b>: 가짜 글자(P01 4스텝의 종이에 의미 없는 글자). CFG를 쓰지 않아 negative prompt가 들어갈 자리가 없습니다 → X5로 이어짐.</li>
+<li><b>약점</b>: 가짜 글자(P01 4스텝의 종이에 의미 없는 글자). CFG를 쓰지 않아 negative prompt가 들어갈 자리가 없습니다. 그래서 X5를 했습니다.</li>
 <li>다양성은 SD-Turbo가 낮습니다. 시드가 2개뿐이라 경향으로만 봅니다.</li>
 <li><b>결정</b>: 시스템 기본값을 SD-Turbo 2스텝, CFG 0으로 정했습니다.</li></ul>
 </section>
@@ -794,7 +791,7 @@ def build():
 </tbody></table></div>
 <div class="chartbox">{x4_chart()}</div>
 <p class="meta">막대에 마우스를 올리면 A, B 점수와 글 단계 차이가 보입니다. 초록은 맥락 쪽이 높은 시나리오, 주황은 낮은 시나리오.</p>
-{figure("docs/images/diffusion_x4_n42_examples.jpg", "X4 맥락 없음과 있음 비교 그림", "왼쪽 A(요청만), 오른쪽 B(요청 + 맥락). S09 현대 교실 → 조선 시대 시험장, L06 설경 → 잉크 비유, L24 로봇 → 온도계 비유, L26 회로 → 고양이 사진 분포")}
+{figure("docs/images/diffusion_x4_n42_examples.jpg", "X4 맥락 없음과 있음 비교 그림", "왼쪽 A(요청만), 오른쪽 B(요청 + 맥락). S09는 현대 교실에서 조선 시대 시험장으로, L06은 설경에서 잉크 비유로, L24는 로봇에서 온도계 비유로, L26은 회로에서 고양이 사진 분포로 바뀜")}
 <details><summary>시나리오별 원자료 표 보기</summary>{x4_table()}<p class="meta">출처: <code>eval/results/diffusion/x4_context_n42/summary.md</code></p></details>
 <h4>해석</h4>
 <ul class="list"><li><b>강의 맥락을 조건에 넣으면 그림이 강사가 의도한 장면에 더 가까워집니다(p=0.010).</b> 맥락이 없으면 42개 중 7개에서 가리키는 대상을 몰라 되물었습니다(엉뚱한 그림 대신 되물은 것이라 올바른 동작입니다).</li>
@@ -828,9 +825,9 @@ def build():
 <div class="chartbox">{stacked_latency()}</div>
 <div class="tbl"><table><tbody>
 <tr><td>서버 시작 시 모델 미리 로드</td><td class="num">4.5초 (서버 시작은 막지 않음)</td></tr>
-<tr><td>요청 확정 → 텍스트 기획 완료</td><td class="num">5.0초</td></tr>
+<tr><td>요청 확정부터 텍스트 기획 완료까지</td><td class="num">5.0초</td></tr>
 <tr><td>그림 생성</td><td class="num">1.2초</td></tr>
-<tr><td><b>요청 확정 → 그림까지 완성</b></td><td class="num"><b>6.2초</b></td></tr>
+<tr><td><b>요청 확정부터 그림 완성까지</b></td><td class="num"><b>6.2초</b></td></tr>
 </tbody></table></div>
 {figure("docs/images/local_sdturbo_e2e.jpg", "실제 서버에서 SD-Turbo로 만든 그림", "요청한 장면(시험지 더미 속에서 고민하는 학생)은 맞았지만, 종이에 의미 없는 글자(“IMCABRGR”)가 보입니다.", "narrow")}
 <p class="meta">두 경로 모두 1회 측정이고 측정 날짜가 다릅니다. 이제 남은 시간의 대부분은 기획 LLM(약 5초)입니다.</p>
@@ -846,33 +843,33 @@ def build():
 <li>완성 그림이 오면 미리보기 위로 서서히 덮습니다.</li></ol>
 {figure("docs/presentation/assets/denoise_strip.jpg", "디노이징 미리보기 4단계", "SD 1.5 DDIM 25스텝으로 과적합 비유 장면(P01, 시드 3)을 그릴 때: 1/25, 3/25, 6/25 스텝의 x̂₀ 미리보기와 완성 그림")}
 <ul class="list"><li><b>확인</b>: SD 1.5 25스텝 + mock 기획, 헤드리스 Chrome. 발표자 화면에 미리보기 23장(2/25~24/25), 청중 화면에 미리보기와 완성 그림, 화면 오류 0건.</li>
-<li><b>발견과 수정</b>: SD 1.5 기본 스케줄러(PNDM)는 x̂₀를 주지 않아 잡음만 보였습니다 → SD 1.5 기본을 DDIM으로 바꿨습니다. 미리보기가 완성 그림 위에 그려지던 쌓임 순서 문제도 고쳤습니다.</li>
+<li><b>발견과 수정</b>: SD 1.5 기본 스케줄러(PNDM)는 x̂₀를 주지 않아 잡음만 보였습니다. 그래서 SD 1.5 기본을 DDIM으로 바꿨습니다. 미리보기가 완성 그림 위에 그려지던 쌓임 순서 문제도 고쳤습니다.</li>
 <li>SD-Turbo(2스텝, 0.6초)는 너무 빨라 미리보기가 거의 보이지 않습니다. 과정을 보여 주는 시연은 <code>LOCAL_IMAGE_MODEL=sd15</code>(약 12초)로 합니다.</li></ul>
 </section>
 
 <h2 id="deck">6. 발표 PPT 해설</h2>
 <div class="stats">
-  <div class="stat"><b>25장 + 부록 3장</b><span>영어 발표, 16:9 와이드</span></div>
-  <div class="stat"><b>약 10분</b><span>대본 기준 10분, 시연 2분 포함</span></div>
+  <div class="stat"><b>22장 + 부록 3장</b><span>영어 발표, 16:9 와이드</span></div>
+  <div class="stat"><b>9~10분</b><span>분당 140단어면 9분 10초, 120단어면 10분 5초(시연 2분 포함)</span></div>
   <div class="stat"><b>영어와 한국어 대본</b><span>슬라이드 노트와 <code>script.md</code>에 같은 내용</span></div>
 </div>
-<p><b>구성</b>: 장마다 문장 하나와 그림(또는 숫자) 하나만 둡니다. 10분 발표라 장 수를 25장으로 늘리고, 한 장에 몰려 있던 내용을 나눴습니다. 문제(2~3장) → 해결 장면(4~5장) → 동작(6~8장) → 핵심 아이디어(9~10장) → 형태 고르기(11장) → 시연(12장) → 수업 개념(13장) → 실험 질문 세 개(14~23장) → 한계(24장) → 정리(25장) 순서입니다. 실험은 논문처럼 질문마다 <b>설정(모델, 데이터, 측정)을 먼저</b> 보이고 결과를 보입니다(15, 17, 20~21장이 설정). 신뢰구간과 검정 세부는 부록(26~28장)에 두었습니다.</p>
+<p><b>구성</b>: 장마다 문장 하나와 그림(또는 숫자) 하나만 둡니다. 본편은 22장입니다. 문제(2장), 해결 장면(3~4장), 동작과 기존 도구와의 차이(5~7장), 핵심 아이디어(8~9장), 형태 고르기(10장), 확산 과정(11장), 시연(12장), 실험 질문 세 개(13~20장), 한계(21장), 정리(22장) 순서입니다. 확산 과정을 시연 바로 앞에 두어, 시연에서 x̂₀ 미리보기를 보면 무엇인지 알 수 있게 했습니다. 실험은 논문처럼 질문마다 <b>설정(모델, 데이터, 측정)을 먼저</b> 보이고 결과를 보입니다(13, 15, 18~19장이 설정). 신뢰구간과 검정 세부는 부록(23~25장)에 두었습니다.</p>
 <p><b>디자인</b>: 흰 바탕에 큰 글씨, 강조색은 파랑 하나(#2D66AD)만 쓰고 빨강(#DD5C47)은 문제와 한계에만 씁니다. 템플릿처럼 보이는 장식은 뺐습니다. 대문자 머리표, 원 안의 아이콘, 가운뎃점 구분자, 줄표, 문장 속 화살표를 쓰지 않고, 실험 장에만 ‘Q1 setup’ 같은 작은 표시를 붙였습니다. 실험 설정은 논문의 설정 표처럼 항목과 내용을 줄로 적었습니다. 시연과 마지막 장만 파란 바탕입니다. 글꼴은 나눔스퀘어 네오이고, 발표할 컴퓨터에 먼저 설치해야 합니다(<code>docs/presentation/fonts/README.md</code>). PowerPoint에서 바로 고칠 수 있는 편집형 PPTX입니다.</p>
 <h3 id="deck-flow">6-1. 흐름과 평가 기준</h3>
 <div class="flow">
-  <div class="box"><b>문제와 장면</b>1~5장</div><span class="arrow">→</span>
-  <div class="box"><b>동작과 아이디어</b>6~11장</div><span class="arrow">→</span>
+  <div class="box"><b>문제와 장면</b>1~4장</div><span class="arrow">→</span>
+  <div class="box"><b>동작과 아이디어</b>5~10장</div><span class="arrow">→</span>
+  <div class="box"><b>확산 과정</b>11장</div><span class="arrow">→</span>
   <div class="box dark"><b>시연</b>12장</div><span class="arrow">→</span>
-  <div class="box"><b>수업 개념</b>13장</div><span class="arrow">→</span>
-  <div class="box"><b>실험 3개</b>14~23장</div><span class="arrow">→</span>
-  <div class="box"><b>한계와 정리</b>24~25장</div>
+  <div class="box"><b>실험 3개</b>13~20장</div><span class="arrow">→</span>
+  <div class="box"><b>한계와 정리</b>21~22장</div>
 </div>
 <div class="tbl"><table><thead><tr><th>평가 항목 (17강 9~10쪽)</th><th class="num">배점</th><th>PPT에서 다루는 곳</th></tr></thead><tbody>
-<tr><td>창의성과 독창성</td><td class="num">30</td><td>9~10장 강의 맥락 아이디어, 2~5장 유용성, 20~23장 검증, 부록 26장 ZeroPrep 비교</td></tr>
-<tr><td>기술 이해</td><td class="num">15~20</td><td>11장 17강과 설계 연결, 13장 확산, DDIM, x̂₀, 15~19장 증류, CFG</td></tr>
-<tr><td>구현</td><td class="num">15~20</td><td>4~8장 실제 결과, 동작, 발표자 화면, 12장 실시간 시연, 부록 27장 수치</td></tr>
-<tr><td>실험과 분석</td><td class="num">20~25</td><td>14~23장 실험 질문 3개(X3, X2, X4, 질문마다 설정 → 결과), 24장 한계, 부록 28장 측정 방법</td></tr>
-<tr><td>발표와 질의응답</td><td class="num">10~15</td><td>대본, 예상 질문 8개(아래 6-4)</td></tr>
+<tr><td>창의성과 독창성</td><td class="num">30</td><td>8~9장 강의 맥락 아이디어, 5장 기존 도구와 다른 점, 2~4장 유용성, 18~20장 검증, 부록 23장 ZeroPrep 비교</td></tr>
+<tr><td>기술 이해</td><td class="num">15~20</td><td>10장 17강과 설계 연결, 11장 확산, DDIM, x̂₀, 13~17장 증류, CFG, U-Net 계산 횟수</td></tr>
+<tr><td>구현</td><td class="num">15~20</td><td>3~7장 실제 결과, 동작, 발표자 화면, 12장 실시간 시연, 부록 24장 수치</td></tr>
+<tr><td>실험과 분석</td><td class="num">20~25</td><td>13~20장 실험 질문 3개(X3, X2, X4, 질문마다 설정을 먼저 보이고 결과), 17장 시스템 설정(X5), 21장 한계, 부록 25장 측정 방법</td></tr>
+<tr><td>발표와 질의응답</td><td class="num">10~15</td><td>대본, 예상 질문 13개(아래 6-4)</td></tr>
 </tbody></table></div>
 <p class="meta">같은 쪽 안에서 막대와 표의 배점이 달라 범위로 적었습니다(<code>docs/evaluation-criteria-analysis.md</code>).</p>
 
@@ -887,11 +884,11 @@ def build():
 <h4>시연 준비 점검</h4>
 <ul class="list">
 <li>서버: <code>cd backend && HF_HUB_DISABLE_XET=1 IMAGE_PROVIDER=local LOCAL_IMAGE_MODEL=sd15 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000</code></li>
-<li>프런트엔드: <code>cd frontend && npm run dev</code> → http://localhost:5173 (또는 빌드 후 8000번에서 바로)</li>
+<li>프런트엔드: <code>cd frontend && npm run dev</code> 후 http://localhost:5173 (또는 빌드 후 8000번에서 바로)</li>
 <li>세션을 미리 만들고, 청중 화면을 두 번째 창이나 프로젝터에 띄웁니다. 화면이 하나면 전체 화면 발표 모드(<kbd>M</kbd> 마이크, <kbd>→</kbd> 다음 장)를 씁니다.</li>
 <li>마이크 권한, 네트워크(기획 LLM과 STT는 인터넷 필요)를 확인합니다.</li>
 <li>같은 흐름을 녹화한 <b>백업 영상</b>을 준비합니다. 마이크가 안 되면 텍스트 입력의 “발화로 입력”에 같은 문장을 넣어 계속합니다.</li>
-<li>시연을 발표 끝에 하려면 PowerPoint에서 12번 장을 25번 장 앞으로 옮깁니다.</li>
+<li>시연을 발표 끝에 하려면 PowerPoint에서 12번 장을 22번 장 앞으로 옮깁니다. 이때 11번 장(확산 과정)도 같이 옮기세요.</li>
 </ul>
 
 <h3 id="deck-qa">6-4. 예상 질문과 답변</h3>
@@ -923,7 +920,7 @@ backend/.venv/bin/python eval/run_detection_eval.py
 backend/.venv/bin/python eval/diffusion/bench_speed.py --model sd-turbo --steps 1 2 4
 backend/.venv/bin/python eval/diffusion/bench_speed.py --model sd15 --steps 50 25 10
 
-# X1 / X2 / X3 / X5 생성 → 채점
+# X1 / X2 / X3 / X5 생성 후 채점
 backend/.venv/bin/python eval/diffusion/run_sweep.py --name x1_sampler --model sd15 --schedulers ddpm ddim --steps 50 25 10 --cfg 7.5
 backend/.venv/bin/python eval/diffusion/run_sweep.py --name x2_cfg --model sd15 --schedulers ddim --steps 25 --cfg 1 3 5 7.5 12
 backend/.venv/bin/python eval/diffusion/run_sweep.py --name x3_turbo --model sd-turbo --steps 1 2 4 --cfg 0
@@ -945,7 +942,7 @@ python3 docs/presentation/build_guide.py</code></pre>
 
 <h2 id="files">9. 파일 지도</h2>
 <div class="tbl"><table><thead><tr><th>위치</th><th>내용</th></tr></thead><tbody>
-<tr><td><code>docs/presentation/NextSlide_final.pptx</code></td><td>발표 PPT (영어 본문 25장 + 부록 3장, 노트에 영, 한 대본)</td></tr>
+<tr><td><code>docs/presentation/NextSlide_final.pptx</code></td><td>발표 PPT (영어 본문 22장 + 부록 3장, 노트에 영어와 한국어 대본)</td></tr>
 <tr><td><code>docs/presentation/script.md</code></td><td>발표 대본, 시연 대본, 예상 질문</td></tr>
 <tr><td><code>docs/presentation/build_deck.js</code>, <code>build_guide.py</code></td><td>PPT와 대본 생성 스크립트, 이 해설서 생성 스크립트</td></tr>
 <tr><td><code>docs/presentation/fonts/README.md</code></td><td>덱 글꼴(나눔스퀘어 네오) 설치 안내</td></tr>
