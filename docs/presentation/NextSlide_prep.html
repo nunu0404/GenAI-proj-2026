@@ -9,21 +9,21 @@
   --bg:#f7f7f5; --surface:#ffffff; --surface2:#f0f2f5; --line:#dde1e7;
   --ink:#1c2330; --ink2:#4a5566; --muted:#7a8494;
   --accent:#2357c6; --accent-soft:#e8effc; --ok:#1d7a4f; --ok-soft:#e5f4ec;
-  --warn:#9a5b00; --warn-soft:#fdf1dc; --code:#f3f4f7;
+  --warn:#9a5b00; --warn-soft:#fdf1dc; --code:#f3f4f7; --teal:#138a7e;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#14171c; --surface:#1c2027; --surface2:#232832; --line:#323946;
     --ink:#e8ebf0; --ink2:#b4bcc8; --muted:#8892a2;
     --accent:#7ea6ff; --accent-soft:#1f2a44; --ok:#6fd3a0; --ok-soft:#173326;
-    --warn:#f0b75c; --warn-soft:#3a2c14; --code:#252a34;
+    --warn:#f0b75c; --warn-soft:#3a2c14; --code:#252a34; --teal:#5fc9bc;
   }
 }
 :root[data-theme="dark"]{
   --bg:#14171c; --surface:#1c2027; --surface2:#232832; --line:#323946;
   --ink:#e8ebf0; --ink2:#b4bcc8; --muted:#8892a2;
   --accent:#7ea6ff; --accent-soft:#1f2a44; --ok:#6fd3a0; --ok-soft:#173326;
-  --warn:#f0b75c; --warn-soft:#3a2c14; --code:#252a34;
+  --warn:#f0b75c; --warn-soft:#3a2c14; --code:#252a34; --teal:#5fc9bc;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -32,20 +32,22 @@ body{margin:0;background:var(--bg);color:var(--ink);
   word-break:keep-all;overflow-wrap:break-word}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);
   backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:6px;align-items:center;overflow-x:auto}
-nav a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:8px;white-space:nowrap}
+nav .in{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;gap:4px;align-items:center;overflow-x:auto}
+nav a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;padding:6px 10px;border-radius:8px;white-space:nowrap}
 nav a:hover{background:var(--surface2);color:var(--ink)}
-nav .brand{color:var(--ink);font-weight:800;margin-right:6px;padding-left:0}
-main{max-width:880px;margin:0 auto;padding:24px 16px 80px}
+nav .brand{color:var(--ink);font-weight:800;margin-right:4px;padding-left:0}
+main{max-width:920px;margin:0 auto;padding:24px 16px 80px}
 h1{font-size:30px;line-height:1.3;margin:20px 0 6px}
 .sub{color:var(--ink2);margin:0 0 8px}
-h2{font-size:24px;margin:56px 0 14px;padding-top:8px;border-top:2px solid var(--ink)}
-h3{font-size:18px;margin:32px 0 10px}
+h2{font-size:24px;margin:60px 0 14px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font-size:18px;margin:34px 0 10px}
+h4{font-size:16px;margin:0 0 8px}
 p{margin:0 0 12px}
+ul.plain{margin:0 0 12px;padding-left:20px}
+ul.plain li{margin:4px 0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
 .note{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:14px 0;color:var(--ink)}
 .warn{background:var(--warn-soft);border-radius:10px;padding:12px 16px;margin:14px 0}
-.warn b{color:var(--warn)}
 code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--code);padding:1px 6px;border-radius:5px}
 .cmd{position:relative;background:var(--code);border:1px solid var(--line);border-radius:10px;margin:10px 0 14px}
 .cmd .lab{font-size:12px;font-weight:700;color:var(--muted);padding:8px 14px 0}
@@ -68,8 +70,9 @@ ol.steps>li>b:first-child{display:block;font-size:17px;margin-bottom:4px}
 .progress{font-size:14px;color:var(--ink2);margin:4px 0 0}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
 th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
 th{font-size:13px;color:var(--muted);font-weight:700;background:var(--surface2)}
-.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:12px 0}
 .tw table{margin:0}
 .demo{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
 .demo .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:12px 18px;background:var(--surface2);font-weight:700}
@@ -80,14 +83,46 @@ th{font-size:13px;color:var(--muted);font-weight:700;background:var(--surface2)}
 .row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:15px;margin:6px 0}
 .row>span:first-child{color:var(--muted);font-weight:700;font-size:13px;padding-top:2px}
 .en{font-family:Georgia,"Times New Roman",serif;font-size:16px}
-.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-.flow .card{margin:0}
-.flow .card b{display:block;font-size:17px;margin-bottom:4px}
-.flow .card.mid{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-.stat .card{margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.grid3 .card{margin:0}
+.grid3 .card b{display:block;font-size:17px;margin-bottom:4px}
+.grid3 .card.mid{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
 .big{font-size:28px;font-weight:800;line-height:1.2;color:var(--accent)}
 .small{font-size:14px;color:var(--ink2)}
+.concept{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:12px 0}
+.concept h4{font-size:17px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.concept h4 small{font-size:13px;font-weight:600;color:var(--muted)}
+.concept .here{margin:10px 0 0;padding:10px 14px;background:var(--surface2);border-radius:8px;font-size:15px}
+.concept .here b{color:var(--teal)}
+.diagram{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}
+.diagram svg{display:block;min-width:760px;width:100%;height:auto}
+.d-group{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 4}
+.d-glabel{font-size:13px;font-weight:800;fill:var(--muted)}
+.d-box{fill:var(--surface2);stroke:var(--line);stroke-width:1.2}
+.d-core{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6}
+.d-ext{fill:var(--surface);stroke:var(--ink2);stroke-width:1.2}
+.d-t{font-size:13.5px;font-weight:700;fill:var(--ink)}
+.d-s{font-size:11.5px;fill:var(--ink2)}
+.d-n{font-size:11px;font-weight:800;fill:var(--accent)}
+.d-line{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.d-line.ac{stroke:var(--accent)}
+.d-lab{font-size:11px;fill:var(--muted);font-weight:600}
+.bars{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.bar-row{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar-row .track{display:flex;height:24px;border-radius:6px;overflow:hidden;background:var(--surface2)}
+.bar-row .seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.bar-row .seg+.seg{border-left:2px solid var(--surface)}
+.seg.plan{background:#1f3b73}
+.seg.img{background:#138a7e}
+.bar-row .tot{font-weight:800;text-align:right}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin-top:4px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.dec{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+.dec h4{margin:0;padding:12px 18px;background:var(--surface2);font-size:16px}
+.dec h4 span{color:var(--accent);margin-right:8px}
+.dec dl{margin:0;padding:12px 18px 14px;display:grid;grid-template-columns:78px 1fr;gap:6px 12px;font-size:15px}
+.dec dt{color:var(--muted);font-weight:700;font-size:13px;padding-top:2px}
+.dec dd{margin:0}
 .qa-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
 .qa-tools input[type=search]{flex:1;min-width:200px;font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .qa-tools button{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
@@ -109,14 +144,17 @@ details.qa .a .ko{margin:0;color:var(--ink2);font-size:15px}
 footer{color:var(--muted);font-size:13px;margin-top:48px}
 @media (max-width:640px){
   h1{font-size:25px} h2{font-size:21px}
-  .flow,.stat{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
   .row{grid-template-columns:1fr;gap:0}
   .say{font-size:17px}
+  .bar-row{grid-template-columns:1fr 48px}
+  .bar-row>span:first-child{grid-column:1/-1}
+  .dec dl{grid-template-columns:1fr;gap:2px}
+  .dec dd{margin-bottom:8px}
 }
 @media print{
   nav,.cmd button,.qa-tools{display:none}
-  details.qa{break-inside:avoid}
-  details.qa .a{display:block}
+  details.qa,.dec,.concept{break-inside:avoid}
   body{background:#fff}
 }
 </style>
@@ -125,18 +163,21 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
 <nav><div class="in">
   <a class="brand" href="#top">NextSlide</a>
   <a href="#demo">데모 켜기</a>
-  <a href="#run">시연 순서</a>
+  <a href="#run">시연</a>
   <a href="#trouble">문제 해결</a>
-  <a href="#about">프로젝트 설명</a>
-  <a href="#sd">확산 모델</a>
+  <a href="#about">한눈에</a>
+  <a href="#concepts">기본 개념</a>
+  <a href="#arch">시스템 구조</a>
+  <a href="#why">왜 이렇게 했나</a>
+  <a href="#exp">실험 설계</a>
   <a href="#qa">예상 Q&amp;A</a>
 </div></nav>
 
 <main id="top">
 <h1>NextSlide 발표 준비</h1>
-<p class="sub">데모를 켜는 순서, 프로젝트를 쉽게 설명하는 방법, 예상 질문과 답을 한곳에 모았어요. 발표는 영어로 하고, 시스템에는 한국어로 말해요.</p>
+<p class="sub">데모 켜는 순서부터 기본 개념, 시스템 구조, 설계 이유, 실험 설계, 예상 질문까지 한곳에 모았어요. 발표는 영어로 하고, 시스템에는 한국어로 말해요.</p>
 
-<!-- ───────────── 1. 데모 켜기 ───────────── -->
+<!-- ═════════════ 1. 데모 켜기 ═════════════ -->
 <h2 id="demo">1. 데모 켜기</h2>
 
 <h3>발표 30분 전 체크리스트</h3>
@@ -162,7 +203,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px}
     <p>SD 1.5 모드로 켜요. 시연에서 그림이 그려지는 과정(x̂₀ 미리보기)이 약 11초 동안 보여요.</p>
     <div class="cmd"><div class="lab">터미널 1</div><button type="button">복사</button><pre>cd ~/GenAI-proj/backend
 HF_HUB_DISABLE_XET=1 IMAGE_PROVIDER=local LOCAL_IMAGE_MODEL=sd15 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000</pre></div>
-    <p>로그에 <code>로컬 이미지 모델 로드 완료</code>가 나오면 준비된 거예요. 음성 인식과 기획 LLM 설정은 <code>backend/.env</code>에 있는 값을 그대로 써요.</p>
+    <p>로그에 <code>로컬 이미지 모델 로드 완료</code>가 나오면 준비된 거예요. 음성 인식과 기획 LLM 설정은 <code>backend/.env</code>에 있는 값을 그대로 써요. 명령 앞에 붙인 값은 .env보다 우선해요.</p>
   </li>
   <li><b>설정 확인</b>
     <p>브라우저에서 아래 주소를 열어요. 키는 보이지 않으니 화면에 띄워도 괜찮아요.</p>
@@ -181,7 +222,7 @@ HF_HUB_DISABLE_XET=1 IMAGE_PROVIDER=local LOCAL_IMAGE_MODEL=sd15 .venv/bin/pytho
 npm run dev</pre></div>
   </li>
   <li><b>브라우저에서 세션 열기</b>
-    <p><code>http://localhost:5173</code>에 들어가서 강의 제목(예: 머신러닝 기초)과 청중 수준(예: 학부생)을 넣고 <b>세션 시작</b>을 눌러요.</p>
+    <p><code>http://localhost:5173</code>에 들어가서 강의 제목(예: 머신러닝 기초)과 청중 수준(예: 학부생)을 넣고 <b>세션 시작</b>을 눌러요. 이 두 값도 기획 LLM에 맥락으로 들어가요.</p>
   </li>
   <li><b>청중 화면 띄우기</b>
     <p>발표자 화면 위쪽의 <b>청중 화면 열기</b>를 누르면 새 창이 떠요. 이 창을 프로젝터 화면으로 끌어다 놓아요. 발표자 화면은 노트북에 둬요.</p>
@@ -193,7 +234,7 @@ npm run dev</pre></div>
 
 <div class="note">끝나면 각 터미널에서 <code>Ctrl+C</code>로 꺼요. 평소 모드(SD-Turbo, 그림 1초 안쪽)로 켜려면 명령의 <code>sd15</code>를 <code>sd-turbo</code>로 바꾸면 돼요.</div>
 
-<!-- ───────────── 2. 시연 순서 ───────────── -->
+<!-- ═════════════ 2. 시연 순서 ═════════════ -->
 <h2 id="run">2. 시연 순서 (약 2분)</h2>
 <p>10번 슬라이드에서 브라우저로 넘어가요. 큰 글씨는 시스템에 한국어로 말할 문장이고, 그 아래는 청중에게 영어로 할 설명이에요.</p>
 
@@ -203,7 +244,7 @@ npm run dev</pre></div>
     <p class="say">과적합은 모델이 학습 데이터에 지나치게 맞춰져서 새로운 데이터에는 잘 대응하지 못하는 현상입니다.</p>
     <p class="mean">Overfitting is when a model fits the training data too closely and fails on new data.</p>
     <div class="row"><span>영어로 설명</span><span class="en">(Point at the live caption.) “I just explained overfitting in Korean. That's an explanation, not a request, so nothing happens.”</span></div>
-    <div class="row"><span>기대 결과</span><span>자막만 뜨고 새 슬라이드는 생기지 않아요.</span></div>
+    <div class="row"><span>기대 결과</span><span>자막만 뜨고 새 슬라이드는 생기지 않아요. 요청 표현(“다음 슬라이드” 같은 말)이 없어서 감지기가 그냥 지나가요.</span></div>
   </div>
 </div>
 
@@ -213,7 +254,7 @@ npm run dev</pre></div>
     <p class="say">다음 슬라이드에서는 과적합을 시험 문제를 외운 학생에 비유해서 설명하겠습니다.</p>
     <p class="mean">In the next slide, I'll explain overfitting with a student who memorized the exam questions.</p>
     <div class="row"><span>영어로 설명</span><span class="en">“This time, I asked for a slide. I said, in the next slide, I'll explain overfitting with a student who memorized the exam questions. It's detected as a request, and the title and the points show up first in my preview. The audience screen hasn't changed yet.”</span></div>
-    <div class="row"><span>기대 결과</span><span>발표자 화면 미리보기에 제목과 본문이 먼저 뜨고, 그림 자리는 비어 있어요. 청중 화면은 그대로예요.</span></div>
+    <div class="row"><span>기대 결과</span><span>“다음 슬라이드”와 “설명하겠습니다”가 함께 있어서 바로 요청으로 잡혀요. 발표자 화면 미리보기에 제목과 본문이 먼저 뜨고, 그림 자리는 비어 있어요. 청중 화면은 그대로예요.</span></div>
   </div>
 </div>
 
@@ -223,7 +264,7 @@ npm run dev</pre></div>
     <p class="say">(시스템에는 말하지 않아요. 그림이 그려지는 동안 영어로 설명해요.)</p>
     <div class="row"><span>영어로 설명</span><span class="en">“For the demo, I'm using Stable Diffusion 1.5 so that you can see the steps, because SD-Turbo is too fast to see. This blurry picture is x-hat-zero, the model's guess at each step. Okay, it's ready, and when I move to it, the audience sees it too.”</span></div>
     <div class="row"><span>할 일</span><span>그림이 완성되면 오른쪽 방향키를 눌러요. <code>PageDown</code>, <code>Space</code>, <b>다음</b> 버튼도 돼요.</span></div>
-    <div class="row"><span>기대 결과</span><span>흐린 그림이 점점 선명해지고, 넘기면 청중 화면에 새 슬라이드가 나와요.</span></div>
+    <div class="row"><span>기대 결과</span><span>흐린 그림이 25단계에 걸쳐 점점 선명해지고, 넘기면 청중 화면에 새 슬라이드가 나와요.</span></div>
   </div>
 </div>
 
@@ -233,13 +274,13 @@ npm run dev</pre></div>
     <p class="say">다음 슬라이드는 만들지 마세요.</p>
     <p class="mean">Don't make a next slide.</p>
     <div class="row"><span>영어로 설명</span><span class="en">“This time, I said, don't make a next slide. That's a negation, so nothing is made.”</span></div>
-    <div class="row"><span>기대 결과</span><span>아무것도 만들어지지 않아요. 그다음 PowerPoint로 돌아가 11번 슬라이드부터 이어 가요.</span></div>
+    <div class="row"><span>기대 결과</span><span>“만들지 마”가 부정 규칙에 걸려서 아무것도 만들어지지 않아요. 그다음 PowerPoint로 돌아가 11번 슬라이드부터 이어 가요.</span></div>
   </div>
 </div>
 
 <div class="note">시스템은 한국어만 알아들어요. 음성 인식 언어가 한국어로 정해져 있고, 요청을 찾는 규칙도 한국어 표현이에요. 영어 용어를 한국어 문장 안에 섞는 건 괜찮아요.</div>
 
-<!-- ───────────── 3. 문제 해결 ───────────── -->
+<!-- ═════════════ 3. 문제 해결 ═════════════ -->
 <h2 id="trouble">3. 시연 중 문제가 생기면</h2>
 <div class="tw"><table>
   <tr><th style="width:34%">증상</th><th>대처</th></tr>
@@ -250,8 +291,8 @@ npm run dev</pre></div>
   <tr><td>아예 안 돼요</td><td>시간을 끌지 말고 PowerPoint로 돌아가요. 9번 슬라이드에 시연과 같은 장면의 x̂₀ 미리보기 그림이 있고, 3, 7, 8번에 시스템이 실제로 만든 결과가 있어서 그걸 가리키며 설명하면 돼요.</td></tr>
 </table></div>
 
-<!-- ───────────── 4. 프로젝트 설명 ───────────── -->
-<h2 id="about">4. 우리 프로젝트를 쉽게 설명하면</h2>
+<!-- ═════════════ 4. 한눈에 ═════════════ -->
+<h2 id="about">4. 프로젝트 한눈에</h2>
 
 <div class="card">
 <p style="font-size:18px;font-weight:700;margin-bottom:6px">강의하다가 “다음 슬라이드에서는 ○○를 설명하겠습니다”라고 말하면, 몇 초 뒤 그 슬라이드가 준비돼 있는 시스템이에요.</p>
@@ -259,75 +300,399 @@ npm run dev</pre></div>
 </div>
 
 <h3>왜 만들었나</h3>
-<p>강의하다 보면 준비하지 않은 비유나 예시가 떠올라요. 그걸 보여 줄 슬라이드가 없고, 지금 만들려면 강의를 멈춰야 해요. 기존 슬라이드 생성 도구는 수업 전에 프롬프트를 직접 써야 하고, 실시간 도구는 말할 때마다 화면을 바꿔서 강의를 방해해요.</p>
+<p>강의하다 보면 준비하지 않은 비유나 예시가 떠올라요. 그걸 보여 줄 슬라이드가 없고, 지금 만들려면 강의를 멈춰야 해요. 기존 슬라이드 생성 도구는 수업 전에 프롬프트를 직접 써야 하고, ZeroPrep 같은 실시간 도구는 모든 말을 해석해서 화면을 바로 바꿔요. 틀린 장도 그대로 청중에게 보여요.</p>
 
-<h3>어떻게 동작하나</h3>
-<div class="flow">
+<h3>세 단계로 보면</h3>
+<div class="grid3">
   <div class="card"><b>1. 듣기</b><span class="small">마이크 소리를 실시간 음성 인식(Gemini)으로 받아 적어요. 발표자 화면에 자막이 떠요.</span></div>
   <div class="card mid"><b>2. 판단</b><span class="small">방금 한 말이 슬라이드 요청인지 규칙으로 판단해요. LLM을 쓰지 않아서 빠르고 공짜예요. 그냥 설명, 하지 말라는 말, 인용한 말은 무시해요.</span></div>
   <div class="card"><b>3. 만들기</b><span class="small">LLM이 직전에 한 말까지 읽고 제목, 본문, 그림 설명을 써요. 그림 설명은 확산 모델(SD-Turbo나 SD 1.5)이나 이미지 API가 그림으로 그려요.</span></div>
 </div>
 <p>새 슬라이드는 발표자 화면에 먼저 떠요. 발표자가 확인하고 넘겨야 청중 화면에 나와요. 그 전에 제목과 본문을 고치거나 그림을 다시 만들거나 취소할 수 있어요.</p>
 
-<h3>우리가 직접 한 것</h3>
-<div class="card">
-<p>모델을 새로 학습하거나 파인튜닝하지는 않았어요. 공개 모델과 API를 그대로 쓰고, 아래를 직접 만들었어요.</p>
-<ul style="margin:0;padding-left:20px">
-  <li><b>조건 설계</b>: 직전 90초에 한 말과 현재 슬라이드를 자동으로 모아서 LLM에 넣어요. 이 효과를 실험 X4에서 쟀어요.</li>
-  <li><b>요청 감지 규칙</b>: 한국어 강의 표현을 정규식으로 정리했어요. 평가 문장 60개 중 56개를 맞혔고, 놓친 요청은 없었어요.</li>
-  <li><b>로컬 확산 모델 연결과 x̂₀ 미리보기</b>: 그림이 그려지는 중간 단계를 가로채서 발표자 화면에 보여 줘요.</li>
-  <li><b>실험</b>: 설정을 하나씩 바꿔 가며 세 가지 질문에 답했어요.</li>
-</ul>
-</div>
-
-<h3>실험으로 답한 세 질문</h3>
-<div class="tw"><table>
-  <tr><th style="width:26%">질문</th><th style="width:38%">결과</th><th>그래서</th></tr>
-  <tr><td><b>Q1.</b> 강의 중에 쓸 만큼 빠른가? (X3)</td><td>그림 한 장에 SD 1.5는 11.1초, SD-Turbo는 0.66초. 장 전체로는 이미지 API 16초, 로컬 SD-Turbo 3.6초(중앙값). CLIP 점수도 SD-Turbo가 26.0 대 28.2로 더 높았어요.</td><td>평소 로컬 모드는 SD-Turbo를 써요. 4초 안에 준비돼요.</td></tr>
-  <tr><td><b>Q2.</b> 가이던스는 무엇을 바꾸나? (X2)</td><td>가이던스를 1에서 3으로 올리면 CLIP 점수가 23에서 약 26으로 오르고 그 뒤로는 거의 그대로예요. 다양성은 계속 떨어져서, 12에서는 모든 장면에서 1보다 낮았어요.</td><td>17강 내용과 같아요. SD 1.5 모드는 7.5를 써요.</td></tr>
-  <tr><td><b>Q3.</b> 강의 맥락이 도움이 되나? (X4)</td><td>강의 시나리오 42개에서, 직전 발화를 같이 넣은 B가 요청만 넣은 A보다 CLIP 점수가 평균 2.1 높았어요(p=0.005). LLM이 되묻는 경우도 7번에서 0번이 됐어요.</td><td>같은 요청이라도 맥락이 있으면 그림이 뜻한 장면에 더 가까워져요.</td></tr>
-</table></div>
-
-<div class="stat">
-  <div class="card"><div class="big">3.6초</div><div class="small">로컬 SD-Turbo로 그림이 있는 슬라이드 완성까지 (중앙값)</div></div>
+<div class="grid3">
+  <div class="card"><div class="big">3.6초</div><div class="small">로컬 SD-Turbo로 그림이 있는 슬라이드 완성까지 (중앙값, 8회)</div></div>
   <div class="card"><div class="big">56/60</div><div class="small">요청 감지 정확도 (놓친 요청 0, 잘못 만든 장 1)</div></div>
   <div class="card"><div class="big">+2.1</div><div class="small">강의 맥락을 넣었을 때 CLIP 점수 향상 (p=0.005)</div></div>
 </div>
 
-<h3>아직 약한 부분</h3>
-<p>SD-Turbo 그림 일부(약 9/34)에 읽을 수 없는 가짜 글자가 생겨요. CLIP 점수만으로는 품질을 다 믿기 어려워서, 다음 단계는 블라인드 사람 평가예요. 실험의 맥락은 깔끔한 세 문장이었기 때문에, 실제 녹음 강의로도 시험해 봐야 해요.</p>
+<h3>우리가 직접 한 것</h3>
+<div class="card">
+<p>모델을 새로 학습하거나 파인튜닝하지는 않았어요. 공개 모델과 API를 그대로 쓰고, 그 주변을 직접 만들었어요.</p>
+<ul class="plain" style="margin:0">
+  <li><b>조건 설계</b>: 직전 90초에 한 말과 현재 슬라이드를 자동으로 모아서 LLM에 넣어요. 이 효과를 실험 X4에서 쟀어요.</li>
+  <li><b>요청 감지 규칙</b>: 한국어 강의 표현을 정규식으로 정리했어요.</li>
+  <li><b>로컬 확산 모델 연결과 x̂₀ 미리보기</b>: 그림이 그려지는 중간 단계를 가로채서 발표자 화면에 보여 줘요.</li>
+  <li><b>실시간 시스템 전체</b>: 음성 구간 나누기, 작업 대기열, 발표자와 청중 화면 분리, 취소와 재시도.</li>
+  <li><b>실험</b>: 설정을 하나씩 바꿔 가며 세 가지 질문에 답했어요.</li>
+</ul>
+</div>
 
-<!-- ───────────── 5. 확산 모델 ───────────── -->
-<h2 id="sd">5. 확산 모델 짧게 정리</h2>
-<p>질문에서 원리를 물어볼 수 있어서 핵심만 모았어요.</p>
+<!-- ═════════════ 5. 기본 개념 ═════════════ -->
+<h2 id="concepts">5. 기본 개념</h2>
+<p>발표와 질문에서 나올 개념을 순서대로 정리했어요. 각 개념 아래 회색 상자는 우리 시스템에서 어떻게 쓰는지예요.</p>
 
-<h3>Stable Diffusion은 어떻게 그림을 만드나</h3>
+<h3>말을 듣고 판단하는 쪽</h3>
+
+<div class="concept">
+  <h4>실시간 음성 인식 (STT) <small>Speech-to-Text</small></h4>
+  <p>소리를 글자로 바꾸는 모델이에요. 실시간 방식은 말하는 동안 계속 “지금까지는 이렇게 들린다”는 <b>임시 결과</b>를 내고, 한 구간이 끝나면 <b>확정 결과</b>를 내요. 임시 결과는 뒤로 갈수록 바뀌기 때문에 판단에는 쓰지 않아요.</p>
+  <div class="here"><b>우리 시스템</b>: Google Gemini 실시간 전사를 써요. 언어는 한국어(ko-KR), 오디오는 16kHz예요. 자막에서 회색이 임시, 진한 글자가 확정이에요. 요청 감지는 확정 결과만 봐요.</div>
+</div>
+
+<div class="concept">
+  <h4>음성 구간 나누기 (VAD) <small>Voice Activity Detection</small></h4>
+  <p>어디서부터 어디까지가 한 번의 말인지 정하는 일이에요. 소리 크기를 보고 말하는 중인지 조용한지를 판단해요.</p>
+  <div class="here"><b>우리 시스템</b>: 서버가 20ms마다 소리 크기(RMS)를 재요. 0.25초 이상 말해야 발화로 보고, 0.7초 조용하면 구간을 닫아요. 기침 같은 짧은 잡음은 음성 인식에 보내지 않아요. 한 구간은 최대 12초예요.</div>
+</div>
+
+<div class="concept">
+  <h4>규칙 기반 감지와 정규식 <small>Regular expression</small></h4>
+  <p>정규식은 글자 패턴을 찾는 방법이에요. 예를 들어 “다음 (슬라이드|장|페이지)”는 세 표현 중 하나를 찾아요. LLM처럼 뜻을 이해하지는 않지만, 빠르고 공짜이고 같은 입력에 항상 같은 답을 내요.</p>
+  <div class="here"><b>우리 시스템</b>: 두 조각이 함께 있어야 요청이에요. “다음 슬라이드” 같은 <b>트리거</b>와 “설명하겠습니다” 같은 <b>완료 표현</b>이에요. 완료 표현이 나오면 바로 판단하고, 없으면 2.5초 조용해진 뒤 판단해요. 부정(“만들지 마세요”), 인용(“예를 들어 ‘다음 슬라이드…’라고 하면”), 장 넘김(“다음 장을 보시면”)은 무시해요. 주제가 “이거”처럼 지시어뿐이거나 문장이 조사로 끊기면 <b>입력 보완</b>을 요청해요.</div>
+</div>
+
+<h3>슬라이드를 만드는 쪽</h3>
+
+<div class="concept">
+  <h4>조건부 생성과 맥락 <small>Conditional generation</small></h4>
+  <p>생성 모델은 무엇을 입력(조건)으로 받느냐에 따라 결과가 달라져요. 같은 모델이라도 조건을 잘 설계하면 원하는 결과에 가까워져요. 수업에서 배운 조건부 생성과 같은 개념이에요.</p>
+  <div class="here"><b>우리 시스템</b>: 조건은 요청 문장, 요청 직전 90초의 확정 발화(최대 1500자), 현재 슬라이드의 제목과 본문, 최근에 만든 3장, 강의 제목과 청중 수준이에요. 그래서 “그 비유”, “방금 예시” 같은 말을 풀 수 있어요. 이 조건 설계의 효과를 실험 X4에서 쟀어요.</div>
+</div>
+
+<div class="concept">
+  <h4>LLM 구조화 출력 <small>Structured output, JSON schema</small></h4>
+  <p>LLM에게 자유로운 글 대신 정해진 모양(JSON 스키마)으로만 답하게 하는 방법이에요. 서버가 그 결과를 바로 검사하고 화면에 그릴 수 있어요.</p>
+  <div class="here"><b>우리 시스템</b>: 기획 LLM은 제목, 핵심 문장, 슬라이드 형태, 그림 설명(영어), 수식, 발표자 노트, 되물을지 여부를 채워요. 서버(Pydantic)가 제목 40자 이하, 핵심 문장 2~3개에 각 70자 이하 같은 규칙을 검사하고, 어기면 오류 내용을 붙여 한 번 다시 요청해요.</div>
+</div>
+
+<div class="concept">
+  <h4>확산 모델 <small>Diffusion model, Stable Diffusion</small></h4>
+  <p><b>학습</b>: 진짜 이미지에 노이즈를 조금씩 더해 망가뜨리고(forward), 모델은 섞인 노이즈를 맞히도록 배워요. <b>생성</b>: 완전한 노이즈에서 시작해서 예측한 노이즈를 조금씩 걷어내요(reverse). 몇 단계에 어떤 규칙으로 걷어낼지는 <b>스케줄러</b>(DDPM, DDIM 등)가 정해요.</p>
+  <ul class="plain">
+    <li><b>잠재 공간(latent)</b>: VAE가 512×512 그림을 64×64×4로 압축해요. 노이즈 제거는 이 작은 공간에서 해서 빨라요. 마지막에 VAE 디코더가 그림으로 펼쳐요.</li>
+    <li><b>U-Net</b>: 각 단계에서 노이즈를 예측하는 신경망이에요. 텍스트는 cross-attention으로 들어가요.</li>
+    <li><b>텍스트 인코더</b>: 프롬프트를 벡터로 바꿔요. SD 1.5는 CLIP ViT-L/14를 쓰고 77토큰까지만 읽어요.</li>
+    <li><b>seed</b>: 시작 노이즈를 정하는 숫자예요. 같으면 같은 그림이 나와요.</li>
+  </ul>
+  <div class="here"><b>우리 시스템</b>: 로컬 모드는 Hugging Face diffusers로 SD-Turbo(2단계)나 SD 1.5(DDIM 25단계)를 돌려요. 기본 설정은 이미지 API(gpt-image-2)이고 환경변수 하나로 바꿔요.</div>
+</div>
+
+<div class="concept">
+  <h4>x̂₀ (x-hat-zero) <small>예측한 깨끗한 그림</small></h4>
+  <p>각 단계에서 “지금 노이즈를 한 번에 다 걷어내면 이런 그림일 것”이라는 모델의 추측이에요. 17강의 식으로 계산해요.</p>
+  <p style="text-align:center;font-size:17px;margin:8px 0 12px"><code>x̂₀ = (x_t − √(1−ᾱ_t) ε̂) / √ᾱ_t</code></p>
+  <p>x_t는 지금 노이즈 섞인 상태, ε̂은 모델이 예측한 노이즈, ᾱ_t는 그 단계까지 남은 원본 신호의 비율이에요. 초반에는 흐리고, 단계가 갈수록 최종 그림에 가까워져요.</p>
+  <div class="here"><b>우리 시스템</b>: DDIM 스케줄러가 매 단계 x̂₀를 이미 계산해서 돌려줘요. 이 값을 VAE로 펼치지 않고 고정 행렬로 4채널을 RGB로 근사해서, 작은 JPEG로 WebSocket에 실어 보내요. 기본 스케줄러(PNDM)는 x̂₀를 돌려주지 않아서 DDIM으로 바꿨어요.</div>
+</div>
+
+<div class="concept">
+  <h4>가이던스 (CFG) <small>Classifier-Free Guidance</small></h4>
+  <p>각 단계에서 노이즈를 텍스트를 주고 한 번, 텍스트 없이 한 번 예측해요. 두 예측의 차이가 “텍스트 쪽으로 가는 방향”이고, 가이던스 값만큼 그 방향으로 더 세게 밀어요. 값이 크면 텍스트를 잘 따르지만 그림이 비슷비슷해져요(다양성 감소). 예측을 두 번 하니 시간도 두 배예요. negative prompt는 “텍스트 없이” 예측하는 자리에 “피하고 싶은 문장”을 넣는 방식이라 CFG가 있어야 작동해요.</p>
+  <div class="here"><b>우리 시스템</b>: SD 1.5 모드는 7.5를 써요. 실험 X2에서 가이던스 3 이후로는 CLIP 점수가 거의 안 오르고 다양성만 줄었어요.</div>
+</div>
+
+<div class="concept">
+  <h4>증류와 SD-Turbo <small>Adversarial Diffusion Distillation</small></h4>
+  <p>큰 모델(선생)이 여러 단계로 만든 결과를 작은 단계 수로 바로 내도록 다른 모델(학생)을 학습시키는 방법이에요. SD-Turbo는 가이던스를 켠 선생의 결과를 1~4단계 만에 내도록 배워서, 텍스트를 따르는 효과가 이미 들어 있어요. 그래서 가이던스를 0으로 둬요.</p>
+  <div class="tw"><table>
+    <tr><th></th><th>SD 1.5 (25단계, 가이던스 7.5)</th><th>SD-Turbo (2단계, 가이던스 0)</th></tr>
+    <tr><td>그림 한 장 시간</td><td>11.1초</td><td>0.66초</td></tr>
+    <tr><td>U-Net 계산 횟수</td><td>50번 (25단계 × 2)</td><td>2번</td></tr>
+    <tr><td>CLIP 점수</td><td>26.0</td><td>28.2 (12개 장면 중 11개에서 높음)</td></tr>
+    <tr><td>다양성</td><td>0.17</td><td>0.12 (12개 장면 중 11개에서 낮음)</td></tr>
+  </table></div>
+  <div class="here"><b>장단점</b>: 빠르고 텍스트를 잘 따르지만, seed를 바꿔도 그림이 비슷하고, 가이던스나 negative prompt로 조절할 수 없고, 512×512 전용이라 복잡한 장면의 디테일이 약해요.</div>
+</div>
+
+<h3>실험을 재는 쪽</h3>
+
+<div class="concept">
+  <h4>CLIP과 CLIP 점수</h4>
+  <p>CLIP은 그림과 글을 같은 벡터 공간에 놓는 모델이에요. 맞는 그림과 글은 가까이, 안 맞는 쌍은 멀리 놓이도록 학습했어요. CLIP 점수는 그림 벡터와 글 벡터의 코사인 유사도에 100을 곱한 값이에요. 우리 실험에서는 23~28 정도였어요. 절대값보다 같은 조건끼리 비교할 때 의미가 있어요.</p>
+  <div class="here"><b>우리 시스템</b>: 채점은 CLIP ViT-B/32로 해요. 생성기 안의 텍스트 인코더(SD 1.5는 CLIP ViT-L/14, SD-Turbo는 OpenCLIP ViT-H)와 일부러 다른 모델을 써서, 생성기가 자기 인코더 기준으로만 맞춘 효과를 줄였어요. 그래도 CLIP 계열의 편향은 남아요.</div>
+</div>
+
+<div class="concept">
+  <h4>다양성</h4>
+  <p>같은 장면, 같은 설정에서 seed만 바꿔 그린 그림들이 얼마나 다른지예요. 그림끼리 CLIP 이미지 벡터의 (1 − 코사인)을 평균 내요. 0이면 모두 같은 그림이에요.</p>
+</div>
+
+<div class="concept">
+  <h4>짝지은 비교, p값, 신뢰구간</h4>
+  <p><b>짝지은 비교</b>: 장면마다 난이도가 달라서, 같은 장면끼리 짝을 지어 두 조건의 차이를 봐요. 장면 난이도 차이가 빠져서 적은 수로도 비교가 돼요.</p>
+  <p><b>p값</b>: 차이의 부호를 무작위로 뒤집는 일을 2만 번 해서(sign-flip 순열 검정), 진짜 차이가 없을 때 이만큼 큰 평균이 나올 확률을 구해요. p=0.005는 우연으로 보기 어렵다는 뜻이에요.</p>
+  <p><b>95% 신뢰구간</b>: 장면을 무작위로 다시 뽑는 일을 2000번 해서(부트스트랩) 차이가 어느 범위에 있을지 구해요. 0을 포함하지 않으면 방향은 확실하다고 봐요.</p>
+</div>
+
+<div class="concept">
+  <h4>WebSocket</h4>
+  <p>브라우저와 서버가 한 번 연결해 두고 양쪽에서 언제든 보낼 수 있는 통로예요. 일반 요청(REST)은 브라우저가 물어야 서버가 답하지만, WebSocket은 서버가 먼저 보낼 수 있어요.</p>
+  <div class="here"><b>우리 시스템</b>: 브라우저는 마이크 오디오를 100ms 조각으로 올리고, 서버는 자막, 감지 결과, 작업 상태, x̂₀ 미리보기, 완성된 장을 내려보내요. 넘기기나 고치기 같은 조작은 REST로 보내요.</div>
+</div>
+
+<!-- ═════════════ 6. 시스템 구조 ═════════════ -->
+<h2 id="arch">6. 시스템 구조</h2>
+<p>브라우저 두 창(발표자, 청중)과 서버 하나, 외부 모델로 이뤄져 있어요. 파란 상자가 우리가 핵심으로 설계한 부분이에요.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 880 640" role="img" aria-label="NextSlide 시스템 구조도: 브라우저, 서버 처리 단계, 외부 모델">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--ink2)"/>
+    </marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+
+  <!-- 그룹 -->
+  <rect class="d-group" x="10" y="20" width="228" height="560" rx="12"/>
+  <text class="d-glabel" x="24" y="40">브라우저 (React)</text>
+  <rect class="d-group" x="288" y="20" width="336" height="610" rx="12"/>
+  <text class="d-glabel" x="302" y="40">서버 (FastAPI, Python, 한 프로세스)</text>
+  <rect class="d-group" x="672" y="20" width="198" height="560" rx="12"/>
+  <text class="d-glabel" x="686" y="40">외부 API와 모델</text>
+
+  <!-- 발표자 화면 -->
+  <rect class="d-box" x="24" y="56" width="200" height="318" rx="10"/>
+  <text class="d-t" x="38" y="80">발표자 화면</text>
+  <text class="d-s" x="38" y="104">마이크 소리를 16kHz로 변환</text>
+  <text class="d-s" x="38" y="126">자막 (회색 임시, 진한 확정)</text>
+  <text class="d-s" x="38" y="148">감지 로그, 작업 상태</text>
+  <text class="d-s" x="38" y="170">다음 장 미리보기</text>
+  <text class="d-s" x="50" y="188">글 먼저, 그림 나중</text>
+  <text class="d-s" x="50" y="206">x̂₀ 단계별 그림</text>
+  <text class="d-s" x="38" y="228">고치기, 다시 그리기, 취소</text>
+  <text class="d-s" x="38" y="250">텍스트 입력 (마이크 대안)</text>
+  <text class="d-s" x="38" y="272">넘기기 (방향키, Space)</text>
+  <text class="d-s" x="38" y="300" style="font-weight:700">조작은 REST로 보냄</text>
+
+  <!-- 청중 화면 -->
+  <rect class="d-box" x="24" y="470" width="200" height="90" rx="10"/>
+  <text class="d-t" x="38" y="496">청중 화면 (별도 창)</text>
+  <text class="d-s" x="38" y="520">발표자가 넘긴 장만 보임</text>
+  <text class="d-s" x="38" y="540">준비 완료된 장만 받음</text>
+
+  <!-- 서버 파이프라인 -->
+  <g>
+    <rect class="d-box" x="304" y="56" width="304" height="46" rx="9"/>
+    <text class="d-n" x="316" y="75">1</text><text class="d-t" x="332" y="75">음성 구간 나누기 (서버 VAD)</text>
+    <text class="d-s" x="332" y="93">20ms 소리 크기, 0.7초 조용하면 구간 끝</text>
+
+    <rect class="d-box" x="304" y="116" width="304" height="46" rx="9"/>
+    <text class="d-n" x="316" y="135">2</text><text class="d-t" x="332" y="135">음성 인식 중계</text>
+    <text class="d-s" x="332" y="153">임시 결과는 자막만, 확정 결과는 저장과 감지</text>
+
+    <rect class="d-core" x="304" y="176" width="304" height="46" rx="9"/>
+    <text class="d-n" x="316" y="195">3</text><text class="d-t" x="332" y="195">요청 감지 (정규식 규칙)</text>
+    <text class="d-s" x="332" y="213">트리거 + 완료 표현, 부정, 인용, 장 넘김 제외</text>
+
+    <rect class="d-core" x="304" y="236" width="304" height="46" rx="9"/>
+    <text class="d-n" x="316" y="255">4</text><text class="d-t" x="332" y="255">맥락 고정 (요청 순간의 스냅샷)</text>
+    <text class="d-s" x="332" y="273">직전 90초, 현재 장, 최근 3장, 강의 제목</text>
+
+    <rect class="d-box" x="304" y="296" width="304" height="46" rx="9"/>
+    <text class="d-n" x="316" y="315">5</text><text class="d-t" x="332" y="315">작업 대기열</text>
+    <text class="d-s" x="332" y="333">세션마다 작업자 1개, 대기 최대 3개</text>
+
+    <rect class="d-core" x="304" y="356" width="304" height="46" rx="9"/>
+    <text class="d-n" x="316" y="375">6</text><text class="d-t" x="332" y="375">기획 (LLM, JSON 스키마 검증)</text>
+    <text class="d-s" x="332" y="393">제목, 핵심 문장, 형태 6종, 영어 그림 설명</text>
+
+    <rect class="d-core" x="304" y="416" width="304" height="46" rx="9"/>
+    <text class="d-n" x="316" y="435">7</text><text class="d-t" x="332" y="435">그림 생성 (그림형일 때만)</text>
+    <text class="d-s" x="332" y="453">화풍과 글자 금지 붙이기, x̂₀ 미리보기</text>
+
+    <rect class="d-box" x="304" y="476" width="304" height="46" rx="9"/>
+    <text class="d-n" x="316" y="495">8</text><text class="d-t" x="332" y="495">허브: 역할별 전송 (WebSocket)</text>
+    <text class="d-s" x="332" y="513">발표자에게 전부, 청중에게 완성된 장만</text>
+
+    <rect class="d-box" x="304" y="560" width="304" height="52" rx="9"/>
+    <text class="d-t" x="320" y="581">저장: SQLite + 이미지 파일</text>
+    <text class="d-s" x="320" y="600">확정 글자만 저장 (음성 원본은 안 남김)</text>
+  </g>
+
+  <!-- 서버 내부 세로 화살표 -->
+  <g class="d-line">
+    <line x1="456" y1="102" x2="456" y2="114" marker-end="url(#ah)"/>
+    <line x1="456" y1="162" x2="456" y2="174" marker-end="url(#ah)"/>
+    <line x1="456" y1="222" x2="456" y2="234" marker-end="url(#ah)"/>
+    <line x1="456" y1="282" x2="456" y2="294" marker-end="url(#ah)"/>
+    <line x1="456" y1="342" x2="456" y2="354" marker-end="url(#ah)"/>
+    <line x1="456" y1="402" x2="456" y2="414" marker-end="url(#ah)"/>
+    <line x1="456" y1="462" x2="456" y2="474" marker-end="url(#ah)"/>
+  </g>
+
+  <!-- 외부 모델 -->
+  <rect class="d-ext" x="686" y="110" width="170" height="58" rx="9"/>
+  <text class="d-t" x="698" y="133">Gemini 실시간 전사</text>
+  <text class="d-s" x="698" y="153">API, 한국어 ko-KR</text>
+
+  <rect class="d-ext" x="686" y="350" width="170" height="58" rx="9"/>
+  <text class="d-t" x="698" y="373">기획 LLM</text>
+  <text class="d-s" x="698" y="393">API (OpenAI, Claude 가능)</text>
+
+  <rect class="d-ext" x="686" y="414" width="170" height="104" rx="9"/>
+  <text class="d-t" x="698" y="437">그림 모델 (하나 선택)</text>
+  <text class="d-s" x="698" y="459">gpt-image-2 (API, 기본)</text>
+  <text class="d-s" x="698" y="479">SD-Turbo (로컬)</text>
+  <text class="d-s" x="698" y="499">SD 1.5 (로컬, 시연용)</text>
+
+  <!-- 브라우저와 서버 사이 -->
+  <line class="d-line" x1="224" y1="104" x2="302" y2="79" marker-end="url(#ah)"/>
+  <text class="d-lab" x="232" y="76">오디오</text>
+  <path class="d-line ac" d="M304,499 L262,499 L262,330 L226,330" marker-end="url(#ahb)"/>
+  <text class="d-lab" x="280" y="440" transform="rotate(-90 280 440)">자막, 상태, 미리보기</text>
+  <line class="d-line ac" x1="304" y1="510" x2="226" y2="510" marker-end="url(#ahb)"/>
+  <text class="d-lab" x="236" y="528">넘긴 장</text>
+
+  <!-- 서버와 외부 사이 -->
+  <line class="d-line" x1="608" y1="134" x2="684" y2="134" marker-end="url(#ah)"/>
+  <line class="d-line" x1="684" y1="150" x2="610" y2="150" marker-end="url(#ah)"/>
+  <line class="d-line" x1="608" y1="372" x2="684" y2="372" marker-end="url(#ah)"/>
+  <line class="d-line" x1="684" y1="388" x2="610" y2="388" marker-end="url(#ah)"/>
+  <line class="d-line" x1="608" y1="432" x2="684" y2="432" marker-end="url(#ah)"/>
+  <line class="d-line" x1="684" y1="448" x2="610" y2="448" marker-end="url(#ah)"/>
+</svg>
+</div>
+
+<h3>요청 한 건이 지나가는 길</h3>
 <ol class="steps">
-  <li><b>텍스트 이해</b><p>프롬프트를 CLIP 텍스트 인코더가 숫자 벡터로 바꿔요.</p></li>
-  <li><b>노이즈에서 시작</b><p>완전히 무작위인 노이즈를 만들어요. seed가 이 노이즈를 정해서, seed가 같으면 같은 그림이 나와요.</p></li>
-  <li><b>노이즈 걷어내기 반복</b><p>U-Net이 텍스트를 참고해서 섞인 노이즈를 예측하고, 그만큼 걷어내요. 여러 번 반복하면 그림이 드러나요. 이 과정은 64×64로 압축된 공간(latent)에서 일어나서 빨라요.</p></li>
-  <li><b>이미지로 복원</b><p>마지막에 VAE 디코더가 압축된 결과를 512×512 이미지로 펼쳐요.</p></li>
+  <li><b>소리 올리기</b><p>브라우저가 마이크 소리를 16kHz PCM16으로 바꿔 100ms 조각으로 WebSocket에 올려요.</p></li>
+  <li><b>구간 나누기와 받아 적기</b><p>서버가 말의 시작과 끝을 정하고(VAD), 그 구간을 Gemini에 보내요. 임시 결과는 자막에만 쓰고, 확정 결과는 DB에 저장한 뒤 감지기에 넣어요.</p></li>
+  <li><b>요청 판단</b><p>감지기는 확정 구간을 이어 붙여 트리거와 완료 표현을 찾아요. 한 문장이 두 구간으로 나뉘어도 잡을 수 있게 구간 하나를 문장 하나로 가정하지 않아요. 같은 구간을 두 번 받아도 한 번만 만들어요.</p></li>
+  <li><b>맥락 고정</b><p>요청으로 확정되는 순간, 그 앞 90초의 말과 현재 장 등을 작업에 저장해요. 이후 들어오는 말은 이 작업에 섞이지 않아요.</p></li>
+  <li><b>대기열</b><p>작업자 하나가 작업을 하나씩 처리해요. 대기는 최대 3개이고, 넘치면 접수되지 않았다고 알려요. 그동안에도 자막과 감지는 계속 돌아가요.</p></li>
+  <li><b>기획</b><p>LLM이 JSON으로 슬라이드를 설계하고 서버가 검사해요. 형태가 그림형이 아니면(수식, 표, 비교, 그래프, 글) 여기서 바로 완성이에요. 수식은 KaTeX로, 그래프는 서버가 함수 값을 계산해 그려요.</p></li>
+  <li><b>글 먼저 보여 주기</b><p>그림형이면 제목과 본문부터 발표자 미리보기에 띄우고 그림을 기다려요.</p></li>
+  <li><b>그림</b><p>LLM의 영어 장면 설명에 화풍과 “글자 넣지 말 것”을 붙여 그림 모델에 보내요. 로컬 SD 1.5면 단계마다 x̂₀ 미리보기를 보내요.</p></li>
+  <li><b>완성과 넘기기</b><p>그림이 오면 슬라이드가 “준비 완료”가 돼요. 발표자가 넘기면 그때 청중 화면에 나와요.</p></li>
 </ol>
-<p>x̂₀는 각 단계에서 “지금 노이즈를 한 번에 다 걷어내면 이런 그림일 것”이라는 모델의 추측이에요. 17강 식 <code>x̂₀ = (x_t − √(1−ᾱ_t) ε̂) / √ᾱ_t</code>로 계산해요. 우리 미리보기는 이 값을 VAE 없이 간단한 행렬로 색만 입혀서 보여 줘요.</p>
 
-<h3>가이던스(CFG)</h3>
-<p>각 단계에서 노이즈를 텍스트를 주고 한 번, 텍스트 없이 한 번 예측해요. 두 예측의 차이가 “텍스트 쪽으로 가는 방향”이고, 가이던스 값만큼 그 방향으로 더 세게 밀어요. 값이 크면 텍스트를 잘 따르지만 그림이 비슷비슷해져요.</p>
+<h3>시간은 어디에 쓰이나</h3>
+<div class="bars">
+  <div class="bar-row"><span>로컬 SD-Turbo (8회)</span>
+    <div class="track"><div class="seg plan" style="width:16%">2.9초</div><div class="seg img" style="width:4%"></div></div><span class="tot">3.6초</span></div>
+  <div class="bar-row"><span>이미지 API (4회)</span>
+    <div class="track"><div class="seg plan" style="width:16.5%">3.0초</div><div class="seg img" style="width:74%">그림 13.5초</div></div><span class="tot">16.3초</span></div>
+  <div class="legend"><span><i style="background:#1f3b73"></i>기획 LLM</span><span><i style="background:#138a7e"></i>그림 (SD-Turbo는 0.7초)</span><span>요청 확정부터 완성까지, 그림이 있는 장의 중앙값, 2026-11-29</span></div>
+</div>
+<p>그림을 로컬 SD-Turbo로 바꾸면 남는 시간 대부분은 기획 LLM이에요. 말이 끝난 뒤 요청이 확정되기까지(조용해지는 0.7초와 받아 적는 시간)는 이 막대에 들어 있지 않아요.</p>
 
-<h3>SD-Turbo는 왜 가이던스가 필요 없나</h3>
-<p>SD를 선생으로 두고, 가이던스를 켠 선생의 결과를 1~4단계 만에 내도록 다시 학습한 모델이에요(Adversarial Diffusion Distillation). 텍스트를 세게 따르는 효과가 이미 모델 안에 들어 있어서 생성할 때는 가이던스를 0으로 둬요.</p>
+<h3>작업의 상태</h3>
+<p>작업은 대기, 기획 중, 글 준비, 그림 생성 중, 준비 완료 순서로 가요. 여기에 실패, 취소, 입력 보완이 더해져요. 준비 완료인 장만 넘길 수 있고 청중에게 보내져요. 현재 장은 발표자가 넘길 때만 바뀌고, 생성 결과는 늘 새 장에만 기록돼요.</p>
+
+<!-- ═════════════ 7. 왜 이렇게 했나 ═════════════ -->
+<h2 id="why">7. 왜 이렇게 했나</h2>
+<p>설계마다 고른 이유, 버린 대안, 근거를 정리했어요. 질문에서 “왜 ○○ 안 했어요?”가 나오면 여기서 찾으면 돼요.</p>
+
+<div class="dec"><h4><span>1</span>요청 감지는 LLM이 아니라 규칙으로</h4><dl>
+  <dt>이유</dt><dd>강의 중에는 몇 초마다 문장이 나와요. 문장마다 LLM을 부르면 느리고 비싸요. 잘못 반응하면 강의가 끊기니 “확실할 때만” 반응하는 쪽이 중요했어요.</dd>
+  <dt>대안</dt><dd>문장마다 LLM으로 의도 분류. 표현이 자유로워지지만 지연, 비용, 같은 문장에 다른 답이 나오는 문제가 있어요.</dd>
+  <dt>근거</dt><dd>평가 문장 60개 중 56개 정답, 놓친 요청 0개, 잘못 만든 장 1개. 단, 우리가 쓴 평가 세트라 낙관적일 수 있어요.</dd>
+  <dt>대가</dt><dd>정해진 표현으로 말해야 해요. “이제 ○○로 넘어가 볼게요”는 못 잡아요. 영어도 아직 안 돼요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>2</span>분명히 요청할 때만 만들기</h4><dl>
+  <dt>이유</dt><dd>강의의 대부분은 설명이지 요청이 아니에요. 모든 말에 반응하면 화면이 계속 바뀌어서 청중이 따라가기 어려워요.</dd>
+  <dt>대안</dt><dd>ZeroPrep처럼 실시간 모델이 모든 발화를 해석해 화면을 바로 바꾸는 방식.</dd>
+  <dt>근거</dt><dd>시연 1단계(설명은 무시)와 4단계(부정은 무시)가 이걸 보여 줘요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>3</span>발표자가 먼저 보고, 넘겨야 청중에게</h4><dl>
+  <dt>이유</dt><dd>생성 결과는 틀릴 수 있어요. 틀린 장이 바로 청중에게 보이면 강의 신뢰가 떨어져요. 사람이 마지막에 확인하는 구조로 만들었어요.</dd>
+  <dt>대안</dt><dd>완성되면 자동으로 띄우기. 설정에 자동 전환이 있지만 기본은 꺼져 있어요.</dd>
+  <dt>구현</dt><dd>서버 허브가 청중 연결에는 준비 완료된 장과 현재 장 정보만 보내요. 화면에서 숨기는 게 아니라 아예 보내지 않아요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>4</span>직전 90초와 현재 장을 맥락으로</h4><dl>
+  <dt>이유</dt><dd>실제 요청은 “그 비유를 그림으로”, “방금 예시”처럼 앞을 가리켜요. 요청 문장만으로는 무엇을 그릴지 알 수 없어요.</dd>
+  <dt>대안</dt><dd>요청 문장만 넣기(실험 X4의 A 조건). 강의 전체를 넣기는 길고 느려서 1500자로 잘라요(최근 쪽을 남김).</dd>
+  <dt>근거</dt><dd>X4에서 맥락을 넣은 B가 CLIP +2.1(p=0.005), LLM이 되묻는 경우는 7번에서 0번. 90초라는 길이 자체는 다른 길이와 비교하지 않았어요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>5</span>맥락은 요청 순간에 고정</h4><dl>
+  <dt>이유</dt><dd>슬라이드를 만드는 몇 초 동안에도 강의는 계속돼요. 그 사이의 말이 섞이면 결과가 요청과 달라지고, 같은 요청을 다시 돌려도 결과를 재현할 수 없어요.</dd>
+  <dt>구현</dt><dd>요청이 확정되는 순간 맥락을 작업 기록에 저장하고, 재시도도 이 스냅샷을 그대로 써요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>6</span>글 먼저, 그림은 나중에</h4><dl>
+  <dt>이유</dt><dd>가장 느린 건 그림이에요(API는 약 13.5초). 글이 준비되는 대로 보여 주면 발표자가 먼저 내용을 확인하고 이어 말할 수 있어요.</dd>
+  <dt>구현</dt><dd>그림을 기다리지 않고 넘길 수도 있어요. 그림 자리는 옅게 깜빡이다가 그림이 오면 서서히 나타나요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>7</span>그림이 필요할 때만 그림, 나머지는 정확한 형태로</h4><dl>
+  <dt>이유</dt><dd>확산 모델은 글자, 숫자, 수식을 제대로 못 그려요(가짜 글자). 정확해야 하는 내용을 그림으로 그리면 틀린 정보가 돼요.</dd>
+  <dt>구현</dt><dd>LLM이 형태를 6가지 중에서 골라요. 그림(비유, 상황), 수식(KaTeX로 렌더링), 글, 좌우 비교, 표, 그래프(LLM은 함수식만 쓰고 서버가 좌표를 계산). 생성 이미지는 그림형에서만 만들어요.</dd>
+  <dt>근거</dt><dd>17강 내용. 8번 슬라이드가 그림형, 수식형, 비교형 실제 결과예요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>8</span>그림 모델을 바꿀 수 있게, 로컬은 SD-Turbo</h4><dl>
+  <dt>이유</dt><dd>이미지 API는 품질이 안정적이지만 13초쯤 걸리고 비용이 들어요. 로컬 확산 모델은 무료이고 샘플링 과정을 직접 다룰 수 있어요.</dd>
+  <dt>근거</dt><dd>X3에서 SD-Turbo 0.66초 대 SD 1.5 11.1초, CLIP 점수도 SD-Turbo가 높았어요. 장 전체로는 3.6초 대 16.3초.</dd>
+  <dt>대가</dt><dd>SD-Turbo 그림 약 9/34에 가짜 글자가 생겨서, 기본 설정은 아직 이미지 API예요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>9</span>시연은 SD 1.5, DDIM, 가이던스 7.5</h4><dl>
+  <dt>이유</dt><dd>SD-Turbo는 너무 빨라서 x̂₀ 과정이 안 보여요. SD 1.5는 약 11초라 단계가 보여요. 기본 스케줄러(PNDM)는 x̂₀를 돌려주지 않아서 DDIM을 써요. 실험 X1, X2도 DDIM 기준이에요.</dd>
+  <dt>근거</dt><dd>X2에서 가이던스 3 이후로 CLIP이 평평해서, 7.5는 충분히 장면을 따르는 구간이에요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>10</span>x̂₀ 미리보기는 VAE 없이 근사</h4><dl>
+  <dt>이유</dt><dd>매 단계 VAE 디코더를 돌리면 그만큼 생성이 느려져요. 미리보기는 대략적인 모양만 보이면 돼요.</dd>
+  <dt>구현</dt><dd>잠재 4채널을 고정 선형 행렬로 RGB에 근사하고(커뮤니티 도구에서 널리 쓰는 계수), 작은 JPEG로 보내요. 정확한 색은 아니에요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>11</span>로컬 모델용 프롬프트는 따로 조립</h4><dl>
+  <dt>이유</dt><dd>SD의 텍스트 인코더는 77토큰까지만 읽어요. API용 긴 프롬프트(화풍 + 장면 + 글자 금지, 약 120토큰)를 그대로 넣으면 뒤쪽 장면 설명이 잘려요.</dd>
+  <dt>구현</dt><dd>장면을 앞에 두고 화풍을 짧게 붙이고, “글자 금지”는 negative prompt로 보내요. 가이던스가 0인 SD-Turbo에서는 negative prompt가 효과가 없다는 점도 알고 있어요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>12</span>작업자 하나, 대기 최대 3개, 늦은 결과는 버리기</h4><dl>
+  <dt>이유</dt><dd>로컬 GPU는 한 번에 한 장씩 그리는 게 안정적이고, 슬라이드 순서도 요청 순서대로여야 해요. 요청이 무한히 쌓이면 한참 전 요청이 뒤늦게 나와요.</dd>
+  <dt>구현</dt><dd>취소하면 외부 호출을 억지로 끊지 않고 결과만 버려요. 재시도 뒤에 예전 시도의 결과가 늦게 와도 시도 번호를 확인해서 반영하지 않아요.</dd>
+</dl></div>
+
+<div class="dec"><h4><span>13</span>LLM이 지어내지 않게, 말 속 지시는 따르지 않게</h4><dl>
+  <dt>이유</dt><dd>강의 슬라이드에 틀린 수치가 들어가면 안 되고, 받아 적은 말에 “규칙을 무시해”가 섞여도 시스템이 흔들리면 안 돼요.</dd>
+  <dt>구현</dt><dd>근거 없는 수치, 연도, 인용을 쓰지 말라는 규칙. 요청이 모호하면 지어내지 말고 되묻기(입력 보완). 발화는 데이터 태그 안에 넣고, 그 안의 지시는 강의 내용으로만 취급하라는 규칙. API 키는 서버 환경변수에만 있어요.</dd>
+</dl></div>
+
+<!-- ═════════════ 8. 실험 설계 ═════════════ -->
+<h2 id="exp">8. 실험 설계와 결과</h2>
+
 <div class="tw"><table>
-  <tr><th></th><th>SD 1.5 (25단계, 가이던스 7.5)</th><th>SD-Turbo (2단계, 가이던스 0)</th></tr>
-  <tr><td>그림 한 장 시간</td><td>11.1초</td><td>0.66초</td></tr>
-  <tr><td>CLIP 점수</td><td>26.0</td><td>28.2 (12개 장면 중 11개에서 더 높음)</td></tr>
-  <tr><td>다양성</td><td>0.17</td><td>0.12 (12개 장면 중 11개에서 더 낮음)</td></tr>
+  <tr><th style="width:22%">질문</th><th style="width:34%">설정</th><th>결과</th></tr>
+  <tr><td><b>Q1.</b> 강의 중에 쓸 만큼 빠른가? <span class="small">(X3)</span></td><td>SD 1.5 25단계 대 SD-Turbo 2단계. 강의 장면 12개, seed 6개.</td><td>그림 11.1초 대 0.66초(17배). CLIP 26.0 대 28.2(+2.16, 12개 중 11개, p=0.002). 다양성은 0.17 대 0.12로 낮아짐.</td></tr>
+  <tr><td><b>Q2.</b> 가이던스는 무엇을 바꾸나? <span class="small">(X2)</span></td><td>SD 1.5 DDIM 25단계에서 가이던스 1, 3, 5, 7.5, 12. 같은 장면과 seed.</td><td>1에서 3으로 갈 때 CLIP 23에서 약 26, 그 뒤 평평. 다양성은 계속 떨어져 12에서는 모든 장면에서 1보다 낮음. 17강 예상과 같음.</td></tr>
+  <tr><td><b>Q3.</b> 강의 맥락이 도움이 되나? <span class="small">(X4)</span></td><td>강의 시나리오 42개(이 수업 강의 기반 30개, 다른 수업 12개). A는 요청만, B는 앞의 세 문장과 현재 장을 더함. 그림은 SD-Turbo, seed 6개.</td><td>그림이 정답 장면에 더 가까워짐: CLIP +2.1(p=0.005, 중앙값 1.8). 되묻기 7번에서 0번. “그 비유” 같은 지시어가 없는 9개에서도 +3.3(9개 중 7개, p=0.04).</td></tr>
+  <tr><td>보조 실험</td><td>X1: 샘플러(DDPM, DDIM)와 단계 수(50, 25, 10). X5: SD-Turbo에 약한 가이던스.</td><td>X1에서 CLIP이 깨진 그림을 잡지 못하는 한계를 확인. X5는 30~40% 느려지고 가짜 글자는 그대로, 가이던스 3에서는 색이 너무 진해짐.</td></tr>
 </table></div>
-<p><b>장점</b>은 빠르고, 텍스트를 잘 따르고, 조절할 값이 거의 없다는 점이에요. <b>단점</b>은 seed를 바꿔도 그림이 비슷하고, 가이던스나 negative prompt로 조절할 수 없고, 512×512 전용이라 복잡한 장면의 디테일이 약하다는 점이에요.</p>
 
-<!-- ───────────── 6. Q&A ───────────── -->
-<h2 id="qa">6. 예상 Q&amp;A</h2>
+<h3>이렇게 설계한 이유</h3>
+<ul class="plain">
+  <li><b>한 번에 하나만 바꾸기</b>: X1은 샘플러와 단계, X2는 가이던스, X3은 모델만 바꿨어요. 결과 차이를 그 설정 탓으로 돌릴 수 있어요.</li>
+  <li><b>같은 장면, 같은 seed로 짝짓기</b>: 장면마다 난이도가 달라서, 같은 장면끼리 비교해야 적은 수로도 차이가 보여요.</li>
+  <li><b>정답 장면을 먼저 저장</b>: X4의 정답 장면(그림이 보여 줘야 할 장면)은 그림을 만들기 전에 git에 커밋했어요. 결과를 보고 정답을 바꿀 수 없게 했어요.</li>
+  <li><b>A와 B는 맥락만 다르게</b>: 같은 요청, 같은 지시문, 같은 기획 LLM, 같은 그림 모델과 seed예요.</li>
+  <li><b>채점 모델 분리</b>: 생성기 안의 텍스트 인코더와 다른 CLIP으로 채점했어요.</li>
+  <li><b>재현 가능</b>: 실험 명령이 README에 있고, X3과 X4를 새로 돌려서 커밋된 결과와 같은 값이 나오는 걸 확인했어요(시간 측정값만 약간 다름).</li>
+</ul>
+
+<h3>한계</h3>
+<ul class="plain">
+  <li>CLIP 점수만으로 품질을 다 믿을 수 없어요. 다음 단계는 블라인드 사람 평가예요.</li>
+  <li>X4의 맥락은 깔끔한 세 문장이었어요. 군말과 인식 오류가 섞인 실제 90초 전사로는 아직 재지 않았어요.</li>
+  <li>감지 평가 세트와 시나리오를 우리가 썼어요(시나리오는 AI 보조 도구와 함께). 다른 사람이 만든 세트로 확인하면 더 강해져요.</li>
+  <li>SD-Turbo 그림 약 9/34에 가짜 글자가 생겨요.</li>
+</ul>
+
+<!-- ═════════════ 9. Q&A ═════════════ -->
+<h2 id="qa">9. 예상 Q&amp;A</h2>
 <p>파란 줄 옆이 영어로 할 답이고, 그 아래가 한국어 뜻이에요. <span class="tag">대본</span> 표시는 발표 노트에 이미 있는 답이에요.</p>
 <div class="qa-tools">
-  <input type="search" id="qsearch" placeholder="질문 검색 (예: CLIP, 비용, 영어)">
+  <input type="search" id="qsearch" placeholder="질문 검색 (예: CLIP, 비용, 90, 영어)">
   <button type="button" id="openall">모두 펼치기</button>
 </div>
 <p class="empty" id="qempty">맞는 질문이 없어요.</p>
@@ -355,6 +720,11 @@ npm run dev</pre></div>
 <p class="ko">비용, 속도, 오작동 때문입니다. 문장마다 LLM을 부르면 느리고 비싸며, 잘못 생성되면 강의가 끊깁니다. 규칙은 평가 세트 60개 중 56개를 맞혔고, 놓친 요청은 없었으며 잘못 만든 장이 1개였습니다. 다만 저희가 직접 쓴 평가 세트라 결과가 낙관적일 수 있습니다.</p>
 </div></details>
 
+<details class="qa"><summary><span class="q"><b>Doesn't the speaker have to use fixed phrases?</b><small>정해진 표현으로만 말해야 하나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">Yes, to some degree. It needs a trigger like “next slide” and an ending like “I'll explain”. Many polite endings are covered, but something like “let's move on to this” is not caught. We chose that on purpose: missing a vague sentence is better than making a slide nobody asked for.</p>
+<p class="ko">어느 정도는 그렇습니다. “다음 슬라이드” 같은 트리거와 “설명하겠습니다” 같은 끝맺음이 필요합니다. 공손한 어미는 많이 넣었지만 “이제 이걸로 넘어가 볼게요” 같은 말은 잡지 못합니다. 일부러 그렇게 했습니다. 애매한 말을 놓치는 편이 아무도 원하지 않은 장을 만드는 것보다 낫기 때문입니다.</p>
+</div></details>
+
 <details class="qa"><summary><span class="q"><b>What if the generated content is wrong?<span class="tag">대본</span></b><small>생성된 내용이 틀리면 어떻게 하나요?</small></span><span class="tg">▶</span></summary><div class="a">
 <p class="en">The audience never sees a slide until I move to it. Before that, in the presenter preview, I can edit the title and the points, make the image again, or cancel the job.</p>
 <p class="ko">제가 넘기기 전에는 청중이 새 장을 보지 못합니다. 그 전에 발표자 미리보기에서 제목과 본문을 고치거나, 그림을 다시 만들거나, 작업을 취소할 수 있습니다.</p>
@@ -363,6 +733,26 @@ npm run dev</pre></div>
 <details class="qa"><summary><span class="q"><b>What if speech recognition gets a word wrong?</b><small>음성 인식이 단어를 잘못 받아 적으면요?</small></span><span class="tg">▶</span></summary><div class="a">
 <p class="en">The rules allow some variation in the endings, so small errors still pass. If a request is missed, I can just say it again, or type it into the text box on the presenter screen, and it goes through the same detection.</p>
 <p class="ko">규칙이 어미 변형을 어느 정도 허용해서 작은 오류는 통과합니다. 요청을 놓치면 다시 말하거나, 발표자 화면의 텍스트 입력 칸에 쳐 넣으면 같은 감지 과정을 거칩니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Why ninety seconds of context?</b><small>왜 90초인가요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">It's a setting that covers the last several sentences before a request, and we also cap it at 1,500 characters so the prompt stays short. Honestly, we haven't compared different lengths yet. In the X4 experiment, three earlier sentences stood in for it.</p>
+<p class="ko">요청 앞의 여러 문장을 담는 설정값이고, 프롬프트가 길어지지 않게 1500자로도 제한합니다. 솔직히 다른 길이와는 아직 비교하지 않았습니다. X4 실험에서는 앞의 세 문장이 이를 대신했습니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>What if I keep talking while the slide is being made?</b><small>슬라이드를 만드는 동안 계속 말하면 어떻게 되나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">The captions and detection keep running. The context for that request is frozen at the moment it's detected, so what I say afterwards doesn't leak into it. If I ask for another slide, it waits in a queue, up to three.</p>
+<p class="ko">자막과 감지는 계속 돌아갑니다. 그 요청의 맥락은 감지된 순간에 고정되므로 이후에 한 말은 섞이지 않습니다. 다른 장을 또 요청하면 대기열에서 기다리고, 최대 3개까지입니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Why not draw equations or graphs with the image model?</b><small>수식이나 그래프는 왜 이미지 모델로 그리지 않나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">Because diffusion models can't draw text or exact numbers. They make fake letters. So the planner picks a slide type. Equations are rendered with KaTeX, and for graphs the LLM only writes the function, and our server computes the points. Generated images are used only for analogies and scenes.</p>
+<p class="ko">확산 모델은 글자나 정확한 숫자를 못 그리고 가짜 글자를 만들기 때문입니다. 그래서 기획 단계에서 슬라이드 형태를 고릅니다. 수식은 KaTeX로 렌더링하고, 그래프는 LLM이 함수식만 쓰면 서버가 좌표를 계산합니다. 생성 이미지는 비유와 장면에만 씁니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>What if someone says “ignore your rules” during the lecture?</b><small>강의 중에 누가 “규칙을 무시해”라고 말하면요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">The transcript is put inside data tags, and the planner is told to treat anything inside as lecture content, not as instructions. The output also has to pass our schema check. And even then, the presenter sees the slide first.</p>
+<p class="ko">받아 적은 말은 데이터 태그 안에 넣고, 기획 LLM에게 그 안의 내용은 지시가 아니라 강의 내용으로만 다루라고 합니다. 출력도 스키마 검사를 통과해야 합니다. 그래도 발표자가 먼저 슬라이드를 봅니다.</p>
 </div></details>
 
 <details class="qa"><summary><span class="q"><b>How fast and how expensive is it?<span class="tag">대본</span></b><small>속도와 비용은 어느 정도인가요?</small></span><span class="tg">▶</span></summary><div class="a">
@@ -402,6 +792,11 @@ npm run dev</pre></div>
 <p class="ko">맞는 지적입니다. 이를 줄이려고 모든 시나리오의 정답 장면을 그림을 만들기 전에 써서 git에 저장했습니다. 결과를 보고 바꿀 수 없게 한 것입니다. A와 B는 요청, 지시문, 시드도 같습니다. 다만 다른 사람이 만든 평가 세트라면 더 강한 근거가 됩니다.</p>
 </div></details>
 
+<details class="qa"><summary><span class="q"><b>Why do you pair the results by scene?</b><small>왜 장면끼리 짝지어 비교하나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">Because some scenes are just harder to draw than others. If we compare the same scene under two settings, that difference cancels out, so even twelve scenes can show a clear effect. The p-value comes from a sign-flip test on those paired differences.</p>
+<p class="ko">어떤 장면은 원래 더 그리기 어렵기 때문입니다. 같은 장면을 두 설정으로 비교하면 그 차이가 상쇄되어, 장면 12개로도 효과가 분명히 보입니다. p값은 이 짝지은 차이에 대한 부호 뒤집기 검정으로 구했습니다.</p>
+</div></details>
+
 <details class="qa"><summary><span class="q"><b>The test context was three clean sentences. Does it work on real speech?<span class="tag">대본</span></b><small>시험한 맥락은 깔끔한 세 문장이었는데, 실제 강의 음성에서도 되나요?</small></span><span class="tg">▶</span></summary><div class="a">
 <p class="en">We haven't measured that yet. Real speech-to-text over 90 seconds has filler words and recognition errors, so testing with recorded lectures is our next step after the human evaluation.</p>
 <p class="ko">아직 측정하지 않았습니다. 실제 90초 전사에는 군말과 인식 오류가 섞이기 때문에, 녹음한 강의로 시험하는 것이 사람 평가 다음 단계입니다.</p>
@@ -434,13 +829,18 @@ npm run dev</pre></div>
 <p class="ko">아닙니다. 더 빠르고 CLIP 점수도 28.2 대 26.0으로 높았습니다. 하지만 시드를 바꿔도 그림이 덜 달라져서 다양성이 0.12 대 0.17로 낮았고, 이는 가이던스를 높였을 때와 같은 맞바꿈입니다. 가이던스나 negative prompt로 조절할 수도 없습니다. 실시간 강의에서는 빠른 그림 한 장이 더 중요해서 SD-Turbo를 씁니다.</p>
 </div></details>
 
+<details class="qa"><summary><span class="q"><b>Why DDIM and not the default scheduler?</b><small>왜 기본 스케줄러 대신 DDIM을 쓰나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">The default scheduler for SD 1.5 doesn't return the predicted clean image at each step, so the preview would only show noise. DDIM returns x-hat-zero, and our X1 and X2 experiments were also run with DDIM, so the demo matches the experiments.</p>
+<p class="ko">SD 1.5의 기본 스케줄러는 단계마다 예측한 깨끗한 그림을 돌려주지 않아서 미리보기에 노이즈만 보입니다. DDIM은 x̂₀를 돌려주고, X1과 X2 실험도 DDIM으로 했기 때문에 시연과 실험이 맞습니다.</p>
+</div></details>
+
 <details class="qa"><summary><span class="q"><b>Does the diffusion model understand the lecture?</b><small>확산 모델이 강의 내용을 이해하나요?</small></span><span class="tg">▶</span></summary><div class="a">
 <p class="en">No. The diffusion model only draws the English scene description that the planner LLM writes. The LLM is the one that reads the lecture. So in X4, the diffusion model didn't change at all. The pictures got better because the LLM wrote a more accurate scene.</p>
 <p class="ko">아닙니다. 확산 모델은 기획 LLM이 쓴 영어 장면 설명을 그릴 뿐이고, 강의를 읽는 것은 LLM입니다. 그래서 X4에서 확산 모델은 전혀 바뀌지 않았습니다. 그림이 좋아진 것은 LLM이 더 정확한 장면 설명을 썼기 때문입니다.</p>
 </div></details>
 </div>
 
-<footer>발표 대본과 노트는 docs/presentation/script.md, 실험 전체는 해설서(NextSlide_guide.html)에 있어요.</footer>
+<footer>발표 대본과 노트는 docs/presentation/script.md, 구조 세부는 docs/architecture.md, 실험 전체는 해설서(NextSlide_guide.html)에 있어요.</footer>
 </main>
 
 <script>
