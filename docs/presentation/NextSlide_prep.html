@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextSlide 발표 준비</title>
+<style>
+:root{
+  --bg:#f7f7f5; --surface:#ffffff; --surface2:#f0f2f5; --line:#dde1e7;
+  --ink:#1c2330; --ink2:#4a5566; --muted:#7a8494;
+  --accent:#2357c6; --accent-soft:#e8effc; --ok:#1d7a4f; --ok-soft:#e5f4ec;
+  --warn:#9a5b00; --warn-soft:#fdf1dc; --code:#f3f4f7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --surface:#1c2027; --surface2:#232832; --line:#323946;
+    --ink:#e8ebf0; --ink2:#b4bcc8; --muted:#8892a2;
+    --accent:#7ea6ff; --accent-soft:#1f2a44; --ok:#6fd3a0; --ok-soft:#173326;
+    --warn:#f0b75c; --warn-soft:#3a2c14; --code:#252a34;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171c; --surface:#1c2027; --surface2:#232832; --line:#323946;
+  --ink:#e8ebf0; --ink2:#b4bcc8; --muted:#8892a2;
+  --accent:#7ea6ff; --accent-soft:#1f2a44; --ok:#6fd3a0; --ok-soft:#173326;
+  --warn:#f0b75c; --warn-soft:#3a2c14; --code:#252a34;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.7 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  word-break:keep-all;overflow-wrap:break-word}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:6px;align-items:center;overflow-x:auto}
+nav a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:var(--surface2);color:var(--ink)}
+nav .brand{color:var(--ink);font-weight:800;margin-right:6px;padding-left:0}
+main{max-width:880px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:30px;line-height:1.3;margin:20px 0 6px}
+.sub{color:var(--ink2);margin:0 0 8px}
+h2{font-size:24px;margin:56px 0 14px;padding-top:8px;border-top:2px solid var(--ink)}
+h3{font-size:18px;margin:32px 0 10px}
+p{margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.note{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin:14px 0;color:var(--ink)}
+.warn{background:var(--warn-soft);border-radius:10px;padding:12px 16px;margin:14px 0}
+.warn b{color:var(--warn)}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;background:var(--code);padding:1px 6px;border-radius:5px}
+.cmd{position:relative;background:var(--code);border:1px solid var(--line);border-radius:10px;margin:10px 0 14px}
+.cmd .lab{font-size:12px;font-weight:700;color:var(--muted);padding:8px 14px 0}
+.cmd pre{margin:0;padding:6px 14px 12px;overflow-x:auto;font:13.5px/1.6 "SF Mono",Menlo,Consolas,monospace;white-space:pre}
+.cmd button{position:absolute;top:8px;right:8px;font:600 12px/1 inherit;font-family:inherit;padding:6px 10px;border-radius:7px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.cmd button:hover{color:var(--ink);border-color:var(--ink2)}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 22px 44px;border-left:2px solid var(--line);margin-left:14px}
+ol.steps>li:last-child{border-left-color:transparent;padding-bottom:4px}
+ol.steps>li::before{content:counter(s);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:8px;
+  background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;display:grid;place-items:center}
+ol.steps>li>b:first-child{display:block;font-size:17px;margin-bottom:4px}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check li:last-child{border-bottom:0}
+.check input{width:18px;height:18px;margin-top:4px;accent-color:var(--ok);flex:none}
+.check label{cursor:pointer}
+.check input:checked+label{color:var(--muted);text-decoration:line-through}
+.progress{font-size:14px;color:var(--ink2);margin:4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--muted);font-weight:700;background:var(--surface2)}
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.tw table{margin:0}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden}
+.demo .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:12px 18px;background:var(--surface2);font-weight:700}
+.demo .hd span{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.demo .bd{padding:14px 18px}
+.say{font-size:19px;font-weight:700;line-height:1.55;margin:0 0 4px}
+.mean{color:var(--ink2);font-size:14px;margin:0 0 12px;font-style:italic}
+.row{display:grid;grid-template-columns:88px 1fr;gap:8px;font-size:15px;margin:6px 0}
+.row>span:first-child{color:var(--muted);font-weight:700;font-size:13px;padding-top:2px}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:16px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.flow .card{margin:0}
+.flow .card b{display:block;font-size:17px;margin-bottom:4px}
+.flow .card.mid{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.stat .card{margin:0}
+.big{font-size:28px;font-weight:800;line-height:1.2;color:var(--accent)}
+.small{font-size:14px;color:var(--ink2)}
+.qa-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
+.qa-tools input[type=search]{flex:1;min-width:200px;font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.qa-tools button{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.qa-tools button:hover{color:var(--ink);border-color:var(--ink2)}
+.qa-group{font-size:14px;font-weight:800;color:var(--muted);margin:26px 0 6px}
+details.qa{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details.qa summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;gap:10px;align-items:flex-start}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary .q{flex:1}
+details.qa summary .q b{display:block;font-size:16px}
+details.qa summary .q small{color:var(--ink2);font-size:14px}
+details.qa summary .tg{font-size:12px;font-weight:700;color:var(--muted);transition:transform .15s;padding-top:3px}
+details.qa[open] summary .tg{transform:rotate(90deg)}
+details.qa .a{padding:0 18px 16px}
+details.qa .a .en{margin:0 0 10px;padding-left:12px;border-left:3px solid var(--accent)}
+details.qa .a .ko{margin:0;color:var(--ink2);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--ok-soft);color:var(--ok);margin-left:6px;vertical-align:2px}
+.empty{color:var(--muted);display:none;padding:12px 0}
+footer{color:var(--muted);font-size:13px;margin-top:48px}
+@media (max-width:640px){
+  h1{font-size:25px} h2{font-size:21px}
+  .flow,.stat{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:0}
+  .say{font-size:17px}
+}
+@media print{
+  nav,.cmd button,.qa-tools{display:none}
+  details.qa{break-inside:avoid}
+  details.qa .a{display:block}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="#top">NextSlide</a>
+  <a href="#demo">데모 켜기</a>
+  <a href="#run">시연 순서</a>
+  <a href="#trouble">문제 해결</a>
+  <a href="#about">프로젝트 설명</a>
+  <a href="#sd">확산 모델</a>
+  <a href="#qa">예상 Q&amp;A</a>
+</div></nav>
+
+<main id="top">
+<h1>NextSlide 발표 준비</h1>
+<p class="sub">데모를 켜는 순서, 프로젝트를 쉽게 설명하는 방법, 예상 질문과 답을 한곳에 모았어요. 발표는 영어로 하고, 시스템에는 한국어로 말해요.</p>
+
+<!-- ───────────── 1. 데모 켜기 ───────────── -->
+<h2 id="demo">1. 데모 켜기</h2>
+
+<h3>발표 30분 전 체크리스트</h3>
+<div class="card">
+<ul class="check" id="checklist">
+  <li><input type="checkbox" id="c1"><label for="c1">발표 노트북에 나눔스퀘어 네오 글꼴이 깔려 있는지 확인 (없으면 슬라이드 줄바꿈이 달라져요)</label></li>
+  <li><input type="checkbox" id="c2"><label for="c2">충전기 연결, 인터넷 연결 확인 (음성 인식과 슬라이드 기획 LLM은 API라서 인터넷이 필요해요. 그림은 로컬이라 괜찮아요)</label></li>
+  <li><input type="checkbox" id="c3"><label for="c3">터미널 1에서 백엔드를 켜고 <code>로컬 이미지 모델 로드 완료</code> 로그가 뜰 때까지 기다리기</label></li>
+  <li><input type="checkbox" id="c4"><label for="c4">설정 확인 주소에서 mock이 모두 false, 그림이 local sd15인지 보기</label></li>
+  <li><input type="checkbox" id="c5"><label for="c5">터미널 2에서 프런트엔드 켜기 (이미 켜져 있으면 건너뛰기)</label></li>
+  <li><input type="checkbox" id="c6"><label for="c6">연습용 세션을 하나 만들어 시연 1~4단계를 한 번 돌려 보기 (첫 생성은 느릴 수 있어서 미리 한 번 돌려 두는 게 좋아요)</label></li>
+  <li><input type="checkbox" id="c7"><label for="c7">실제 시연용 세션을 새로 만들기 (슬라이드 목록이 깨끗하게 시작돼요)</label></li>
+  <li><input type="checkbox" id="c8"><label for="c8">청중 화면을 열어 프로젝터 쪽 화면으로 옮기기</label></li>
+  <li><input type="checkbox" id="c9"><label for="c9">마이크 시작, 브라우저 마이크 권한 허용, 오른쪽 위 점이 초록인지 확인</label></li>
+  <li><input type="checkbox" id="c10"><label for="c10">방해 금지 모드 켜기, PowerPoint와 브라우저 사이를 ⌘+Tab으로 오가는 연습</label></li>
+</ul>
+<p class="progress" id="progress"></p>
+</div>
+
+<h3>서버 켜는 법</h3>
+<ol class="steps">
+  <li><b>터미널 1: 백엔드</b>
+    <p>SD 1.5 모드로 켜요. 시연에서 그림이 그려지는 과정(x̂₀ 미리보기)이 약 11초 동안 보여요.</p>
+    <div class="cmd"><div class="lab">터미널 1</div><button type="button">복사</button><pre>cd ~/GenAI-proj/backend
+HF_HUB_DISABLE_XET=1 IMAGE_PROVIDER=local LOCAL_IMAGE_MODEL=sd15 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000</pre></div>
+    <p>로그에 <code>로컬 이미지 모델 로드 완료</code>가 나오면 준비된 거예요. 음성 인식과 기획 LLM 설정은 <code>backend/.env</code>에 있는 값을 그대로 써요.</p>
+  </li>
+  <li><b>설정 확인</b>
+    <p>브라우저에서 아래 주소를 열어요. 키는 보이지 않으니 화면에 띄워도 괜찮아요.</p>
+    <div class="cmd"><div class="lab">브라우저 주소</div><button type="button">복사</button><pre>http://127.0.0.1:8000/api/config</pre></div>
+    <div class="tw"><table>
+      <tr><th>항목</th><th>이렇게 나와야 해요</th></tr>
+      <tr><td><code>mock</code></td><td>stt, text, image 세 개 모두 <code>false</code></td></tr>
+      <tr><td><code>image</code></td><td><code>"provider": "local"</code>, <code>"model": "sd15"</code></td></tr>
+      <tr><td><code>credential_problems</code></td><td>빈 목록 <code>[]</code></td></tr>
+    </table></div>
+  </li>
+  <li><b>터미널 2: 프런트엔드</b>
+    <p>지금 이미 켜져 있을 수 있어요. 먼저 확인하고, 아무것도 안 나오면 켜요.</p>
+    <div class="cmd"><div class="lab">켜져 있는지 확인</div><button type="button">복사</button><pre>lsof -nP -iTCP:5173 -sTCP:LISTEN</pre></div>
+    <div class="cmd"><div class="lab">터미널 2</div><button type="button">복사</button><pre>cd ~/GenAI-proj/frontend
+npm run dev</pre></div>
+  </li>
+  <li><b>브라우저에서 세션 열기</b>
+    <p><code>http://localhost:5173</code>에 들어가서 강의 제목(예: 머신러닝 기초)과 청중 수준(예: 학부생)을 넣고 <b>세션 시작</b>을 눌러요.</p>
+  </li>
+  <li><b>청중 화면 띄우기</b>
+    <p>발표자 화면 위쪽의 <b>청중 화면 열기</b>를 누르면 새 창이 떠요. 이 창을 프로젝터 화면으로 끌어다 놓아요. 발표자 화면은 노트북에 둬요.</p>
+  </li>
+  <li><b>마이크 켜기</b>
+    <p><b>마이크 시작</b>을 누르고 브라우저가 묻는 마이크 권한을 허용해요. 오른쪽 위 작은 점이 초록이면 듣는 중이에요. 노랑은 연결 중, 빨강은 오류예요. 키보드 <code>M</code>으로도 켜고 끌 수 있어요.</p>
+  </li>
+</ol>
+
+<div class="note">끝나면 각 터미널에서 <code>Ctrl+C</code>로 꺼요. 평소 모드(SD-Turbo, 그림 1초 안쪽)로 켜려면 명령의 <code>sd15</code>를 <code>sd-turbo</code>로 바꾸면 돼요.</div>
+
+<!-- ───────────── 2. 시연 순서 ───────────── -->
+<h2 id="run">2. 시연 순서 (약 2분)</h2>
+<p>10번 슬라이드에서 브라우저로 넘어가요. 큰 글씨는 시스템에 한국어로 말할 문장이고, 그 아래는 청중에게 영어로 할 설명이에요.</p>
+
+<div class="demo">
+  <div class="hd">1. 그냥 설명하기: 아무 일도 안 일어나요 <span>0:20</span></div>
+  <div class="bd">
+    <p class="say">과적합은 모델이 학습 데이터에 지나치게 맞춰져서 새로운 데이터에는 잘 대응하지 못하는 현상입니다.</p>
+    <p class="mean">Overfitting is when a model fits the training data too closely and fails on new data.</p>
+    <div class="row"><span>영어로 설명</span><span class="en">(Point at the live caption.) “I just explained overfitting in Korean. That's an explanation, not a request, so nothing happens.”</span></div>
+    <div class="row"><span>기대 결과</span><span>자막만 뜨고 새 슬라이드는 생기지 않아요.</span></div>
+  </div>
+</div>
+
+<div class="demo">
+  <div class="hd">2. 요청하기: 글이 먼저 떠요 <span>0:40</span></div>
+  <div class="bd">
+    <p class="say">다음 슬라이드에서는 과적합을 시험 문제를 외운 학생에 비유해서 설명하겠습니다.</p>
+    <p class="mean">In the next slide, I'll explain overfitting with a student who memorized the exam questions.</p>
+    <div class="row"><span>영어로 설명</span><span class="en">“This time, I asked for a slide. I said, in the next slide, I'll explain overfitting with a student who memorized the exam questions. It's detected as a request, and the title and the points show up first in my preview. The audience screen hasn't changed yet.”</span></div>
+    <div class="row"><span>기대 결과</span><span>발표자 화면 미리보기에 제목과 본문이 먼저 뜨고, 그림 자리는 비어 있어요. 청중 화면은 그대로예요.</span></div>
+  </div>
+</div>
+
+<div class="demo">
+  <div class="hd">3. 그림이 그려지는 과정을 보고 넘기기 <span>0:30</span></div>
+  <div class="bd">
+    <p class="say">(시스템에는 말하지 않아요. 그림이 그려지는 동안 영어로 설명해요.)</p>
+    <div class="row"><span>영어로 설명</span><span class="en">“For the demo, I'm using Stable Diffusion 1.5 so that you can see the steps, because SD-Turbo is too fast to see. This blurry picture is x-hat-zero, the model's guess at each step. Okay, it's ready, and when I move to it, the audience sees it too.”</span></div>
+    <div class="row"><span>할 일</span><span>그림이 완성되면 오른쪽 방향키를 눌러요. <code>PageDown</code>, <code>Space</code>, <b>다음</b> 버튼도 돼요.</span></div>
+    <div class="row"><span>기대 결과</span><span>흐린 그림이 점점 선명해지고, 넘기면 청중 화면에 새 슬라이드가 나와요.</span></div>
+  </div>
+</div>
+
+<div class="demo">
+  <div class="hd">4. 하지 말라고 하기: 무시해요 <span>0:20</span></div>
+  <div class="bd">
+    <p class="say">다음 슬라이드는 만들지 마세요.</p>
+    <p class="mean">Don't make a next slide.</p>
+    <div class="row"><span>영어로 설명</span><span class="en">“This time, I said, don't make a next slide. That's a negation, so nothing is made.”</span></div>
+    <div class="row"><span>기대 결과</span><span>아무것도 만들어지지 않아요. 그다음 PowerPoint로 돌아가 11번 슬라이드부터 이어 가요.</span></div>
+  </div>
+</div>
+
+<div class="note">시스템은 한국어만 알아들어요. 음성 인식 언어가 한국어로 정해져 있고, 요청을 찾는 규칙도 한국어 표현이에요. 영어 용어를 한국어 문장 안에 섞는 건 괜찮아요.</div>
+
+<!-- ───────────── 3. 문제 해결 ───────────── -->
+<h2 id="trouble">3. 시연 중 문제가 생기면</h2>
+<div class="tw"><table>
+  <tr><th style="width:34%">증상</th><th>대처</th></tr>
+  <tr><td>마이크 점이 빨강이거나 자막이 안 떠요</td><td>주소창 왼쪽에서 마이크 권한이 허용돼 있는지 보고, <code>M</code>으로 껐다 켜요. 그래도 안 되면 발표자 화면의 <b>텍스트 입력</b> 칸에 문장을 붙여 넣고 <b>발화로 입력</b>을 눌러요. 말한 것과 똑같이 요청 감지를 거쳐요.</td></tr>
+  <tr><td>요청이 감지되지 않아요</td><td>같은 문장을 또박또박 한 번 더 말해요. 그래도 안 되면 위의 텍스트 입력 칸을 써요. <b>현재 입력으로 생성</b>은 감지를 건너뛰고 바로 만드는 버튼이라 마지막 수단으로만 써요.</td></tr>
+  <tr><td>그림이 오래 걸리거나 실패해요</td><td>그림을 기다리지 않고 넘겨도 돼요. 그림은 나중에 채워져요. 실패하면 <b>재시도</b>나 <b>이미지 없이 완료</b>를 눌러요.</td></tr>
+  <tr><td>화면이 “연결 중…”에서 멈춰요</td><td>백엔드가 꺼진 거예요. 터미널 1에서 다시 켜고 브라우저를 새로고침해요. 세션은 저장돼 있어서 그대로 이어져요.</td></tr>
+  <tr><td>아예 안 돼요</td><td>시간을 끌지 말고 PowerPoint로 돌아가요. 9번 슬라이드에 시연과 같은 장면의 x̂₀ 미리보기 그림이 있고, 3, 7, 8번에 시스템이 실제로 만든 결과가 있어서 그걸 가리키며 설명하면 돼요.</td></tr>
+</table></div>
+
+<!-- ───────────── 4. 프로젝트 설명 ───────────── -->
+<h2 id="about">4. 우리 프로젝트를 쉽게 설명하면</h2>
+
+<div class="card">
+<p style="font-size:18px;font-weight:700;margin-bottom:6px">강의하다가 “다음 슬라이드에서는 ○○를 설명하겠습니다”라고 말하면, 몇 초 뒤 그 슬라이드가 준비돼 있는 시스템이에요.</p>
+<p class="en" style="color:var(--ink2);margin:0">NextSlide listens to the lecture. When you ask for the next slide out loud, it makes that slide in a few seconds, using what you just said.</p>
+</div>
+
+<h3>왜 만들었나</h3>
+<p>강의하다 보면 준비하지 않은 비유나 예시가 떠올라요. 그걸 보여 줄 슬라이드가 없고, 지금 만들려면 강의를 멈춰야 해요. 기존 슬라이드 생성 도구는 수업 전에 프롬프트를 직접 써야 하고, 실시간 도구는 말할 때마다 화면을 바꿔서 강의를 방해해요.</p>
+
+<h3>어떻게 동작하나</h3>
+<div class="flow">
+  <div class="card"><b>1. 듣기</b><span class="small">마이크 소리를 실시간 음성 인식(Gemini)으로 받아 적어요. 발표자 화면에 자막이 떠요.</span></div>
+  <div class="card mid"><b>2. 판단</b><span class="small">방금 한 말이 슬라이드 요청인지 규칙으로 판단해요. LLM을 쓰지 않아서 빠르고 공짜예요. 그냥 설명, 하지 말라는 말, 인용한 말은 무시해요.</span></div>
+  <div class="card"><b>3. 만들기</b><span class="small">LLM이 직전에 한 말까지 읽고 제목, 본문, 그림 설명을 써요. 그림 설명은 확산 모델(SD-Turbo나 SD 1.5)이나 이미지 API가 그림으로 그려요.</span></div>
+</div>
+<p>새 슬라이드는 발표자 화면에 먼저 떠요. 발표자가 확인하고 넘겨야 청중 화면에 나와요. 그 전에 제목과 본문을 고치거나 그림을 다시 만들거나 취소할 수 있어요.</p>
+
+<h3>우리가 직접 한 것</h3>
+<div class="card">
+<p>모델을 새로 학습하거나 파인튜닝하지는 않았어요. 공개 모델과 API를 그대로 쓰고, 아래를 직접 만들었어요.</p>
+<ul style="margin:0;padding-left:20px">
+  <li><b>조건 설계</b>: 직전 90초에 한 말과 현재 슬라이드를 자동으로 모아서 LLM에 넣어요. 이 효과를 실험 X4에서 쟀어요.</li>
+  <li><b>요청 감지 규칙</b>: 한국어 강의 표현을 정규식으로 정리했어요. 평가 문장 60개 중 56개를 맞혔고, 놓친 요청은 없었어요.</li>
+  <li><b>로컬 확산 모델 연결과 x̂₀ 미리보기</b>: 그림이 그려지는 중간 단계를 가로채서 발표자 화면에 보여 줘요.</li>
+  <li><b>실험</b>: 설정을 하나씩 바꿔 가며 세 가지 질문에 답했어요.</li>
+</ul>
+</div>
+
+<h3>실험으로 답한 세 질문</h3>
+<div class="tw"><table>
+  <tr><th style="width:26%">질문</th><th style="width:38%">결과</th><th>그래서</th></tr>
+  <tr><td><b>Q1.</b> 강의 중에 쓸 만큼 빠른가? (X3)</td><td>그림 한 장에 SD 1.5는 11.1초, SD-Turbo는 0.66초. 장 전체로는 이미지 API 16초, 로컬 SD-Turbo 3.6초(중앙값). CLIP 점수도 SD-Turbo가 26.0 대 28.2로 더 높았어요.</td><td>평소 로컬 모드는 SD-Turbo를 써요. 4초 안에 준비돼요.</td></tr>
+  <tr><td><b>Q2.</b> 가이던스는 무엇을 바꾸나? (X2)</td><td>가이던스를 1에서 3으로 올리면 CLIP 점수가 23에서 약 26으로 오르고 그 뒤로는 거의 그대로예요. 다양성은 계속 떨어져서, 12에서는 모든 장면에서 1보다 낮았어요.</td><td>17강 내용과 같아요. SD 1.5 모드는 7.5를 써요.</td></tr>
+  <tr><td><b>Q3.</b> 강의 맥락이 도움이 되나? (X4)</td><td>강의 시나리오 42개에서, 직전 발화를 같이 넣은 B가 요청만 넣은 A보다 CLIP 점수가 평균 2.1 높았어요(p=0.005). LLM이 되묻는 경우도 7번에서 0번이 됐어요.</td><td>같은 요청이라도 맥락이 있으면 그림이 뜻한 장면에 더 가까워져요.</td></tr>
+</table></div>
+
+<div class="stat">
+  <div class="card"><div class="big">3.6초</div><div class="small">로컬 SD-Turbo로 그림이 있는 슬라이드 완성까지 (중앙값)</div></div>
+  <div class="card"><div class="big">56/60</div><div class="small">요청 감지 정확도 (놓친 요청 0, 잘못 만든 장 1)</div></div>
+  <div class="card"><div class="big">+2.1</div><div class="small">강의 맥락을 넣었을 때 CLIP 점수 향상 (p=0.005)</div></div>
+</div>
+
+<h3>아직 약한 부분</h3>
+<p>SD-Turbo 그림 일부(약 9/34)에 읽을 수 없는 가짜 글자가 생겨요. CLIP 점수만으로는 품질을 다 믿기 어려워서, 다음 단계는 블라인드 사람 평가예요. 실험의 맥락은 깔끔한 세 문장이었기 때문에, 실제 녹음 강의로도 시험해 봐야 해요.</p>
+
+<!-- ───────────── 5. 확산 모델 ───────────── -->
+<h2 id="sd">5. 확산 모델 짧게 정리</h2>
+<p>질문에서 원리를 물어볼 수 있어서 핵심만 모았어요.</p>
+
+<h3>Stable Diffusion은 어떻게 그림을 만드나</h3>
+<ol class="steps">
+  <li><b>텍스트 이해</b><p>프롬프트를 CLIP 텍스트 인코더가 숫자 벡터로 바꿔요.</p></li>
+  <li><b>노이즈에서 시작</b><p>완전히 무작위인 노이즈를 만들어요. seed가 이 노이즈를 정해서, seed가 같으면 같은 그림이 나와요.</p></li>
+  <li><b>노이즈 걷어내기 반복</b><p>U-Net이 텍스트를 참고해서 섞인 노이즈를 예측하고, 그만큼 걷어내요. 여러 번 반복하면 그림이 드러나요. 이 과정은 64×64로 압축된 공간(latent)에서 일어나서 빨라요.</p></li>
+  <li><b>이미지로 복원</b><p>마지막에 VAE 디코더가 압축된 결과를 512×512 이미지로 펼쳐요.</p></li>
+</ol>
+<p>x̂₀는 각 단계에서 “지금 노이즈를 한 번에 다 걷어내면 이런 그림일 것”이라는 모델의 추측이에요. 17강 식 <code>x̂₀ = (x_t − √(1−ᾱ_t) ε̂) / √ᾱ_t</code>로 계산해요. 우리 미리보기는 이 값을 VAE 없이 간단한 행렬로 색만 입혀서 보여 줘요.</p>
+
+<h3>가이던스(CFG)</h3>
+<p>각 단계에서 노이즈를 텍스트를 주고 한 번, 텍스트 없이 한 번 예측해요. 두 예측의 차이가 “텍스트 쪽으로 가는 방향”이고, 가이던스 값만큼 그 방향으로 더 세게 밀어요. 값이 크면 텍스트를 잘 따르지만 그림이 비슷비슷해져요.</p>
+
+<h3>SD-Turbo는 왜 가이던스가 필요 없나</h3>
+<p>SD를 선생으로 두고, 가이던스를 켠 선생의 결과를 1~4단계 만에 내도록 다시 학습한 모델이에요(Adversarial Diffusion Distillation). 텍스트를 세게 따르는 효과가 이미 모델 안에 들어 있어서 생성할 때는 가이던스를 0으로 둬요.</p>
+<div class="tw"><table>
+  <tr><th></th><th>SD 1.5 (25단계, 가이던스 7.5)</th><th>SD-Turbo (2단계, 가이던스 0)</th></tr>
+  <tr><td>그림 한 장 시간</td><td>11.1초</td><td>0.66초</td></tr>
+  <tr><td>CLIP 점수</td><td>26.0</td><td>28.2 (12개 장면 중 11개에서 더 높음)</td></tr>
+  <tr><td>다양성</td><td>0.17</td><td>0.12 (12개 장면 중 11개에서 더 낮음)</td></tr>
+</table></div>
+<p><b>장점</b>은 빠르고, 텍스트를 잘 따르고, 조절할 값이 거의 없다는 점이에요. <b>단점</b>은 seed를 바꿔도 그림이 비슷하고, 가이던스나 negative prompt로 조절할 수 없고, 512×512 전용이라 복잡한 장면의 디테일이 약하다는 점이에요.</p>
+
+<!-- ───────────── 6. Q&A ───────────── -->
+<h2 id="qa">6. 예상 Q&amp;A</h2>
+<p>파란 줄 옆이 영어로 할 답이고, 그 아래가 한국어 뜻이에요. <span class="tag">대본</span> 표시는 발표 노트에 이미 있는 답이에요.</p>
+<div class="qa-tools">
+  <input type="search" id="qsearch" placeholder="질문 검색 (예: CLIP, 비용, 영어)">
+  <button type="button" id="openall">모두 펼치기</button>
+</div>
+<p class="empty" id="qempty">맞는 질문이 없어요.</p>
+
+<div id="qalist">
+<div class="qa-group">시스템과 기여</div>
+
+<details class="qa"><summary><span class="q"><b>Isn't this just chaining APIs?<span class="tag">대본</span></b><small>API를 이어 붙인 것 아닌가요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">Two parts are our own work. The first is the condition design. The condition is built automatically from the lecture, and we measured its effect in X4, with a p-value of 0.005. The second is the image stage. It now runs on local diffusion models that we compared one setting at a time in X1 to X3, and we added the x-hat-zero denoising preview.</p>
+<p class="ko">저희가 직접 한 부분은 두 가지입니다. 첫째는 조건 설계입니다. 강의에서 조건을 자동으로 만들고, 그 효과를 X4에서 측정했습니다(p=0.005). 둘째는 이미지 단계입니다. 로컬 확산 모델로 바꾸고 X1~X3에서 설정을 하나씩 바꿔 비교했으며, x̂₀ 디노이징 미리보기를 넣었습니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Did you train or fine-tune any model?</b><small>모델을 학습하거나 파인튜닝했나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">No. We use public models and APIs as they are. What we built is around them: the detection rules, the way we collect the lecture context for the planner, the denoising preview, and the experiments that compare the settings.</p>
+<p class="ko">아니요. 공개 모델과 API를 그대로 씁니다. 저희가 만든 것은 그 주변입니다. 요청 감지 규칙, 기획 LLM에 강의 맥락을 모아 넣는 방식, 디노이징 미리보기, 그리고 설정을 비교한 실험입니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Which models do you use?</b><small>어떤 모델을 쓰나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">Gemini live transcription for speech, an OpenAI model as the slide planner, and for pictures, either the gpt-image-2 API or local diffusion models, SD-Turbo and SD 1.5. For scoring the experiments, we use a separate CLIP model.</p>
+<p class="ko">음성 인식은 Gemini 실시간 전사, 슬라이드 기획은 OpenAI 모델, 그림은 gpt-image-2 API 또는 로컬 확산 모델(SD-Turbo, SD 1.5)입니다. 실험 채점에는 따로 CLIP 모델을 씁니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Why rules instead of an LLM for detecting requests?<span class="tag">대본</span></b><small>요청 감지를 왜 LLM이 아니라 규칙으로 하나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">Because of cost, speed, and false triggers. Calling an LLM for every sentence is slow and expensive, and a false trigger interrupts the lecture. The rules got 56 of 60 right on our test set, with no missed requests and one false slide. But we wrote that set ourselves, so the result may be optimistic.</p>
+<p class="ko">비용, 속도, 오작동 때문입니다. 문장마다 LLM을 부르면 느리고 비싸며, 잘못 생성되면 강의가 끊깁니다. 규칙은 평가 세트 60개 중 56개를 맞혔고, 놓친 요청은 없었으며 잘못 만든 장이 1개였습니다. 다만 저희가 직접 쓴 평가 세트라 결과가 낙관적일 수 있습니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>What if the generated content is wrong?<span class="tag">대본</span></b><small>생성된 내용이 틀리면 어떻게 하나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">The audience never sees a slide until I move to it. Before that, in the presenter preview, I can edit the title and the points, make the image again, or cancel the job.</p>
+<p class="ko">제가 넘기기 전에는 청중이 새 장을 보지 못합니다. 그 전에 발표자 미리보기에서 제목과 본문을 고치거나, 그림을 다시 만들거나, 작업을 취소할 수 있습니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>What if speech recognition gets a word wrong?</b><small>음성 인식이 단어를 잘못 받아 적으면요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">The rules allow some variation in the endings, so small errors still pass. If a request is missed, I can just say it again, or type it into the text box on the presenter screen, and it goes through the same detection.</p>
+<p class="ko">규칙이 어미 변형을 어느 정도 허용해서 작은 오류는 통과합니다. 요청을 놓치면 다시 말하거나, 발표자 화면의 텍스트 입력 칸에 쳐 넣으면 같은 감지 과정을 거칩니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>How fast and how expensive is it?<span class="tag">대본</span></b><small>속도와 비용은 어느 정도인가요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">With local SD-Turbo, a slide with a picture took a median of 3.6 seconds from request to finished slide, and the image itself took about 0.7 seconds, over 8 runs. The planner LLM costs about 0.02 to 0.04 cents per slide, and local images are free. With the gpt-image-2 API, the median was 16 seconds over 4 runs, and each image cost about 0.45 cents.</p>
+<p class="ko">로컬 SD-Turbo로 8번 재 보니 그림이 있는 장은 요청부터 완성까지 중앙값 3.6초, 그림만 약 0.7초였습니다. 기획 LLM 비용은 장당 약 $0.0002~0.0004이고 로컬 그림은 무료입니다. gpt-image-2 API로는 4번 재서 중앙값 16초였고, 그림 한 장에 약 $0.0045가 들었습니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Why use SD-Turbo instead of gpt-image-2?<span class="tag">대본</span></b><small>왜 gpt-image-2 대신 SD-Turbo를 쓰나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">We support both, and one environment variable chooses between them. SD-Turbo makes a picture in under a second instead of about 13, so the whole slide is ready in about 3.5 seconds instead of 16. It also runs locally for free, and we can open up the sampling process. But it draws fake text in some images, so our default setting is still the image API.</p>
+<p class="ko">둘 다 쓸 수 있고 환경변수 하나로 고릅니다. SD-Turbo는 그림이 13초 정도 대신 1초 안에 나와서 장 전체가 16초 대신 약 3.5초에 준비됩니다. 로컬에서 무료로 돌고, 샘플링 과정도 직접 다룰 수 있습니다. 다만 일부 그림에 가짜 글자가 생겨서, 지금 기본 설정은 아직 이미지 API입니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Does it work for English lectures?<span class="tag">대본</span></b><small>영어 강의에서도 되나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">Not yet. Speech recognition is set to Korean, and the detector rules are Korean phrases. The planner LLM can already write English slides, so the main work is adding English trigger phrases and switching the speech recognition language.</p>
+<p class="ko">아직은 아닙니다. 음성 인식 언어가 한국어이고 감지 규칙도 한국어 표현입니다. 기획 LLM은 이미 영어 슬라이드를 쓸 수 있으므로, 영어 요청 표현을 추가하고 음성 인식 언어를 바꾸는 것이 주된 작업입니다.</p>
+</div></details>
+
+<div class="qa-group">실험과 평가</div>
+
+<details class="qa"><summary><span class="q"><b>Can you trust the CLIP score?<span class="tag">대본</span></b><small>CLIP 점수를 믿을 수 있나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">Not on its own. In X1, CLIP missed broken images, and our CLIP-based text detector failed validation. To reduce bias, we used a different CLIP model from the ones inside the generators, and a blind human evaluation is our next step.</p>
+<p class="ko">단독으로는 아닙니다. X1에서 CLIP이 깨진 그림을 잡지 못했고, CLIP으로 글자를 판정하는 방법도 검증에서 실패했습니다. 편향을 줄이려고 생성 모델 안의 것과 다른 CLIP을 썼고, 다음 단계는 블라인드 사람 평가입니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Is +2.1 a big difference?<span class="tag">대본</span></b><small>+2.1은 큰 차이인가요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">It's real, but moderate. On the same CLIP scale, raising guidance from 1 to 3 moved the score by about 3, and switching from SD 1.5 to SD-Turbo moved it by about 2. Also, the two examples I showed are the largest gains, and the median is 1.8.</p>
+<p class="ko">분명하지만 크지는 않습니다. 같은 CLIP 척도에서 가이던스를 1에서 3으로 올리면 약 3점, SD 1.5에서 SD-Turbo로 바꾸면 약 2점이 움직였습니다. 또 보여 드린 두 예가 가장 큰 경우이고, 중앙값은 1.8입니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Isn't “request only” a straw man?<span class="tag">대본</span></b><small>‘요청만’ 조건은 너무 약한 비교 대상 아닌가요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">Partly, yes. Most requests point back with words like “that analogy”, so A can't know the answer. But in the 9 scenarios without such words, B was still higher, by 3.3 on average and in 7 of 9, with a p-value of 0.04. Still, 9 is a small number.</p>
+<p class="ko">일부는 맞습니다. 대부분의 요청이 ‘그 비유’처럼 앞을 가리켜서 A는 답을 알 수 없습니다. 하지만 그런 말이 없는 시나리오 9개에서도 B가 평균 3.3점 높았고 9개 중 7개에서 앞섰습니다(p=0.04). 다만 9개는 적은 수입니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>You wrote the scenarios and the answers yourselves. Isn't that biased?</b><small>시나리오와 정답 장면을 직접 썼는데 편향되지 않았나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">That's a fair point. To limit it, we wrote the intended scene for every scenario and saved it in git before we made any pictures, so we couldn't change it after seeing the results. The A and B versions also share the same request, the same instructions, and the same seeds. But a test set from other people would be stronger.</p>
+<p class="ko">맞는 지적입니다. 이를 줄이려고 모든 시나리오의 정답 장면을 그림을 만들기 전에 써서 git에 저장했습니다. 결과를 보고 바꿀 수 없게 한 것입니다. A와 B는 요청, 지시문, 시드도 같습니다. 다만 다른 사람이 만든 평가 세트라면 더 강한 근거가 됩니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>The test context was three clean sentences. Does it work on real speech?<span class="tag">대본</span></b><small>시험한 맥락은 깔끔한 세 문장이었는데, 실제 강의 음성에서도 되나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">We haven't measured that yet. Real speech-to-text over 90 seconds has filler words and recognition errors, so testing with recorded lectures is our next step after the human evaluation.</p>
+<p class="ko">아직 측정하지 않았습니다. 실제 90초 전사에는 군말과 인식 오류가 섞이기 때문에, 녹음한 강의로 시험하는 것이 사람 평가 다음 단계입니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Why sweep guidance if SD-Turbo uses none?<span class="tag">대본</span></b><small>SD-Turbo는 가이던스를 쓰지 않는데 왜 가이던스 실험을 했나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">The SD 1.5 mode uses guidance 7.5, which is on the flat part of the curve. We also tried weak guidance on SD-Turbo to reduce the fake text, but it was 30 to 40 percent slower, the fake text stayed, and at 3 the colors became too strong. So SD-Turbo stays without guidance.</p>
+<p class="ko">SD 1.5 모드는 가이던스 7.5를 쓰는데, 곡선이 평평해진 구간입니다. SD-Turbo에도 가짜 글자를 줄이려고 약한 가이던스를 켜 봤지만, 30~40% 느려졌고 가짜 글자는 그대로였으며, 3에서는 색이 너무 진해졌습니다. 그래서 SD-Turbo는 가이던스 없이 둡니다.</p>
+</div></details>
+
+<div class="qa-group">확산 모델</div>
+
+<details class="qa"><summary><span class="q"><b>How does the denoising preview work?<span class="tag">대본</span></b><small>디노이징 미리보기는 어떻게 동작하나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">At every step, the scheduler already computes x-hat-zero, the predicted clean image. It takes x_t, removes the predicted noise, and rescales it with alpha-bar, which is the formula from Lecture 17. We take that, turn the 4 latent channels into RGB with a fixed linear matrix, and send a small JPEG over WebSocket. So no VAE decoding is needed.</p>
+<p class="ko">스케줄러는 매 스텝 x̂₀ = (x_t − √(1−ᾱ_t) ε̂) / √ᾱ_t 를 이미 계산합니다. 17강에서 배운 식입니다. 이 값을 가져와서 잠재 4채널을 고정 선형 행렬로 RGB로 바꾸고, 작은 JPEG로 WebSocket을 통해 보냅니다. 그래서 VAE 디코딩이 필요 없습니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Who sees the x̂₀ preview if SD-Turbo finishes in 0.7 seconds?<span class="tag">대본</span></b><small>SD-Turbo가 0.7초면 끝나는데 x̂₀ 미리보기는 누가 보나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">With SD-Turbo, almost nobody. The preview is meant for the SD 1.5 mode, which takes about 11 seconds, and that's why we use that mode in the demo. Otherwise, the local mode uses SD-Turbo.</p>
+<p class="ko">SD-Turbo에서는 거의 보이지 않습니다. 미리보기는 약 11초 걸리는 SD 1.5 모드를 위한 것이고, 그래서 시연에서는 그 모드를 씁니다. 평소 로컬 모드에서는 SD-Turbo를 씁니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Why doesn't SD-Turbo need guidance?</b><small>SD-Turbo는 왜 가이던스가 필요 없나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">SD-Turbo is a distilled model. It was trained to copy a teacher model that used guidance, and to do it in one to four steps. So the effect of guidance is already built in, and at generation time we set it to zero. That's also why it's so fast: two steps, and one prediction per step instead of two.</p>
+<p class="ko">SD-Turbo는 증류된 모델입니다. 가이던스를 켠 선생 모델의 결과를 1~4단계 만에 따라 하도록 학습했습니다. 그래서 가이던스 효과가 이미 모델 안에 들어 있고, 생성할 때는 0으로 둡니다. 빠른 이유도 같습니다. 단계가 2개이고, 단계마다 예측을 두 번이 아니라 한 번만 합니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>So is SD-Turbo better in every way?</b><small>그럼 SD-Turbo가 모든 면에서 더 좋은가요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">No. It was faster and had a higher CLIP score, 28.2 against 26.0. But its pictures vary less across seeds, 0.12 against 0.17, which is the same trade-off we saw with high guidance. We also can't tune it with guidance or a negative prompt. For a live lecture, one quick picture matters more, so we use SD-Turbo there.</p>
+<p class="ko">아닙니다. 더 빠르고 CLIP 점수도 28.2 대 26.0으로 높았습니다. 하지만 시드를 바꿔도 그림이 덜 달라져서 다양성이 0.12 대 0.17로 낮았고, 이는 가이던스를 높였을 때와 같은 맞바꿈입니다. 가이던스나 negative prompt로 조절할 수도 없습니다. 실시간 강의에서는 빠른 그림 한 장이 더 중요해서 SD-Turbo를 씁니다.</p>
+</div></details>
+
+<details class="qa"><summary><span class="q"><b>Does the diffusion model understand the lecture?</b><small>확산 모델이 강의 내용을 이해하나요?</small></span><span class="tg">▶</span></summary><div class="a">
+<p class="en">No. The diffusion model only draws the English scene description that the planner LLM writes. The LLM is the one that reads the lecture. So in X4, the diffusion model didn't change at all. The pictures got better because the LLM wrote a more accurate scene.</p>
+<p class="ko">아닙니다. 확산 모델은 기획 LLM이 쓴 영어 장면 설명을 그릴 뿐이고, 강의를 읽는 것은 LLM입니다. 그래서 X4에서 확산 모델은 전혀 바뀌지 않았습니다. 그림이 좋아진 것은 LLM이 더 정확한 장면 설명을 썼기 때문입니다.</p>
+</div></details>
+</div>
+
+<footer>발표 대본과 노트는 docs/presentation/script.md, 실험 전체는 해설서(NextSlide_guide.html)에 있어요.</footer>
+</main>
+
+<script>
+(function(){
+  // 복사 버튼
+  document.querySelectorAll('.cmd button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.parentElement.querySelector('pre').innerText;
+      var done = function(){ b.textContent = '복사됨'; setTimeout(function(){ b.textContent = '복사'; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, function(){ fallback(t); done(); });
+      } else { fallback(t); done(); }
+    });
+  });
+  function fallback(t){
+    var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand('copy'); } catch(e) {} ta.remove();
+  }
+
+  // 체크리스트 (이 브라우저에만 저장)
+  var KEY = 'nextslide-prep-check';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e) { saved = {}; }
+  var boxes = document.querySelectorAll('#checklist input');
+  var prog = document.getElementById('progress');
+  function update(){
+    var n = 0; boxes.forEach(function(x){ if (x.checked) n++; });
+    prog.textContent = n + ' / ' + boxes.length + ' 완료';
+  }
+  boxes.forEach(function(x){
+    x.checked = !!saved[x.id];
+    x.addEventListener('change', function(){
+      saved[x.id] = x.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+      update();
+    });
+  });
+  update();
+
+  // Q&A 검색과 펼치기
+  var items = Array.prototype.slice.call(document.querySelectorAll('details.qa'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.qa-group'));
+  var input = document.getElementById('qsearch');
+  var empty = document.getElementById('qempty');
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase(); var shown = 0;
+    items.forEach(function(d){
+      var hit = !q || d.textContent.toLowerCase().indexOf(q) !== -1;
+      d.style.display = hit ? '' : 'none'; if (hit) shown++;
+    });
+    groups.forEach(function(g){
+      var n = g.nextElementSibling, any = false;
+      while (n && !n.classList.contains('qa-group')) { if (n.style.display !== 'none') any = true; n = n.nextElementSibling; }
+      g.style.display = any ? '' : 'none';
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  });
+  var openBtn = document.getElementById('openall'); var allOpen = false;
+  openBtn.addEventListener('click', function(){
+    allOpen = !allOpen;
+    items.forEach(function(d){ d.open = allOpen; });
+    openBtn.textContent = allOpen ? '모두 접기' : '모두 펼치기';
+  });
+  window.addEventListener('beforeprint', function(){ items.forEach(function(d){ d.open = true; }); });
+})();
+</script>
+</body>
+</html>
